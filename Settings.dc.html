@@ -1,0 +1,766 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#69483B"><link rel="apple-touch-icon" href="icon-192.png"><script>if("serviceWorker"in navigator&&location.protocol.startsWith("http"))addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})})</script>
+
+<title>إعدادات مساحتكم</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Almarai:wght@300;400;700;800&family=Aref+Ruqaa:wght@400;700&display=swap">
+<style>
+body{margin:0;background:#F5EFE6}
+*{box-sizing:border-box}
+sc-for,sc-if{display:contents}
+.rb{font-family:'Almarai',system-ui,sans-serif;color:#69483B;background-color:#F5EFE6;background-image:radial-gradient(1100px 560px at 88% -8%,rgba(226,214,200,.75),transparent 62%),radial-gradient(900px 700px at 0% 42%,rgba(185,111,82,.07),transparent 66%);line-height:1.9;font-size:17px;overflow-x:clip;position:relative;direction:rtl}
+.rb a{color:inherit;text-decoration:none}
+.rb h1,.rb h2,.rb h3,.rb p,.rb figure{margin:0}
+.hand{font-family:'Aref Ruqaa','Almarai',serif;font-weight:400}
+.brand-mark{width:64px;height:64px;margin:-14px -8px -14px 0;display:block;flex:none}
+.brand-word{font-family:'Aref Ruqaa','Almarai',serif;font-weight:700;font-size:34px;line-height:1;color:#69483B;padding-bottom:6px}
+.brand-sm{width:44px;height:44px;margin:-10px -6px -10px 0;display:block;flex:none}
+.brand-word-sm{font-family:'Aref Ruqaa','Almarai',serif;font-weight:700;font-size:24px;line-height:1;color:#69483B}
+@media (max-width:400px){.brand-mark{width:56px;height:56px;margin:-12px -7px -12px 0}.brand-word{font-size:30px}}
+
+.wrap{width:100%;max-width:1240px;margin:0 auto;padding-inline:clamp(20px,5vw,56px)}
+.eyebrow{font-size:14px;font-weight:700;color:#9C583D;display:flex;align-items:center;gap:12px}
+.eyebrow::before{content:"";width:28px;height:1px;background:#9C583D}
+:focus-visible{outline:2px solid #9C583D;outline-offset:3px}
+
+.nav-link{font-size:16px;padding:6px 2px;position:relative;opacity:.9;transition:opacity .2s;min-height:44px;display:inline-flex;align-items:center}
+.nav-link::after{content:"";position:absolute;inset-inline:0;bottom:0;height:1px;background:#9C583D;transform:scaleX(0);transform-origin:right;transition:transform .35s}
+.nav-link:hover,.nav-on{opacity:1}
+.nav-link:hover::after,.nav-on::after{transform:scaleX(1)}
+.nav-on{font-weight:800}
+.rb header>a:first-child{min-height:44px}
+.rb footer .nav-link{padding:0 10px}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;font-family:inherit;font-weight:700;border:0;cursor:pointer;border-radius:3px;min-height:46px;transition:background .25s,color .25s,transform .25s,box-shadow .25s}
+.btn-primary{background:#9C583D;color:#F5EFE6;padding:12px 24px;font-size:16px;box-shadow:0 10px 20px -12px rgba(105,72,59,.7)}
+.btn-primary:hover{background:#69483B;transform:translateY(-2px)}
+.btn-ghost{background:transparent;color:#69483B;padding:11px 20px;font-size:15px;border:1px solid rgba(105,72,59,.45)}
+.gs{flex:none;width:28px;height:28px;border:1px dashed #9C583D;display:grid;place-items:center;font-weight:800;font-size:14px;color:#9C583D}
+.nd{display:flex;align-items:center;gap:20px 24px;flex-wrap:wrap;background:#FBF7F0;border:1px dashed rgba(105,72,59,.5);padding:20px 24px}
+.btn-ghost:hover{background:#E2D6C8}
+.btn-danger{background:transparent;color:#9C583D;padding:11px 20px;font-size:15px;border:1px solid #9C583D}
+.btn-danger:hover{background:#9C583D;color:#F5EFE6}
+.link-quiet{font-family:inherit;font-size:15px;font-weight:700;color:#9C583D;background:none;border:0;padding:6px 0;cursor:pointer;border-bottom:1px dashed rgba(156,88,61,.6);min-height:44px;display:inline-flex;align-items:center}
+.link-quiet:hover{color:#69483B}
+
+.tape{position:absolute;top:-12px;left:50%;width:76px;height:24px;margin-left:-38px;background:rgba(226,214,200,.85);box-shadow:0 1px 2px rgba(60,40,30,.14);transform:rotate(var(--t,-3deg));z-index:2}
+.paper{position:relative;background:#FBF7F0;box-shadow:0 12px 26px -16px rgba(60,40,30,.38),0 1px 1px rgba(60,40,30,.12);padding:clamp(20px,3.2vw,32px);display:flex;flex-direction:column;gap:18px;min-width:0}
+
+/* jump nav */
+.jump{position:sticky;top:env(safe-area-inset-top,0px);z-index:30;background:rgba(245,239,230,.94);border-block:1px dashed rgba(105,72,59,.35);backdrop-filter:blur(6px)}
+.jump-in{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-block:6px;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 24px);mask-image:linear-gradient(90deg,transparent 0,#000 24px)}
+.jump-in::-webkit-scrollbar{display:none}
+.jump a{flex:none;font-size:15px;font-weight:700;padding:0 14px;min-height:44px;display:inline-flex;align-items:center;border-bottom:2px solid transparent;white-space:nowrap}
+.jump a:hover{border-bottom-color:#9C583D;color:#9C583D}
+
+/* section layout */
+.sec{display:grid;grid-template-columns:minmax(220px,300px) minmax(0,1fr);gap:28px clamp(28px,5vw,72px);padding-block:clamp(40px,5vw,64px);border-bottom:1px dashed rgba(105,72,59,.3);scroll-margin-top:60px}
+.sec-h{display:flex;flex-direction:column;gap:12px;align-items:flex-start;align-self:start;position:sticky;top:70px}
+.ico{width:52px;height:52px;border-radius:50%;border:1px dashed rgba(156,88,61,.7);display:inline-flex;align-items:center;justify-content:center;color:#9C583D;background:rgba(251,247,240,.7)}
+.sec-t{font-size:clamp(26px,3vw,34px);font-weight:800;line-height:1.35}
+.sec-d{font-size:15.5px;line-height:1.9;color:rgba(105,72,59,.92)}
+
+.inp{width:100%;min-height:48px;font-family:inherit;font-size:16px;color:#69483B;background:#fff9ef;border:1px solid rgba(105,72,59,.35);border-radius:3px;padding:8px 12px;outline:none;direction:rtl;transition:border-color .2s,box-shadow .2s}
+.inp:focus{border-color:#9C583D;box-shadow:0 0 0 3px rgba(156,88,61,.18)}
+.inp::placeholder{color:rgba(105,72,59,.6)}
+.inp[dir=ltr]{direction:ltr;text-align:left}
+.fld{display:flex;flex-direction:column;gap:5px;min-width:0}
+.fld label{font-size:14px;font-weight:700;color:#9C583D}
+.row2{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+.kv{display:flex;flex-direction:column;gap:0}
+.kv small{font-size:13px;font-weight:700;color:#9C583D}
+.kv span{font-size:18px;font-weight:700;overflow-wrap:anywhere}
+.err{font-size:14.5px;font-weight:700;color:#9C583D}
+.actions{display:flex;gap:10px;flex-wrap:wrap}
+.who{display:inline-flex;border:1px solid rgba(105,72,59,.4);border-radius:3px;overflow:hidden;background:#FBF7F0}
+.who button{font-family:inherit;font-size:15px;font-weight:700;border:0;background:transparent;color:#69483B;padding:0 22px;min-height:44px;cursor:pointer;transition:background .25s,color .25s}
+.who button:hover{background:#E2D6C8}
+.who .on{background:#9C583D;color:#F5EFE6}
+
+.av{flex:none;position:relative;border-radius:50%;overflow:hidden;background:#E2D6C8;border:3px solid #FBF7F0;box-shadow:0 6px 14px -6px rgba(60,40,30,.5);display:inline-flex;align-items:center;justify-content:center;font-weight:800;color:#69483B}
+.av img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.note-h{font-size:22px;color:#9C583D;line-height:1.5}
+.badge{display:inline-flex;align-items:center;gap:8px;font-size:13.5px;font-weight:700;padding:2px 12px;line-height:1.8;border-radius:2px}
+.badge-ok{background:rgba(156,88,61,.12);color:#9C583D;border:1px solid rgba(156,88,61,.4)}
+.badge-eq{border:1px dashed #69483B;color:#69483B}
+.lockcard{border:1.5px dashed rgba(105,72,59,.45);background:rgba(226,214,200,.3);padding:16px 18px;display:flex;gap:14px;align-items:flex-start}
+
+.thm{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.thm button{font-family:inherit;color:#69483B;text-align:right;background:#fff9ef;border:1.5px solid rgba(105,72,59,.3);padding:12px;cursor:pointer;display:flex;flex-direction:column;gap:8px;min-height:44px;transition:border-color .25s,box-shadow .25s,transform .25s}
+.thm button:hover{transform:translateY(-2px)}
+.thm .on{border-color:#9C583D;box-shadow:0 0 0 2px rgba(156,88,61,.25)}
+.sw{display:flex;gap:4px}
+.sw i{width:22px;height:22px;border-radius:50%;border:1px solid rgba(60,40,30,.2);display:block}
+.prev{position:relative;overflow:hidden;min-height:240px;display:flex;flex-direction:column;justify-content:flex-end;padding:22px;transition:background .4s,color .4s;box-shadow:0 14px 28px -18px rgba(60,40,30,.5)}
+.prev-cover{position:absolute;inset:0;background-size:cover;background-position:center}
+.prev-shade{position:absolute;inset:0}
+.prev-in{position:relative;display:flex;flex-direction:column;gap:4px}
+
+.song-card{display:flex;gap:18px;align-items:center;flex-wrap:wrap;border:1px dashed rgba(105,72,59,.45);padding:16px;background:rgba(226,214,200,.3)}
+.cover{flex:none;width:96px;height:96px;box-shadow:0 12px 20px -10px rgba(40,25,20,.6)}
+
+.sw-in{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+.ovl{position:fixed;inset:0;z-index:60;background:rgba(60,40,32,.55);display:flex;padding:20px;overflow-y:auto}
+.dlg{margin:auto;width:100%;max-width:520px;background:#F5EFE6;background-image:repeating-linear-gradient(transparent 0 31px,rgba(105,72,59,.06) 31px 32px);padding:clamp(22px,4vw,34px);position:relative;box-shadow:0 30px 60px -20px rgba(0,0,0,.5);display:flex;flex-direction:column;gap:14px}
+.chk{display:flex;gap:12px;align-items:flex-start;cursor:pointer;font-size:15.5px;line-height:1.8}
+.chk input{flex:none;width:22px;height:22px;margin-top:5px;accent-color:#9C583D}
+
+@keyframes rise{from{opacity:0;translate:0 24px}to{opacity:1;translate:0 0}}
+.rise{animation:rise .95s cubic-bezier(.2,.7,.2,1) both}
+@media (max-width:900px){
+  .sec{grid-template-columns:minmax(0,1fr)}
+  .sec-h{position:static}
+}
+.bell{position:relative;display:inline-flex;width:44px;height:44px;align-items:center;justify-content:center;color:#69483B;order:3}
+.bell:hover{color:#9C583D}
+.bell-n{position:absolute;top:2px;inset-inline-start:0;min-width:18px;height:18px;padding:0 4px;background:#9C583D;color:#F5EFE6;font-size:11px;font-weight:800;border-radius:9px;display:grid;place-items:center;line-height:1}
+@media (max-width:700px){
+  .bell{order:0}
+  .nav-links{width:100%;display:grid!important;grid-template-columns:repeat(4,1fr);gap:0!important;border-block:1px dashed rgba(105,72,59,.35)}
+  .nav-links .nav-link{justify-content:center;font-size:15px;padding:0 2px;text-align:center}
+  .nav-links .nav-link::after{inset-inline:18%}
+  .ovl{padding:12px}
+  .actions .btn{flex:1 1 140px}
+}
+@media (max-width:360px){
+  .nav-links .nav-link{font-size:14px}
+  .wrap{padding-inline:16px}
+  .rb{font-size:16px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</helmet>
+
+<div class="rb" id="top" style="min-height:100vh">
+
+<svg aria-hidden="true" style="position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:70;opacity:.1;mix-blend-mode:multiply">
+<filter id="grainX"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 .4  0 0 0 0 .28  0 0 0 0 .22  0 0 0 .9 0"/></filter>
+<rect width="100%" height="100%" filter="url(#grainX)"/>
+</svg>
+
+<header class="wrap" style="display:flex;align-items:center;justify-content:space-between;gap:16px 32px;flex-wrap:wrap;padding-top:30px;padding-bottom:18px">
+  <a href="Main.dc.html" aria-label="رِباط، الصفحة الرئيسية" class="brand" style="display:flex;align-items:center;gap:6px">
+    <img src="logo-square.png" alt="" width="64" height="64" class="brand-mark">
+    <span class="brand-word">رِباط</span>
+  </a>
+  <a class="bell" href="Notifications.dc.html" aria-label="{{bellLabel}}"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 17V11a6 6 0 0112 0v6l1.5 2h-15z"/><path d="M10 21a2 2 0 004 0"/></svg><sc-if value="{{hasBell}}" hint-placeholder-val="{{ false }}"><span class="bell-n">{{bellN}}</span></sc-if></a>
+  <nav class="nav-links" aria-label="التنقل" style="display:flex;align-items:center;gap:36px;flex-wrap:wrap">
+    <a class="nav-link" href="Story.dc.html">قصتنا</a>
+    <a class="nav-link" href="Memories.dc.html">ذكرياتنا</a>
+    <a class="nav-link" href="Timeline.dc.html">رحلتنا</a>
+    <a class="nav-link nav-on" href="Settings.dc.html" aria-current="page">الإعدادات</a>
+  </nav>
+</header>
+
+<!-- A. header -->
+<section class="wrap" style="padding-top:clamp(28px,5vw,60px);padding-bottom:clamp(32px,4vw,48px)">
+  <div class="rise" style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:28px 40px">
+    <div style="display:flex;flex-direction:column;gap:18px;min-width:0">
+      <div class="eyebrow">ظبّطوها على مزاجكم</div>
+      <h1 style="font-size:clamp(40px,6.2vw,88px);line-height:1.2;font-weight:800">إعدادات مساحتكم</h1>
+      <p style="font-size:clamp(18px,2vw,22px);max-width:520px">خلّوا مساحتكم شبهكم.</p>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:6px;align-items:flex-start">
+      <span style="font-size:13px;font-weight:700;color:#9C583D">بتشوفوا إعداداتكم كـ</span>
+      <div class="who" role="group" aria-label="مين بيستخدم الإعدادات دلوقتي">
+        <button class="{{meKCls}}" aria-pressed="{{meK}}" onClick="{{setK}}">كريم</button>
+        <button class="{{meNCls}}" aria-pressed="{{meN}}" onClick="{{setN}}">نور</button>
+      </div>
+      <p class="hand" style="font-size:20px;color:#9C583D;line-height:1.5;max-width:300px;transform:rotate(-1deg)">تبديل تجريبي بس، علشان تشوفوا الحساب من الناحيتين</p>
+    </div>
+  </div>
+</section>
+
+<div class="jump">
+  <div class="wrap">
+    <nav class="jump-in" aria-label="أقسام الإعدادات">
+      <a href="#account">حسابي</a>
+      <a href="#space">المساحة المشتركة</a>
+      <a href="#look">شكل المساحة</a>
+      <a href="#song">أغنيتنا</a>
+      <a href="#privacy">الخصوصية والحساب</a>
+    </nav>
+  </div>
+</div>
+
+<main class="wrap">
+
+<!-- B. personal account -->
+<section class="sec" id="account">
+  <div class="sec-h">
+    <span class="ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="8" r="4" stroke="currentColor" stroke-width="1.6"/><path d="M4 20c1.2-4 4.4-6 8-6s6.8 2 8 6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span>
+    <h2 class="sec-t">حسابي</h2>
+    <p class="sec-d">البيانات دي بتاعتك إنت لوحدك. شريكك مش بيشوفها ومش بيقدر يعدلها، وكلمة السر ما بتظهرش لحد.</p>
+    <span class="badge badge-ok"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2" stroke="currentColor" stroke-width="1.8"/><path d="M8 11V8a4 4 0 018 0v3" stroke="currentColor" stroke-width="1.8"/></svg>خاص بحسابك</span>
+  </div>
+  <div style="display:flex;flex-direction:column;gap:22px;min-width:0">
+    <div class="paper">
+      <div class="tape" style="--t:-2deg"></div>
+      <div style="display:flex;gap:20px;align-items:center;flex-wrap:wrap">
+        <span class="av" style="width:96px;height:96px;font-size:36px">
+          <sc-if value="{{hasPhoto}}" hint-placeholder-val="{{ false }}"><img src="{{mePhoto}}" alt="صورة {{meName}}"></sc-if>
+          <sc-if value="{{noPhoto}}" hint-placeholder-val="{{ true }}">{{meInitial}}</sc-if>
+        </span>
+        <div style="display:flex;flex-direction:column;gap:8px;align-items:flex-start;min-width:0">
+          <span style="font-size:13px;color:rgba(105,72,59,.85)">صورة حسابك</span>
+          <div class="actions">
+            <label for="photoIn" class="btn btn-ghost" style="cursor:pointer;min-height:44px">غيّروا الصورة</label>
+            <sc-if value="{{hasPhoto}}" hint-placeholder-val="{{ false }}"><button class="link-quiet" onClick="{{removePhoto}}">شيلوا الصورة</button></sc-if>
+          </div>
+          <input id="photoIn" class="sw-in" type="file" accept="image/*" onChange="{{onPhoto}}">
+        </div>
+      </div>
+
+      <sc-if value="{{notEditP}}" hint-placeholder-val="{{ true }}">
+        <div class="row2">
+          <div class="kv"><small>الاسم اللي بيظهر</small><span>{{meName}}</span></div>
+          <div class="kv"><small>البريد الإلكتروني</small><span dir="ltr" style="text-align:right">{{meEmail}}</span></div>
+        </div>
+        <div class="actions"><button class="btn btn-ghost" onClick="{{startP}}">عدّلوا بياناتي</button></div>
+      </sc-if>
+      <sc-if value="{{editP}}" hint-placeholder-val="{{ false }}">
+        <div class="row2">
+          <div class="fld"><label for="pName">الاسم اللي بيظهر</label><input id="pName" class="inp" type="text" value="{{pdName}}" onChange="{{onPName}}"></div>
+          <div class="fld"><label for="pEmail">البريد الإلكتروني</label><input id="pEmail" class="inp" dir="ltr" type="email" value="{{pdEmail}}" onChange="{{onPEmail}}"></div>
+        </div>
+        <sc-if value="{{pErr}}" hint-placeholder-val="{{ false }}"><p class="err" role="alert">{{pErrText}}</p></sc-if>
+        <div class="actions">
+          <button class="btn btn-primary" onClick="{{saveP}}">احفظوا التعديل</button>
+          <button class="btn btn-ghost" onClick="{{cancelP}}">إلغاء</button>
+        </div>
+      </sc-if>
+    </div>
+
+    <div class="paper">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap">
+        <div><h3 style="font-size:20px;font-weight:800">كلمة السر</h3><p style="font-size:14.5px;color:rgba(105,72,59,.9)">بتتغير من حسابك إنت بس.</p></div>
+        <sc-if value="{{pwClosed}}" hint-placeholder-val="{{ true }}"><button class="btn btn-ghost" onClick="{{openPw}}">غيّروا كلمة السر</button></sc-if>
+      </div>
+      <sc-if value="{{pwOpen}}" hint-placeholder-val="{{ false }}">
+        <div style="display:flex;flex-direction:column;gap:14px">
+          <div class="fld"><label for="pwCur">كلمة السر الحالية</label><input id="pwCur" class="inp" dir="ltr" type="password" autocomplete="current-password" value="{{pwCur}}" onChange="{{onPwCur}}"></div>
+          <div class="row2">
+            <div class="fld"><label for="pwNew">كلمة السر الجديدة</label><input id="pwNew" class="inp" dir="ltr" type="password" autocomplete="new-password" value="{{pwNew}}" onChange="{{onPwNew}}"></div>
+            <div class="fld"><label for="pwConf">اكتبوها تاني</label><input id="pwConf" class="inp" dir="ltr" type="password" autocomplete="new-password" value="{{pwConf}}" onChange="{{onPwConf}}"></div>
+          </div>
+          <p style="font-size:14px;color:rgba(105,72,59,.85)">٨ حروف أو أكتر. عرض تجريبي: مفيش حساب حقيقي بيتغير.</p>
+          <sc-if value="{{pwErr}}" hint-placeholder-val="{{ false }}"><p class="err" role="alert">{{pwErrText}}</p></sc-if>
+          <div class="actions">
+            <button class="btn btn-primary" onClick="{{savePw}}">احفظوا كلمة السر</button>
+            <button class="btn btn-ghost" onClick="{{closePw}}">إلغاء</button>
+          </div>
+        </div>
+      </sc-if>
+    </div>
+
+    <div class="lockcard">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true" style="flex:none;margin-top:4px;color:#9C583D"><rect x="5" y="11" width="14" height="9" rx="2" stroke="currentColor" stroke-width="1.7"/><path d="M8 11V8a4 4 0 018 0v3" stroke="currentColor" stroke-width="1.7"/></svg>
+      <p style="font-size:15.5px;line-height:1.9">الحساب الشخصي للشريك ({{otherName}}) خاص بصاحبه. مش بتقدروا تشوفوا بياناته ولا كلمة السر ولا تعدلوا فيه.</p>
+    </div>
+  </div>
+</section>
+
+<!-- C. partner & shared space -->
+<section class="sec" id="space">
+  <div class="sec-h">
+    <span class="ico"><svg width="24" height="24" viewBox="0 0 34 34" fill="none" aria-hidden="true"><path d="M13 9c-4.4 0-8 3.6-8 8s3.6 8 8 8h3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M21 9c4.4 0 8 3.6 8 8s-3.6 8-8 8h-3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M12 17h10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>
+    <h2 class="sec-t">إنتم والمساحة</h2>
+    <p class="sec-d">المساحة بتاعتكم الاتنين. أي تغيير هنا بيظهر عند الاتنين، والصلاحيات متساوية.</p>
+    <span class="badge badge-eq">صلاحيات متساوية</span>
+  </div>
+  <div style="display:flex;flex-direction:column;gap:22px;min-width:0">
+    <div class="paper">
+      <div class="tape" style="--t:2deg"></div>
+      <div style="display:flex;align-items:center;gap:18px;flex-wrap:wrap">
+        <div style="display:flex;direction:ltr">
+          <span class="av" style="width:72px;height:72px;font-size:26px">
+            <sc-if value="{{kHasPhoto}}" hint-placeholder-val="{{ false }}"><img src="{{kPhoto}}" alt="صورة كريم"></sc-if>
+            <sc-if value="{{kNoPhoto}}" hint-placeholder-val="{{ true }}">{{kInitial}}</sc-if>
+          </span>
+          <span class="av" style="width:72px;height:72px;font-size:26px;margin-left:-18px">
+            <sc-if value="{{nHasPhoto}}" hint-placeholder-val="{{ false }}"><img src="{{nPhoto}}" alt="صورة نور"></sc-if>
+            <sc-if value="{{nNoPhoto}}" hint-placeholder-val="{{ true }}">{{nInitial}}</sc-if>
+          </span>
+        </div>
+        <div style="min-width:0;display:flex;flex-direction:column;gap:2px">
+          <span style="font-size:22px;font-weight:800;line-height:1.5">{{kName}} و {{nName}}</span>
+          <span class="badge badge-ok" style="align-self:flex-start"><svg width="14" height="14" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2 6.4l2.6 2.6L10 3.4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>متصلين ببعض</span>
+        </div>
+      </div>
+      <p style="font-size:15.5px">الاتنين بيقدروا يضيفوا ويعدلوا ويمسحوا الذكريات والتواريخ والقصة، وكمان يغيّروا شكل المساحة والأغنية.</p>
+    </div>
+
+    <div class="paper">
+      <h3 style="font-size:20px;font-weight:800">اسم المساحة وعنوانها</h3>
+      <sc-if value="{{notEditS}}" hint-placeholder-val="{{ true }}">
+        <div class="row2">
+          <div class="kv"><small>اسم المساحة</small><span>{{spName}}</span></div>
+          <div class="kv"><small>العنوان اللي بيظهر في الصفحة الرئيسية</small><span>{{spTitle}}</span></div>
+        </div>
+        <div class="actions"><button class="btn btn-ghost" onClick="{{startS}}">عدّلوا الاسم والعنوان</button></div>
+      </sc-if>
+      <sc-if value="{{editS}}" hint-placeholder-val="{{ false }}">
+        <div class="row2">
+          <div class="fld"><label for="sName">اسم المساحة</label><input id="sName" class="inp" type="text" value="{{sdName}}" onChange="{{onSName}}"></div>
+          <div class="fld"><label for="sTitle">العنوان</label><input id="sTitle" class="inp" type="text" value="{{sdTitle}}" onChange="{{onSTitle}}"></div>
+        </div>
+        <sc-if value="{{sErr}}" hint-placeholder-val="{{ false }}"><p class="err" role="alert">{{sErrText}}</p></sc-if>
+        <div class="actions">
+          <button class="btn btn-primary" onClick="{{saveS}}">احفظوا</button>
+          <button class="btn btn-ghost" onClick="{{cancelS}}">إلغاء</button>
+        </div>
+      </sc-if>
+    </div>
+
+    <div class="paper">
+      <h3 style="font-size:20px;font-weight:800">رابط الدعوة</h3>
+      <p style="font-size:15px">الرابط ده للشخص اللي تحبوا يشاركم المساحة. هو رابط تجريبي، ومش هيشتغل لحد ما نوصّل الباك إند.</p>
+      <div class="fld">
+        <label for="inviteBox">رابط الدعوة (تجريبي)</label>
+        <input id="inviteBox" class="inp" dir="ltr" type="text" readonly value="{{inviteLink}}">
+      </div>
+      <div class="actions">
+        <button class="btn btn-primary" onClick="{{copyInvite}}">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2" stroke="currentColor" stroke-width="1.8"/><path d="M5 15V6a2 2 0 012-2h9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+          {{copyLabel}}
+        </button>
+        <button class="btn btn-ghost" onClick="{{newInvite}}">اعملوا رابط جديد</button>
+      </div>
+      <p class="hand note-h">الرابط الجديد بيلغي القديم</p>
+    </div>
+  </div>
+</section>
+
+<!-- D. appearance -->
+<section class="sec" id="look">
+  <div class="sec-h">
+    <span class="ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3a9 9 0 100 18c1.4 0 2-1 2-2 0-1.4-1-1.6-1-3 0-1 .8-2 2-2h2.5A3.5 3.5 0 0021 10.5C21 6.4 17 3 12 3z" stroke="currentColor" stroke-width="1.6"/><circle cx="7.5" cy="11" r="1.2" fill="currentColor"/><circle cx="10" cy="7.5" r="1.2" fill="currentColor"/><circle cx="14.5" cy="7.5" r="1.2" fill="currentColor"/></svg></span>
+    <h2 class="sec-t">شكل المساحة</h2>
+    <p class="sec-d">غلاف وعنوان وألوان بتتشاف عند الاتنين. جرّبوا وشوفوا المعاينة قبل ما تطبّقوا.</p>
+  </div>
+  <div style="display:flex;flex-direction:column;gap:22px;min-width:0">
+    <div class="paper">
+      <h3 style="font-size:20px;font-weight:800">معاينة مباشرة</h3>
+      <div class="prev" style="background:{{pvBg}};color:{{pvFg}}">
+        <sc-if value="{{hasCover}}" hint-placeholder-val="{{ false }}"><div class="prev-cover" style="background-image:url({{coverUrl}})"></div><div class="prev-shade" style="background:linear-gradient(180deg,transparent 20%,{{pvBg}} 100%)"></div></sc-if>
+        <div class="prev-in">
+          <span class="hand" style="font-size:20px;color:{{pvAc}}">{{spName}}</span>
+          <span style="font-size:clamp(28px,5vw,40px);font-weight:800;line-height:1.3">{{spTitle}}</span>
+          <span style="display:block;width:120px;height:3px;background:{{pvAc}};border-radius:2px"></span>
+          <span style="font-size:15px;margin-top:6px">{{kName}} و {{nName}}</span>
+        </div>
+      </div>
+      <p style="font-size:14px;color:rgba(105,72,59,.85)">المعاينة هنا بس. الثيم الفعلي هيتطبق على كل الصفحات لما نوصّل الباك إند.</p>
+    </div>
+
+    <div class="paper">
+      <h3 style="font-size:20px;font-weight:800">صورة الغلاف المشتركة</h3>
+      <div class="actions">
+        <label for="coverIn" class="btn btn-ghost" style="cursor:pointer;min-height:44px">اختاروا صورة</label>
+        <sc-if value="{{hasCover}}" hint-placeholder-val="{{ false }}"><button class="link-quiet" onClick="{{removeCover}}">شيلوا الصورة</button></sc-if>
+      </div>
+      <input id="coverIn" class="sw-in" type="file" accept="image/*" onChange="{{onCover}}">
+      <sc-if value="{{noCover}}" hint-placeholder-val="{{ true }}"><p style="font-size:15px">لسه مفيش صورة غلاف. اختاروا صورة تحسّسكم ببدايتكم.</p></sc-if>
+    </div>
+
+    <div class="paper">
+      <h3 style="font-size:20px;font-weight:800">الألوان</h3>
+      <div class="thm" role="group" aria-label="اختاروا الثيم">
+        <sc-for list="{{themes}}" as="t" hint-placeholder-count="4">
+          <button class="{{t.cls}}" aria-pressed="{{t.on}}" onClick="{{t.pick}}">
+            <span class="sw"><i style="background:{{t.bg}}"></i><i style="background:{{t.fg}}"></i><i style="background:{{t.ac}}"></i></span>
+            <span style="font-size:15.5px;font-weight:800">{{t.name}}</span>
+            <sc-if value="{{t.applied}}" hint-placeholder-val="{{ false }}"><span style="font-size:12.5px;font-weight:700;color:#9C583D">المطبّق دلوقتي</span></sc-if>
+          </button>
+        </sc-for>
+      </div>
+      <div class="actions"><button class="btn btn-primary" onClick="{{applyTheme}}">طبّقوا الثيم</button></div>
+    </div>
+  </div>
+</section>
+
+<!-- E. song -->
+<section class="sec" id="song">
+  <div class="sec-h">
+    <span class="ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 18V6l10-2v12" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><circle cx="6.5" cy="18" r="2.5" stroke="currentColor" stroke-width="1.6"/><circle cx="16.5" cy="16" r="2.5" stroke="currentColor" stroke-width="1.6"/></svg></span>
+    <h2 class="sec-t">أغنيتنا</h2>
+    <p class="sec-d">إدارة الأغاني بقت في قصتنا.</p>
+  </div>
+  <div class="paper" style="padding:20px;display:flex;flex-direction:column;gap:12px;align-items:flex-start">
+    <p style="font-size:16.5px;line-height:1.9">أغانيكم بقت في صفحة «قصتنا». تقدروا تضيفوا أكتر من أغنية وتكتبوا ليه كل واحدة مميزة، وكل يوم واحدة منهم بتظهر في الصفحة الرئيسية.</p>
+    <a class="btn btn-primary" href="Story.dc.html#songs">روحوا لأغانينا</a>
+  </div>
+</section>
+
+<!-- F. privacy -->
+<section class="sec" id="privacy" style="border-bottom:0">
+  <div class="sec-h">
+    <span class="ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3l7 3v5c0 4.6-3 8.2-7 10-4-1.8-7-5.4-7-10V6l7-3z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M9 12l2.2 2.2L15.5 10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+    <h2 class="sec-t">الخصوصية والحساب</h2>
+    <p class="sec-d">الإجراءات دي ليها عواقب، فكل واحدة بتطلب تأكيد. ومفيش حاجة منها بتمسح ذكرياتكم المشتركة.</p>
+  </div>
+  <div style="display:flex;flex-direction:column;gap:22px;min-width:0">
+  <sc-if value="{{pwaCardS}}" hint-placeholder-val="{{ true }}">
+    <div class="nd" style="gap:14px 20px">
+      <img src="./logo-square.png" alt="" aria-hidden="true" style="width:64px;height:64px;flex:none;background:#F5EFE6;border:1px dashed rgba(105,72,59,.4)">
+      <div style="flex:1 1 240px;min-width:0;display:flex;flex-direction:column;gap:4px">
+        <span style="font-size:13px;font-weight:700;color:#9C583D;letter-spacing:.04em">تطبيق الموبايل · عرض تجريبي</span>
+        <h3 style="font-size:19px;font-weight:800;line-height:1.5">خلّوا مساحتكم أقرب ليكم</h3>
+        <p style="font-size:15px;line-height:1.8">ضيفوا رباط على الشاشة الرئيسية لموبايلكم، وافتحوا مساحتكم في أي وقت بضغطة واحدة.</p>
+      </div>
+      <div style="display:flex;gap:8px 16px;flex-wrap:wrap;align-items:center">
+        <button class="btn btn-primary" onClick="{{pwaInstall}}" style="min-height:44px">{{pwaCta}}</button>
+        <button class="link-quiet" onClick="{{pwaDismiss}}" style="min-height:44px">{{pwaDismissLabel}}</button>
+      </div>
+      <div style="flex:1 1 100%;display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;font-size:14px">
+        <span style="font-weight:700">معاينة (للعرض بس):</span>
+        <button class="link-quiet" onClick="{{pwaSetAndroid}}" style="min-height:44px">أندرويد / كمبيوتر</button>
+        <button class="link-quiet" onClick="{{pwaSetIos}}" style="min-height:44px;min-width:44px">آيفون</button>
+      </div>
+      <sc-if value="{{pwaGuide}}" hint-placeholder-val="{{ false }}">
+      <div style="flex:1 1 100%;border-top:1px dashed rgba(105,72,59,.4);padding-top:14px;display:flex;flex-direction:column;gap:12px" aria-label="إزاي تضيفوا رباط للموبايل">
+        <h4 style="font-size:17px;font-weight:800">إزاي تضيفوا رباط للموبايل؟</h4>
+        <ol style="list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px">
+          <li style="display:flex;gap:12px;align-items:center;font-size:15.5px"><span class="gs">١</span><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#9C583D" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg>افتحوا الموقع من Safari.</li>
+          <li style="display:flex;gap:12px;align-items:center;font-size:15.5px"><span class="gs">٢</span><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#9C583D" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M8.5 7.5L12 4l3.5 3.5M6 11H5v9h14v-9h-1"/></svg>اضغطوا على زر المشاركة.</li>
+          <li style="display:flex;gap:12px;align-items:center;font-size:15.5px"><span class="gs">٣</span><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#9C583D" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M12 8v8M8 12h8"/></svg>اختاروا "إضافة إلى الشاشة الرئيسية".</li>
+          <li style="display:flex;gap:12px;align-items:center;font-size:15.5px"><span class="gs">٤</span><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#9C583D" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>اضغطوا "إضافة".</li>
+        </ol>
+      </div>
+    </sc-if>
+    </div>
+  </sc-if>
+    <div style="border:1px dashed rgba(105,72,59,.5);background:rgba(251,247,240,.7);padding:18px 20px;display:flex;flex-direction:column;gap:14px">
+      <div style="display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px">
+        <span style="font-size:15px;flex:1 1 220px">جولة التعارف اللي بتظهر أول مرة ممكن تبدأوها من الأول.</span>
+        <button class="btn btn-ghost" onClick="{{restartTour}}" style="min-height:44px">ابدأوا الجولة من الأول</button>
+      </div>
+    </div>
+    <sc-if value="{{hasDemo}}" hint-placeholder-val="{{ false }}">
+      <div role="status" style="border:1px dashed #9C583D;background:rgba(156,88,61,.08);padding:14px 18px;font-size:15.5px;font-weight:700;display:flex;justify-content:space-between;gap:12px;align-items:flex-start">
+        <span>{{demoMsg}}</span>
+        <button class="link-quiet" onClick="{{closeDemo}}" style="flex:none">تمام</button>
+      </div>
+    </sc-if>
+
+    <div class="paper">
+      <div style="display:flex;flex-direction:column;gap:6px">
+        <h3 style="font-size:20px;font-weight:800">تسجيل الخروج</h3>
+        <p style="font-size:15px">بتخرجوا من الجهاز ده بس. مساحتكم وذكرياتكم زي ما هي.</p>
+      </div>
+      <div class="actions"><button class="btn btn-ghost" onClick="{{askOut}}">سجّلوا خروج</button></div>
+    </div>
+
+    <div class="paper">
+      <div style="display:flex;flex-direction:column;gap:6px">
+        <h3 style="font-size:20px;font-weight:800">الخروج من المساحة المشتركة</h3>
+        <p style="font-size:15px">بتفصلوا حسابكم عن المساحة. الذكريات المشتركة بتفضل محفوظة لشريككم، ومش بتتمسح.</p>
+      </div>
+      <div class="actions"><button class="btn btn-danger" onClick="{{askLeave}}">اخرجوا من المساحة</button></div>
+    </div>
+
+    <div class="paper" style="border:1px solid rgba(156,88,61,.45)">
+      <div style="display:flex;flex-direction:column;gap:6px">
+        <h3 style="font-size:20px;font-weight:800;color:#9C583D">مسح حسابي الشخصي</h3>
+        <p style="font-size:15px">بيمسح حسابك إنت وبياناتك الشخصية. الذكريات المشتركة ما بتتمسحش.</p>
+      </div>
+      <div class="actions"><button class="btn btn-danger" onClick="{{askDel}}">امسحوا حسابي</button></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="wrap" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 32px;padding-block:36px 44px;border-top:1px dashed rgba(105,72,59,.35)">
+  <div style="display:flex;align-items:center;gap:12px">
+    <img src="logo-square.png" alt="" width="44" height="44" class="brand-sm"><span class="brand-word-sm">رِباط</span>
+    <span style="font-size:14px;color:rgba(105,72,59,.85)">مساحتكم الخاصة، محدش يشوفها غيركم.</span>
+  </div>
+  <div style="display:flex;gap:24px;flex-wrap:wrap;font-size:15px;font-weight:700">
+    <a class="nav-link" href="Main.dc.html">الصفحة الرئيسية</a>
+    <a class="nav-link" href="#top">لفوق</a>
+  </div>
+</footer>
+
+<!-- confirm dialog -->
+<sc-if value="{{hasDlg}}" hint-placeholder-val="{{ false }}">
+  <div class="ovl" onClick="{{closeDlg}}">
+    <div class="dlg" role="alertdialog" aria-modal="true" aria-labelledby="dlgT" onClick="{{stop}}">
+      <div class="tape" style="--t:-3deg;top:-13px"></div>
+      <span class="badge badge-eq" style="align-self:flex-start">عرض تجريبي، مفيش حاجة حقيقية هتتنفذ</span>
+      <h2 id="dlgT" style="font-size:clamp(24px,3.4vw,30px);font-weight:800;line-height:1.4">{{dlgTitle}}</h2>
+      <p style="font-size:16px">{{dlgIntro}}</p>
+      <ul style="margin:0;padding-inline-start:22px;display:flex;flex-direction:column;gap:6px;font-size:15.5px">
+        <sc-for list="{{dlgPoints}}" as="p" hint-placeholder-count="3"><li>{{p.t}}</li></sc-for>
+      </ul>
+      <sc-if value="{{dlgAckNeeded}}" hint-placeholder-val="{{ false }}">
+        <label class="chk" for="ackBox"><input id="ackBox" type="checkbox" checked="{{ack}}" onChange="{{toggleAck}}"><span>فاهم اللي هيحصل وعايز أكمّل.</span></label>
+      </sc-if>
+      <div class="actions" style="margin-top:6px">
+        <button class="btn btn-danger" onClick="{{confirmDlg}}" style="{{confirmStyle}}">{{dlgConfirm}}</button>
+        <button class="btn btn-primary" onClick="{{closeDlg}}">لأ، رجّعوني</button>
+      </div>
+    </div>
+  </div>
+</sc-if>
+
+<sc-if value="{{toast}}" hint-placeholder-val="{{ false }}">
+  <div role="status" style="position:fixed;bottom:24px;left:50%;transform:translateX(-50%);z-index:80;width:max-content;max-width:calc(100vw - 32px);text-align:center;background:#69483B;color:#F5EFE6;padding:14px 26px;font-size:16px;font-weight:700;box-shadow:0 16px 30px -12px rgba(0,0,0,.5);max-width:calc(100% - 32px);text-align:center">{{toastText}}</div>
+</sc-if>
+
+</div>
+</x-dc>
+
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1360,"height":4600}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = {
+      me: 'K',
+      prof: { K: { name: 'كريم', email: 'karim.mostafa@example.com', photo: '' }, N: { name: 'نور', email: 'nour.adel@example.com', photo: '' } },
+      editP: false, pd: { name: '', email: '', err: '' },
+      pwOpen: false, pw: { cur: '', nw: '', conf: '', err: '' },
+      sp: { name: 'رباط كريم ونور', title: 'عالمكم الصغير', cover: '' },
+      editS: false, sd: { name: '', title: '', err: '' },
+      inviteCode: 'KN-4821-DEMO', copied: false,
+      theme: 'cream', themeSel: 'cream',
+      song: { link: 'https://open.spotify.com/track/demo-qamarein', title: 'قمرين', artist: 'عمرو دياب' },
+      editSong: false, sg: { link: '', title: '', artist: '', err: '' }, songConfirm: false,
+            pwaDis: (() => { try { return !!(JSON.parse(localStorage.getItem('ribat.v1')) || {}).pwaDismissed; } catch (e) { return false; } })(),
+      pwaInst: (() => { try { return !!(JSON.parse(localStorage.getItem('ribat.v1')) || {}).pwaInstalled || !!(window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || !!navigator.standalone; } catch (e) { return false; } })(),
+      pwaPrev: (() => { try { return (JSON.parse(localStorage.getItem('ribat.v1')) || {}).pwaPreview || ''; } catch (e) { return ''; } })(),
+      pwaGuide: false, pwaCan: false,
+      dlg: null, ack: false, demoMsg: '',
+      toast: false, toastText: ''
+    };
+  }
+
+  componentWillUnmount() { if (this._t) clearTimeout(this._t); if (this._c) clearTimeout(this._c); }
+
+  themes() {
+    return [
+      { id: 'cream', name: 'كريمي دافئ', bg: '#F5EFE6', fg: '#69483B', ac: '#9C583D' },
+      { id: 'sand', name: 'رملي هادي', bg: '#E2D6C8', fg: '#69483B', ac: '#B96F52' },
+      { id: 'terra', name: 'تيراكوتا', bg: '#9C583D', fg: '#F5EFE6', ac: '#E2D6C8' },
+      { id: 'brown', name: 'بنّي عميق', bg: '#69483B', fg: '#F5EFE6', ac: '#B96F52' }
+    ];
+  }
+
+  flash(t) {
+    if (this._ft) clearTimeout(this._ft);
+    this.setState({ toast: true, toastText: t });
+    this._ft = setTimeout(() => this.setState({ toast: false }), 3200);
+  }
+
+  componentDidMount() {
+    this._pwaBip = (e) => { e.preventDefault(); window.__ribatPrompt = e; this.setState({ pwaCan: true }); };
+    this._pwaInst = () => { try { const st = JSON.parse(localStorage.getItem('ribat.v1')) || {}; st.pwaInstalled = true; localStorage.setItem('ribat.v1', JSON.stringify(st)); } catch (e) {} this.setState({ pwaInst: true, pwaGuide: false }); this.flash('مساحتكم بقت أقرب ليكم ❤️'); };
+    window.addEventListener('beforeinstallprompt', this._pwaBip);
+    window.addEventListener('appinstalled', this._pwaInst);
+  }
+
+  componentWillUnmount() {
+    window.removeEventListener('beforeinstallprompt', this._pwaBip);
+    window.removeEventListener('appinstalled', this._pwaInst);
+  }
+
+  toastMsg(t) {
+    if (this._t) clearTimeout(this._t);
+    this.setState({ toast: true, toastText: t });
+    this._t = setTimeout(() => this.setState({ toast: false }), 3200);
+  }
+
+  photoFrom(e, cb) {
+    const f = e.target.files && e.target.files[0];
+    if (!f) return;
+    if (!/^image\//.test(f.type)) { this.toastMsg('الملف ده مش صورة. اختاروا JPG أو PNG.'); return; }
+    if (f.size > 10 * 1024 * 1024) { this.toastMsg('الصورة كبيرة أوي. اختاروا صورة أقل من ١٠ ميجا.'); return; }
+    cb(URL.createObjectURL(f));
+  }
+
+  renderVals() {
+    const s = this.state;
+    const set = (o) => this.setState(o);
+    const pwaPlat = s.pwaPrev || ((() => { const ua = navigator.userAgent || ''; return /iPad|iPhone|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1); })() ? 'ios' : 'other');
+    const pwaWr = (o) => { try { const st = JSON.parse(localStorage.getItem('ribat.v1')) || {}; localStorage.setItem('ribat.v1', JSON.stringify(Object.assign(st, o))); } catch (e) {} };
+    const pwaVals = {
+      pwaCta: pwaPlat === 'ios' ? 'شوفوا الخطوات' : 'أضيفوا رباط للموبايل',
+      pwaDismissLabel: 'مش دلوقتي',
+      pwaInstall: async () => {
+        if (pwaPlat === 'ios') { this.setState({ pwaGuide: !this.state.pwaGuide }); return; }
+        const p = window.__ribatPrompt;
+        if (p) { p.prompt(); try { const r = await p.userChoice; if (r && r.outcome === 'accepted') this._pwaInst(); } catch (e) {} window.__ribatPrompt = null; this.setState({ pwaCan: false }); return; }
+        this.flash('عرض تجريبي: زر التثبيت الحقيقي بيشتغل بعد نشر الموقع على HTTPS.');
+      },
+      pwaDismiss: () => { pwaWr({ pwaDismissed: true }); this.setState({ pwaDis: true, pwaGuide: false }); },
+      pwaSetAndroid: () => { pwaWr({ pwaPreview: 'other' }); this.setState({ pwaPrev: 'other', pwaGuide: false }); },
+      pwaSetIos: () => { pwaWr({ pwaPreview: 'ios' }); this.setState({ pwaPrev: 'ios', pwaGuide: false }); },
+      pwaGuide: s.pwaGuide && pwaPlat === 'ios',
+      pwaCardM: !s.pwaDis && !s.pwaInst,
+      pwaCardS: !s.pwaInst,
+    };
+
+    const me = s.prof[s.me], other = s.prof[s.me === 'K' ? 'N' : 'K'];
+    const themes = this.themes();
+    const pv = themes.filter((t) => t.id === s.themeSel)[0];
+    const ini = (n) => (n || '؟').trim().charAt(0);
+    const isEmail = (v) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
+    const spotifyOk = (v) => /^https?:\/\/(open\.spotify\.com|spotify\.link)\/\S+/i.test(v);
+    const setProf = (k, o) => set({ prof: Object.assign({}, s.prof, { [k]: Object.assign({}, s.prof[k], o) }) });
+    const copyText = (txt) => {
+      let ok = false;
+      try { if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(txt).catch(() => {}); ok = true; } } catch (e) {}
+      return ok;
+    };
+    const inviteLink = 'https://ribat.example/invite/' + s.inviteCode;
+
+    // dialog content
+    const D = {
+      out: { t: 'تسجّلوا خروج؟', i: 'هتخرجوا من الجهاز ده.', p: ['هتحتاجوا تسجّلوا دخول تاني علشان ترجعوا.', 'الذكريات والتواريخ والقصة زي ما هي، ومحدش بيتأثر.'], c: 'سجّلوا خروج', ack: false },
+      leave: { t: 'تخرجوا من المساحة المشتركة؟', i: 'حسابكم هيتفصل عن المساحة.', p: ['كل الذكريات المشتركة بتفضل محفوظة في المساحة لشريككم، ومش بتتمسح.', 'مش هتقدروا تشوفوها أو تعدلوا فيها بعد الخروج.', 'تقدروا ترجعوا بدعوة جديدة من شريككم.'], c: 'اخرجوا من المساحة', ack: true },
+      del: { t: 'تمسحوا حسابكم الشخصي؟', i: 'ده بيمسح حسابكم إنتم.', p: ['بياناتكم الشخصية (الاسم والصورة والبريد وكلمة السر) هتتمسح.', 'الذكريات والتواريخ المشتركة ما بتتمسحش، وبتفضل لشريككم.', 'مش هتقدروا تتراجعوا بعد التأكيد.'], c: 'امسحوا حسابي', ack: true }
+    };
+    const dd = s.dlg ? D[s.dlg] : null;
+
+    const _bn = (() => { try { return Number((JSON.parse(localStorage.getItem('ribat.v1')) || {}).notifUnread) || 0; } catch (e) { return 0; } })();
+    return {
+      bellN: String(Number(_bn).toLocaleString('ar-EG', { useGrouping: false })), hasBell: _bn > 0, bellLabel: 'الإشعارات' + (_bn > 0 ? ' (' + _bn + ' جديد)' : ''),
+      me: s.me,
+      meK: s.me === 'K', meN: s.me === 'N',
+      meKCls: s.me === 'K' ? 'on' : '', meNCls: s.me === 'N' ? 'on' : '',
+      setK: () => set({ me: 'K', editP: false, pwOpen: false }), setN: () => set({ me: 'N', editP: false, pwOpen: false }),
+
+      // personal
+      meName: me.name, meEmail: me.email, meInitial: ini(me.name), mePhoto: me.photo,
+      hasPhoto: !!me.photo, noPhoto: !me.photo,
+      otherAcct: 'حساب ' + other.name,
+      otherName: other.name,
+      onPhoto: (e) => this.photoFrom(e, (u) => { setProf(s.me, { photo: u }); this.toastMsg('اتغيّرت الصورة'); }),
+      removePhoto: () => setProf(s.me, { photo: '' }),
+      editP: s.editP, notEditP: !s.editP,
+      pdName: s.pd.name, pdEmail: s.pd.email, pErr: !!s.pd.err, pErrText: s.pd.err,
+      startP: () => set({ editP: true, pd: { name: me.name, email: me.email, err: '' } }),
+      cancelP: () => set({ editP: false }),
+      onPName: (e) => set({ pd: Object.assign({}, this.state.pd, { name: e.target.value, err: '' }) }),
+      onPEmail: (e) => set({ pd: Object.assign({}, this.state.pd, { email: e.target.value, err: '' }) }),
+      saveP: () => {
+        const c = this.state; const n = (c.pd.name || '').trim(), em = (c.pd.email || '').trim();
+        if (!n) { set({ pd: Object.assign({}, c.pd, { err: 'اكتبوا الاسم اللي هيظهر.' }) }); return; }
+        if (!isEmail(em)) { set({ pd: Object.assign({}, c.pd, { err: 'البريد الإلكتروني مش مظبوط، راجعوه.' }) }); return; }
+        set({ prof: Object.assign({}, c.prof, { [c.me]: Object.assign({}, c.prof[c.me], { name: n, email: em }) }), editP: false });
+        this.toastMsg('اتحفظت بيانات حسابكم');
+      },
+      pwOpen: s.pwOpen, pwClosed: !s.pwOpen,
+      pwCur: s.pw.cur, pwNew: s.pw.nw, pwConf: s.pw.conf, pwErr: !!s.pw.err, pwErrText: s.pw.err,
+      openPw: () => set({ pwOpen: true, pw: { cur: '', nw: '', conf: '', err: '' } }),
+      closePw: () => set({ pwOpen: false }),
+      onPwCur: (e) => set({ pw: Object.assign({}, this.state.pw, { cur: e.target.value, err: '' }) }),
+      onPwNew: (e) => set({ pw: Object.assign({}, this.state.pw, { nw: e.target.value, err: '' }) }),
+      onPwConf: (e) => set({ pw: Object.assign({}, this.state.pw, { conf: e.target.value, err: '' }) }),
+      savePw: () => {
+        const p = this.state.pw;
+        let err = '';
+        if (!p.cur) err = 'اكتبوا كلمة السر الحالية.';
+        else if ((p.nw || '').length < 8) err = 'كلمة السر الجديدة لازم تكون ٨ حروف على الأقل.';
+        else if (p.nw !== p.conf) err = 'كلمتين السر مش زي بعض.';
+        if (err) { set({ pw: Object.assign({}, p, { err }) }); return; }
+        set({ pwOpen: false, pw: { cur: '', nw: '', conf: '', err: '' } });
+        this.toastMsg('اتحفظت كلمة السر (عرض تجريبي)');
+      },
+
+      // partner & space
+      kName: s.prof.K.name, nName: s.prof.N.name, kInitial: ini(s.prof.K.name), nInitial: ini(s.prof.N.name),
+      kPhoto: s.prof.K.photo, nPhoto: s.prof.N.photo,
+      kHasPhoto: !!s.prof.K.photo, kNoPhoto: !s.prof.K.photo, nHasPhoto: !!s.prof.N.photo, nNoPhoto: !s.prof.N.photo,
+      spName: s.sp.name, spTitle: s.sp.title,
+      editS: s.editS, notEditS: !s.editS, sdName: s.sd.name, sdTitle: s.sd.title, sErr: !!s.sd.err, sErrText: s.sd.err,
+      startS: () => set({ editS: true, sd: { name: s.sp.name, title: s.sp.title, err: '' } }),
+      cancelS: () => set({ editS: false }),
+      onSName: (e) => set({ sd: Object.assign({}, this.state.sd, { name: e.target.value, err: '' }) }),
+      onSTitle: (e) => set({ sd: Object.assign({}, this.state.sd, { title: e.target.value, err: '' }) }),
+      saveS: () => {
+        const c = this.state; const n = (c.sd.name || '').trim(), t = (c.sd.title || '').trim();
+        if (!n || !t) { set({ sd: Object.assign({}, c.sd, { err: 'اكتبوا اسم المساحة وعنوانها.' }) }); return; }
+        set({ sp: Object.assign({}, c.sp, { name: n, title: t }), editS: false });
+        this.toastMsg('اتحفظ اسم المساحة وعنوانها');
+      },
+      inviteLink,
+      copyLabel: s.copied ? 'اتنسخ' : 'انسخوا الرابط',
+      copyInvite: () => {
+        const ok = copyText(inviteLink);
+        set({ copied: true });
+        this.toastMsg(ok ? 'اتنسخ رابط الدعوة (تجريبي)' : 'اضغطوا على الرابط وانسخوه بإيديكم');
+        if (this._c) clearTimeout(this._c);
+        this._c = setTimeout(() => set({ copied: false }), 2500);
+      },
+      newInvite: () => { set({ inviteCode: 'KN-' + String(1000 + Math.floor(Math.random() * 8999)) + '-DEMO', copied: false }); this.toastMsg('اتعمل رابط دعوة جديد'); },
+
+      // appearance
+      pvBg: pv.bg, pvFg: pv.fg, pvAc: pv.ac,
+      hasCover: !!s.sp.cover, noCover: !s.sp.cover, coverUrl: s.sp.cover,
+      onCover: (e) => this.photoFrom(e, (u) => { set({ sp: Object.assign({}, this.state.sp, { cover: u }) }); this.toastMsg('اتحفظ الغلاف المشترك'); }),
+      removeCover: () => set({ sp: Object.assign({}, s.sp, { cover: '' }) }),
+      themes: themes.map((t) => ({
+        name: t.name, bg: t.bg, fg: t.fg, ac: t.ac,
+        on: s.themeSel === t.id, cls: s.themeSel === t.id ? 'on' : '', applied: s.theme === t.id,
+        pick: () => set({ themeSel: t.id })
+      })),
+      applyTheme: () => { set({ theme: s.themeSel }); this.toastMsg('اتطبّق الثيم على المساحة'); },
+
+      // song
+      hasSong: !!s.song, songTitle: s.song ? s.song.title : '', songArtist: s.song ? s.song.artist : '', songLink: s.song ? s.song.link : '',
+      notEditSong: !s.editSong, songConfirm: s.songConfirm, songNotConfirm: !s.songConfirm,
+      showSongForm: s.editSong || !s.song,
+      songFormTitle: s.song ? 'غيّروا الأغنية' : 'ضيفوا أغنيتكم',
+      canCancelSong: !!s.song,
+      sgLink: s.sg.link, sgTitle: s.sg.title, sgArtist: s.sg.artist, sgErr: !!s.sg.err, sgErrText: s.sg.err,
+      startSong: () => set({ editSong: true, songConfirm: false, sg: { link: s.song.link, title: s.song.title, artist: s.song.artist, err: '' } }),
+      cancelSong: () => set({ editSong: false }),
+      onSgLink: (e) => set({ sg: Object.assign({}, this.state.sg, { link: e.target.value, err: '' }) }),
+      onSgTitle: (e) => set({ sg: Object.assign({}, this.state.sg, { title: e.target.value, err: '' }) }),
+      onSgArtist: (e) => set({ sg: Object.assign({}, this.state.sg, { artist: e.target.value, err: '' }) }),
+      saveSong: () => {
+        const g = this.state.sg; const l = (g.link || '').trim();
+        if (!spotifyOk(l)) { set({ sg: Object.assign({}, g, { err: 'الرابط ده مش من Spotify. الصقوا رابط يبدأ بـ open.spotify.com.' }) }); return; }
+        set({ song: { link: l, title: (g.title || '').trim() || 'أغنية من Spotify', artist: (g.artist || '').trim() || 'فنان غير معروف' }, editSong: false });
+        this.toastMsg('اتحفظت أغنيتكم');
+      },
+      askRemoveSong: () => set({ songConfirm: true }),
+      cancelRemoveSong: () => set({ songConfirm: false }),
+      removeSong: () => { set({ song: null, songConfirm: false, editSong: false, sg: { link: '', title: '', artist: '', err: '' } }); this.toastMsg('اتشالت الأغنية'); },
+
+      // privacy
+      ...pwaVals,
+      toast: s.toast, toastText: s.toastText,
+      restartTour: () => { try { const st = JSON.parse(localStorage.getItem('ribat.v1')) || {}; st.onboarding = { step: 0, done: false }; localStorage.setItem('ribat.v1', JSON.stringify(st)); } catch (x) {} this.toastMsg('الجولة هتظهر تاني أول ما تفتحوا الصفحة الرئيسية.'); },
+      hasDemo: !!s.demoMsg, demoMsg: s.demoMsg, closeDemo: () => set({ demoMsg: '' }),
+      askOut: () => set({ dlg: 'out', ack: false }),
+      askLeave: () => set({ dlg: 'leave', ack: false }),
+      askDel: () => set({ dlg: 'del', ack: false }),
+      hasDlg: !!dd, stop: (ev) => { if (ev && ev.stopPropagation) ev.stopPropagation(); },
+      dlgTitle: dd ? dd.t : '', dlgIntro: dd ? dd.i : '', dlgPoints: dd ? dd.p.map((t) => ({ t })) : [],
+      dlgConfirm: dd ? dd.c : '', dlgAckNeeded: !!(dd && dd.ack), ack: s.ack,
+      confirmStyle: dd && dd.ack && !s.ack ? 'opacity:.45;cursor:not-allowed' : '',
+      toggleAck: () => set({ ack: !this.state.ack }),
+      closeDlg: () => set({ dlg: null, ack: false }),
+      confirmDlg: () => {
+        const c = this.state; const d = c.dlg ? D[c.dlg] : null;
+        if (!d) return;
+        if (d.ack && !c.ack) { this.toastMsg('علّموا على "فاهم" الأول.'); return; }
+        const msgs = { out: 'عرض تجريبي: لو ده كان حقيقي كنتوا اتسجلتوا خروج. لسه مسجلين هنا.', leave: 'عرض تجريبي: لو ده كان حقيقي كنتوا خرجتوا من المساحة، والذكريات المشتركة كانت هتفضل محفوظة لشريككم. ما حصلش أي تغيير.', del: 'عرض تجريبي: لو ده كان حقيقي كان حسابكم الشخصي اتمسح والذكريات المشتركة فضلت زي ما هي. ما اتمسحش أي حاجة.' };
+        set({ dlg: null, ack: false, demoMsg: msgs[c.dlg] });
+        this.toastMsg('ده عرض تجريبي، ما اتنفذش حاجة فعلية');
+      }
+    };
+  }
+}
+</script>
+</body>
+</html>

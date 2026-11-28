@@ -1,0 +1,1516 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#69483B"><link rel="apple-touch-icon" href="icon-192.png"><script>if("serviceWorker"in navigator&&location.protocol.startsWith("http"))addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})})</script>
+
+<title>RIBAT Space</title>
+<script src="./support.js"></script>
+<style>html.embed,html.embed body{background:transparent!important}html.embed x-dc>*:not(.ovl):not(helmet):not(style):not(link){display:none!important}</style>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Almarai:wght@300;400;700;800&family=Aref+Ruqaa:wght@400;700&display=swap">
+<style>
+body{margin:0;background:#F5EFE6}
+*{box-sizing:border-box}
+sc-for,sc-if{display:contents}
+.rb{font-family:'Almarai',system-ui,sans-serif;color:#69483B;background-color:#F5EFE6;background-image:radial-gradient(1100px 560px at 88% -8%,rgba(226,214,200,.75),transparent 62%),radial-gradient(900px 700px at 0% 42%,rgba(185,111,82,.07),transparent 66%);line-height:1.9;font-size:17px;overflow-x:hidden;position:relative;direction:rtl}
+.rb a{color:inherit;text-decoration:none}
+.rb h1,.rb h2,.rb h3,.rb p,.rb figure{margin:0}
+.hand{font-family:'Aref Ruqaa','Almarai',serif;font-weight:400}
+.brand-mark{width:64px;height:64px;margin:-14px -8px -14px 0;display:block;flex:none}
+.brand-word{font-family:'Aref Ruqaa','Almarai',serif;font-weight:700;font-size:34px;line-height:1;color:#69483B;padding-bottom:6px}
+.brand-sm{width:44px;height:44px;margin:-10px -6px -10px 0;display:block;flex:none}
+.brand-word-sm{font-family:'Aref Ruqaa','Almarai',serif;font-weight:700;font-size:24px;line-height:1;color:#69483B}
+@media (max-width:400px){.brand-mark{width:56px;height:56px;margin:-12px -7px -12px 0}.brand-word{font-size:30px}}
+
+.wrap{width:100%;max-width:1240px;margin:0 auto;padding-inline:clamp(20px,5vw,56px)}
+.eyebrow{font-size:14px;font-weight:700;color:#9C583D;display:flex;align-items:center;gap:12px}
+.eyebrow::before{content:"";width:28px;height:1px;background:#9C583D}
+:focus-visible{outline:2px solid #9C583D;outline-offset:3px}
+
+.nav-link{font-size:16px;padding:6px 2px;position:relative;opacity:.9;transition:opacity .2s}
+.nav-link::after{content:"";position:absolute;inset-inline:0;bottom:0;height:1px;background:#9C583D;transform:scaleX(0);transform-origin:right;transition:transform .35s}
+.nav-link:hover{opacity:1}
+.nav-link:hover::after{transform:scaleX(1)}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;font-family:inherit;font-weight:700;border:0;cursor:pointer;border-radius:3px;transition:background .25s,color .25s,transform .25s,box-shadow .25s}
+.btn-primary{background:#9C583D;color:#F5EFE6;padding:16px 30px;font-size:18px;box-shadow:0 10px 20px -12px rgba(105,72,59,.7)}
+.btn-primary:hover{background:#69483B;transform:translateY(-2px)}
+.btn-ghost{background:transparent;color:#69483B;padding:15px 24px;font-size:16px;border:1px solid rgba(105,72,59,.45)}
+.btn-ghost:hover{background:#E2D6C8}
+.btn-cream{background:#F5EFE6;color:#69483B;padding:20px 38px;font-size:22px;box-shadow:0 14px 28px -14px rgba(0,0,0,.5)}
+.btn-cream:hover{background:#fff;transform:translateY(-3px)}
+.link-quiet{font-family:inherit;font-size:15px;font-weight:700;color:#9C583D;background:none;border:0;padding:6px 0;cursor:pointer;border-bottom:1px dashed rgba(156,88,61,.6)}
+.link-quiet:hover{color:#69483B}
+
+.polaroid{position:relative;background:#FBF7F0;padding:12px 12px 0;box-shadow:0 1px 1px rgba(60,40,30,.12),0 12px 24px -10px rgba(60,40,30,.32),0 28px 44px -28px rgba(60,40,30,.3);transform:rotate(var(--r,0deg)) translateY(var(--y,0px));transition:transform .5s cubic-bezier(.2,.7,.2,1),box-shadow .5s}
+.polaroid:hover{transform:rotate(0deg) translateY(calc(var(--y,0px) - 8px));box-shadow:0 2px 2px rgba(60,40,30,.1),0 22px 34px -12px rgba(60,40,30,.36),0 38px 54px -28px rgba(60,40,30,.3)}
+.tape{position:absolute;top:-13px;left:50%;width:88px;height:26px;margin-left:-44px;background:rgba(226,214,200,.82);box-shadow:0 1px 2px rgba(60,40,30,.14);transform:rotate(var(--t,-3deg));z-index:2}
+.tape-side{left:auto;right:-26px;top:22px;margin:0;transform:rotate(38deg)}
+.photo{position:relative;overflow:hidden;background:#cbbba8}
+.photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.scene{position:absolute;inset:0}
+.film{position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,rgba(185,111,82,.26),transparent 38%),radial-gradient(120% 95% at 50% 42%,transparent 52%,rgba(40,25,20,.4))}
+.cap{padding:10px 6px 20px}
+.cap-top{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:38px}
+.cap-date{font-size:13px;font-weight:700;color:#9C583D}
+.cap-title{font-size:20px;font-weight:800;line-height:1.5;margin-top:0}
+.cap-desc{font-size:15px;line-height:1.85;margin-top:6px;color:rgba(105,72,59,.9)}
+.cap-note{font-size:20px;line-height:1.6;color:#9C583D;margin-top:10px;transform:rotate(-1.5deg)}
+.ctool{width:38px;height:38px;border:0;background:transparent;color:#69483B;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;border-radius:3px;opacity:.72;transition:opacity .2s,background .2s,color .2s;padding:0}
+.ctool:hover{opacity:1;background:#E2D6C8}
+.ctool-del:hover{color:#9C583D}
+.confirm-bar{display:flex;align-items:center;gap:6px;font-size:14px;font-weight:700;flex-wrap:wrap;justify-content:flex-end}
+.confirm-bar button{font-family:inherit;font-size:14px;font-weight:700;border:0;cursor:pointer;padding:6px 12px;border-radius:3px}
+
+.vchip{display:flex;align-items:center;gap:10px;margin-top:12px;padding:8px 12px 8px 14px;background:rgba(226,214,200,.55);border:1px solid rgba(105,72,59,.2)}
+.vplay{flex:none;width:36px;height:36px;border-radius:50%;border:0;background:#9C583D;color:#F5EFE6;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;padding:0;transition:background .2s,transform .2s}
+.vplay:hover{background:#69483B;transform:scale(1.06)}
+.vbars{flex:1;min-width:0;display:flex;align-items:center;gap:2px;height:24px;direction:rtl}
+.vtime{font-size:13px;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+
+.grid-m{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:48px 36px;align-items:start}
+.tile-add{border:1.5px dashed rgba(105,72,59,.5);background:rgba(251,247,240,.55);min-height:300px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:28px;text-align:center;cursor:pointer;font-family:inherit;color:#69483B;transform:rotate(1.2deg);transition:background .3s,transform .4s;width:100%}
+.tile-add:hover{background:#FBF7F0;transform:rotate(0deg) translateY(-6px)}
+
+.tl{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:28px}
+.tl-item{border-top:1px solid rgba(105,72,59,.38);padding-top:22px;position:relative}
+.tl-item::before{content:"";position:absolute;top:-6px;inset-inline-start:0;width:11px;height:11px;border-radius:50%;background:#B96F52}
+
+.paper-lines{background:#FBF7F0;background-image:repeating-linear-gradient(transparent 0 33px,rgba(105,72,59,.13) 33px 34px);background-position:0 12px}
+.story-text{font-size:18px;line-height:34px;white-space:pre-line;margin:0}
+.story-area{width:100%;font-family:inherit;font-size:18px;line-height:34px;color:#69483B;background:transparent;border:0;outline:none;resize:vertical;padding:0;direction:rtl}
+
+.song-cover{position:relative;width:200px;height:200px;z-index:2;box-shadow:0 18px 30px -14px rgba(40,25,20,.6)}
+.vinyl{position:absolute;top:8px;left:-70px;width:184px;height:184px;border-radius:50%;background:repeating-radial-gradient(circle at 50% 50%,#2b2220 0 2px,#3a2e2a 2px 4px);box-shadow:0 10px 20px -10px rgba(0,0,0,.6);transition:left .7s cubic-bezier(.2,.7,.2,1),transform 1.4s cubic-bezier(.2,.7,.2,1);z-index:1}
+.vinyl::after{content:"";position:absolute;inset:38%;border-radius:50%;background:#B96F52;box-shadow:0 0 0 4px #2b2220}
+.song:hover .vinyl{left:-96px;transform:rotate(220deg)}
+
+.field{width:100%;font-family:inherit;font-size:17px;color:#69483B;background:#fff9ef;border:1px solid rgba(105,72,59,.35);border-radius:3px;padding:12px 14px;outline:none;transition:border-color .2s,box-shadow .2s;direction:rtl}
+.field:focus{border-color:#9C583D;box-shadow:0 0 0 3px rgba(156,88,61,.18)}
+.field::placeholder{color:rgba(105,72,59,.6)}
+.cat{font-family:inherit;font-size:15px;font-weight:700;color:#69483B;background:transparent;border:1px dashed rgba(105,72,59,.5);padding:8px 16px;min-height:44px;cursor:pointer;border-radius:3px;transition:background .2s,color .2s}
+.cat:hover{background:#E2D6C8}
+.cat-on{background:#9C583D;border:1px solid #9C583D;color:#F5EFE6}
+.cat-on:hover{background:#69483B}
+.gs{flex:none;width:28px;height:28px;border:1px dashed #9C583D;display:grid;place-items:center;font-weight:800;font-size:14px;color:#9C583D}
+.nd{display:flex;align-items:center;gap:20px 24px;flex-wrap:wrap;position:relative;background:#FBF7F0;border:1px dashed rgba(105,72,59,.5);padding:20px 24px;box-shadow:0 14px 28px -20px rgba(60,40,30,.4)}
+.ob-dot{width:28px;height:4px;background:rgba(105,72,59,.25);border-radius:2px;transition:background .3s}
+.ob-dot-on{background:#9C583D}
+.drop{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;border:1.5px dashed rgba(105,72,59,.5);background:rgba(226,214,200,.35);min-height:140px;padding:16px;text-align:center;cursor:pointer;position:relative;overflow:hidden;transition:background .25s}
+.drop:hover{background:rgba(226,214,200,.7)}
+
+.opt{position:relative;flex:1 1 230px;display:flex;align-items:center;gap:14px;text-align:right;font-family:inherit;color:#69483B;cursor:pointer;padding:16px 18px;border:1.5px dashed rgba(105,72,59,.5);background:transparent;border-radius:3px;transition:background .3s,border-color .3s,box-shadow .3s,transform .3s}
+.opt:hover{background:rgba(251,247,240,.8);transform:translateY(-2px)}
+.opt-on{border:1.5px solid #9C583D;background:#FBF7F0;box-shadow:0 10px 20px -14px rgba(60,40,30,.5)}
+.opt-ic{flex:none;width:46px;height:46px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;background:rgba(226,214,200,.7);color:#69483B;transition:background .3s,color .3s}
+.opt-on .opt-ic{background:#9C583D;color:#F5EFE6}
+.opt-check{position:absolute;top:10px;left:10px;width:22px;height:22px;border-radius:50%;background:#9C583D;color:#F5EFE6;display:inline-flex;align-items:center;justify-content:center}
+
+.vpanel{position:relative;display:flex;flex-direction:column;align-items:center;gap:14px;background:#FBF7F0;border:1px solid rgba(105,72,59,.22);padding:26px clamp(16px,4vw,32px) 24px;text-align:center;box-shadow:0 10px 24px -18px rgba(60,40,30,.5)}
+.vtimer{font-size:44px;font-weight:300;line-height:1.1;font-variant-numeric:tabular-nums;color:#69483B}
+.vwave{width:100%;height:64px;display:flex;align-items:center;justify-content:center;gap:3px;direction:rtl}
+.vb{flex:1 1 0;min-width:2px;max-width:6px;border-radius:3px;transition:height .12s}
+.mic{position:relative;width:92px;height:92px;border-radius:50%;border:0;background:#9C583D;color:#F5EFE6;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;padding:0;box-shadow:0 14px 26px -12px rgba(105,72,59,.8);transition:transform .3s,background .3s}
+.mic:hover{transform:scale(1.05);background:#69483B}
+.mic-live{cursor:default;background:#B96F52}
+.mic-live:hover{transform:none;background:#B96F52}
+.mic-rec::before,.mic-rec::after{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid #B96F52;animation:ring 2.2s ease-out infinite}
+.mic-rec::after{animation-delay:1.1s}
+@keyframes ring{from{transform:scale(1);opacity:.7}to{transform:scale(1.9);opacity:0}}
+.mic-paused{background:rgba(105,72,59,.55)}
+.rdot{display:inline-block;width:9px;height:9px;border-radius:50%;background:#B96F52;animation:blink 1.2s ease-in-out infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.25}}
+.rbtn-wrap{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:13px;font-weight:700}
+.rbtn{width:54px;height:54px;border-radius:50%;border:1px solid rgba(105,72,59,.45);background:#F5EFE6;color:#69483B;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;padding:0;transition:background .25s,transform .25s,color .25s}
+.rbtn:hover{background:#E2D6C8;transform:translateY(-2px)}
+.rbtn-primary{background:#9C583D;border-color:#9C583D;color:#F5EFE6}
+.rbtn-primary:hover{background:#69483B}
+
+@keyframes rise{from{opacity:0;translate:0 24px}to{opacity:1;translate:0 0}}
+.rise{animation:rise .95s cubic-bezier(.2,.7,.2,1) both}
+.d1{animation-delay:.1s}.d2{animation-delay:.3s}.d3{animation-delay:.5s}
+.ctool{width:44px;height:44px}
+.vtimer,.vtime{direction:ltr;unicode-bidi:isolate}
+.vtime{text-align:right}
+.rb header>a:first-child{min-height:44px}
+.rb footer .nav-link{padding:0 10px}
+.vplay{width:44px;height:44px}
+.btn{min-height:46px}
+.link-quiet{min-height:44px;display:inline-flex;align-items:center}
+.xbtn{min-width:44px;min-height:44px;display:inline-flex;align-items:center;justify-content:center}
+.confirm-bar button{min-height:40px;padding:8px 14px}
+.nav-link{min-height:44px;display:inline-flex;align-items:center}
+@media (max-width:900px){
+  .hero-art{aspect-ratio:1/1.3!important}
+  .hero-note{width:50%!important;right:2%!important}
+}
+.bell{position:relative;display:inline-flex;width:44px;height:44px;align-items:center;justify-content:center;color:#69483B;order:3}
+.bell:hover{color:#9C583D}
+.bell-n{position:absolute;top:2px;inset-inline-start:0;min-width:18px;height:18px;padding:0 4px;background:#9C583D;color:#F5EFE6;font-size:11px;font-weight:800;border-radius:9px;display:grid;place-items:center;line-height:1}
+@media (max-width:700px){
+  .bell{order:0}
+  .nav-links{width:100%;display:grid!important;grid-template-columns:repeat(4,1fr);gap:0!important;border-block:1px dashed rgba(105,72,59,.35)}
+  .nav-links .nav-link{justify-content:center;font-size:15px;padding:0 2px;text-align:center}
+  .nav-links .nav-link::after{inset-inline:18%}
+  .song-cover{width:170px;height:170px}
+  .vinyl{width:156px;height:156px;left:-56px}
+  .hide-sm{display:none!important}
+  .vtimer{font-size:38px}
+  .hero-art{aspect-ratio:1/1.5!important;max-width:420px!important}
+  .hero-note{width:50%!important;right:2%!important}
+  .tape-side{display:none}
+  .grid-m .photo{aspect-ratio:4/3!important}
+  .cap-date{font-size:14px}
+  .vtime{font-size:14px}
+  .ovl{padding:12px!important}
+  .act-bar{position:sticky;bottom:0;z-index:3;background:#F5EFE6;margin-inline:-22px;padding:12px 22px 6px;border-top:1px dashed rgba(105,72,59,.35)}
+  .act-bar .btn{flex:1 1 140px}
+  .btn-cream{padding:16px 28px;font-size:19px}
+}
+@media (max-width:400px){
+  .hero-art{aspect-ratio:1/1.55!important}
+  .hero-art figcaption{font-size:18px!important}
+}
+@media (max-width:360px){
+  .nav-links .nav-link{font-size:14px}
+  .wrap{padding-inline:16px}
+  .rb{font-size:16px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</helmet>
+
+<div class="rb" id="top" style="min-height:100vh">
+
+<svg aria-hidden="true" style="position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:70;opacity:.1;mix-blend-mode:multiply">
+<filter id="grainF"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 .4  0 0 0 0 .28  0 0 0 0 .22  0 0 0 .9 0"/></filter>
+<rect width="100%" height="100%" filter="url(#grainF)"/>
+</svg>
+
+<header class="wrap" style="display:flex;align-items:center;justify-content:space-between;gap:16px 32px;flex-wrap:wrap;padding-top:30px;padding-bottom:18px">
+  <a href="#top" aria-label="رِباط" class="brand" style="display:flex;align-items:center;gap:6px">
+    <img src="logo-square.png" alt="" width="64" height="64" class="brand-mark">
+    <span class="brand-word">رِباط</span>
+  </a>
+  <a class="bell" href="Notifications.dc.html" aria-label="{{bellLabel}}"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 17V11a6 6 0 0112 0v6l1.5 2h-15z"/><path d="M10 21a2 2 0 004 0"/></svg><sc-if value="{{hasBell}}" hint-placeholder-val="{{ false }}"><span class="bell-n">{{bellN}}</span></sc-if></a>
+  <nav class="nav-links" aria-label="التنقل" style="display:flex;align-items:center;gap:36px;flex-wrap:wrap">
+    <a class="nav-link" href="Story.dc.html">قصتنا</a>
+    <a class="nav-link" href="Memories.dc.html">ذكرياتنا</a>
+    <a class="nav-link" href="Timeline.dc.html">رحلتنا</a>
+    <a class="nav-link" href="Settings.dc.html">الإعدادات</a>
+  </nav>
+</header>
+
+<section class="wrap" style="display:flex;flex-wrap:wrap;align-items:center;gap:48px clamp(32px,6vw,88px);padding-top:clamp(24px,5vw,56px);padding-bottom:clamp(64px,8vw,112px)">
+  <div class="rise" style="flex:1 1 400px;min-width:0;display:flex;flex-direction:column;gap:28px;align-items:flex-start">
+    <div class="eyebrow">مساحة خاصة بيكم إنتم الاتنين</div>
+    <h1 style="font-size:clamp(42px,6.4vw,88px);line-height:1.22;font-weight:300;letter-spacing:0">
+      أهلًا بيكم في<br>
+      <span style="font-weight:800;color:{{accent}};position:relative;display:inline-block">عالمكم الصغير
+        <svg viewBox="0 0 240 14" preserveAspectRatio="none" aria-hidden="true" style="position:absolute;inset-inline:0;bottom:-6px;width:100%;height:12px"><path d="M2 9C40 2 78 13 118 6S196 4 238 9" stroke="#B96F52" stroke-width="3" fill="none" stroke-linecap="round"/></svg>
+      </span>
+    </h1>
+    <p class="hand" style="font-size:clamp(30px,3.6vw,42px);line-height:1.4;color:#69483B;display:flex;align-items:baseline;gap:14px;flex-wrap:wrap">
+      <span>كريم</span><span style="font-family:'Almarai',sans-serif;font-size:20px;color:#B96F52">و</span><span>نور</span>
+    </p>
+    <div style="display:flex;align-items:stretch;gap:0;border:1px dashed rgba(105,72,59,.5);background:rgba(251,247,240,.6);max-width:100%">
+      <div style="padding:14px 22px;display:flex;flex-direction:column;justify-content:center;border-inline-end:1px dashed rgba(105,72,59,.5)">
+        <span style="font-size:13px;font-weight:700;color:#9C583D">مع بعض من</span>
+        <span style="font-size:22px;font-weight:800;line-height:1.5;white-space:nowrap">١٤ مارس ٢٠٢٢</span>
+      </div>
+      <div style="padding:14px 22px;display:flex;flex-direction:column;justify-content:center;min-width:0">
+        <span style="font-size:30px;font-weight:800;line-height:1.2;color:#9C583D">{{totalDays}}</span>
+        <span style="font-size:14px;line-height:1.6">يوم، يعني {{sinceText}}</span>
+      </div>
+    </div>
+    <div style="display:flex;gap:14px;flex-wrap:wrap;align-items:center">
+      <button class="btn btn-primary" onClick="{{openAdd}}">
+        <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M9 2v14M2 9h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        ضيفوا ذكرى جديدة
+      </button>
+      <a class="btn btn-ghost" href="#memories">شوفوا ذكرياتكم</a>
+    </div>
+  </div>
+
+  <div class="rise d2 hero-art" style="flex:1 1 400px;max-width:560px;min-width:0;position:relative;width:100%;aspect-ratio:1/1.06;margin-inline:auto">
+    <figure class="polaroid" style="--r:2.5deg;position:absolute;top:0;right:2%;width:66%;margin:0">
+      <div class="tape" style="--t:-4deg"></div>
+      <div class="photo" style="aspect-ratio:4/5">
+        <svg viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice" style="position:absolute;inset:0;width:100%;height:100%" aria-hidden="true">
+          <defs><linearGradient id="cvSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EBCDAA"/><stop offset=".55" stop-color="#E5A47A"/><stop offset="1" stop-color="#B96F52"/></linearGradient></defs>
+          <rect width="400" height="500" fill="url(#cvSky)"/>
+          <circle cx="282" cy="262" r="48" fill="#FBE7C6" opacity=".92"/>
+          <path d="M0 340C80 310 160 330 240 314S356 322 400 308V500H0Z" fill="#7A5445"/>
+          <path d="M0 392C100 360 220 392 400 360V500H0Z" fill="#5A3D33"/>
+          <circle cx="168" cy="276" r="15" fill="#2F211C"/>
+          <path d="M144 384L147 322Q168 300 191 322L194 384Z" fill="#2F211C"/>
+          <circle cx="216" cy="282" r="14" fill="#3A2822"/>
+          <path d="M196 384L199 328Q217 308 237 328L240 384Z" fill="#3A2822"/>
+        </svg>
+        <div class="film"></div>
+      </div>
+      <figcaption class="hand" style="font-size:22px;color:#69483B;padding:12px 6px 16px;line-height:1.5">أول صورة لينا سوا · مارس ٢٠٢٢</figcaption>
+    </figure>
+
+    <figure class="polaroid rise d3" style="--r:-5deg;position:absolute;left:0;bottom:4%;width:46%;margin:0;z-index:3">
+      <div class="tape" style="--t:3deg;width:64px;margin-left:-32px"></div>
+      <div class="photo" style="aspect-ratio:1/1">
+        <div class="scene" style="background:{{heroSceneBg}}"></div>
+        <div class="film"></div>
+      </div>
+      <div style="height:42px"></div>
+    </figure>
+
+    <div class="rise d3 hero-note" style="position:absolute;right:6%;bottom:0;width:44%;z-index:4;transform:rotate(2deg);background:#F7F1E6;background-image:repeating-linear-gradient(transparent 0 25px,rgba(105,72,59,.14) 25px 26px);padding:16px 16px 12px;box-shadow:0 12px 22px -12px rgba(60,40,30,.4)">
+      <div class="tape" style="--t:-2deg;width:60px;margin-left:-30px;top:-12px"></div>
+      <p class="hand" style="font-size:clamp(16px,1.9vw,20px);line-height:26px;color:#9C583D">وإحنا مش واخدين بالنا إنها هتبقى الغلاف</p>
+    </div>
+  </div>
+</section>
+
+<section class="wrap" style="margin-top:calc(-1 * clamp(24px,4vw,56px));padding-bottom:clamp(40px,5vw,72px);display:flex;flex-direction:column;gap:14px">
+  <sc-if value="{{obResume}}" hint-placeholder-val="{{ false }}">
+    <div style="display:flex;align-items:center;gap:12px 18px;flex-wrap:wrap;border:1px dashed #9C583D;background:rgba(226,214,200,.5);padding:10px 16px">
+      <span style="font-size:15px;font-weight:700">جولة تجهيز المساحة لسه ما خلصتش · {{obProgress}}</span>
+      <button class="link-quiet" onClick="{{obOpenNow}}" style="margin-inline-start:auto">كمّلوا من مكانكم</button>
+    </div>
+  </sc-if>
+  <sc-if value="{{hasNext}}" hint-placeholder-val="{{ true }}">
+    <div class="nd" aria-label="أقرب تاريخ مهم">
+      <div class="tape" style="--t:-2deg;width:64px;margin-left:-32px"></div>
+      <div style="flex:none;width:78px;border:1px dashed rgba(105,72,59,.5);display:flex;flex-direction:column;align-items:center;padding:8px 4px;background:rgba(226,214,200,.4);line-height:1.3">
+        <span style="font-size:30px;font-weight:800;color:#9C583D">{{ndDay}}</span>
+        <span style="font-size:13px;font-weight:700">{{ndMonth}}</span>
+      </div>
+      <div style="flex:1 1 260px;min-width:0;display:flex;flex-direction:column;gap:2px">
+        <span style="font-size:13px;font-weight:700;color:#9C583D;letter-spacing:.04em">أقرب تاريخ مهم</span>
+        <h3 style="font-size:clamp(21px,2.4vw,26px);font-weight:800;line-height:1.5">{{ndTitle}} <span class="hand" style="font-size:.9em;color:#9C583D;font-weight:400">· {{ndWhen}}</span></h3>
+        <p style="font-size:15px;line-height:1.8;color:rgba(105,72,59,.92)">{{ndHint}}</p>
+      </div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">
+        <a class="btn btn-ghost" href="Story.dc.html#dates">كل تواريخكم</a>
+      </div>
+    </div>
+  </sc-if>
+  <sc-if value="{{noNext}}" hint-placeholder-val="{{ false }}">
+    <div class="nd">
+      <div style="flex:1 1 260px;display:flex;flex-direction:column;gap:2px">
+        <span style="font-size:13px;font-weight:700;color:#9C583D">أقرب تاريخ مهم</span>
+        <p style="font-size:17px;font-weight:700">لسه مفيش تواريخ جاية.</p>
+        <p style="font-size:15px;color:rgba(105,72,59,.9)">ضيفوا ذكرى أو عيد ميلاد، والمساحة هتفكركم بيه قبل ميعاده.</p>
+      </div>
+      <a class="btn btn-ghost" href="Story.dc.html#dates">ضيفوا تاريخ</a>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{hasOtd}}" hint-placeholder-val="{{ false }}">
+    <div class="nd" style="border-color:#9C583D">
+      <div style="flex:1 1 280px;min-width:0;display:flex;flex-direction:column;gap:4px">
+        <span style="font-size:13px;font-weight:700;color:#9C583D;letter-spacing:.04em">في نفس اليوم</span>
+        <h3 style="font-size:21px;font-weight:800;line-height:1.5">{{otdTitle}}</h3>
+        <p style="font-size:15.5px;line-height:1.8">{{otdText}}</p>
+      </div>
+      <a class="btn btn-ghost" href="Memories.dc.html" style="min-height:44px">افتحوا الذكريات</a>
+    </div>
+  </sc-if>
+
+
+</section>
+
+<sc-if value="{{hasFeat}}" hint-placeholder-val="{{ true }}">
+<section id="featured" style="background:#E2D6C8;background-image:radial-gradient(800px 400px at 15% 0%,rgba(251,247,240,.55),transparent 65%);padding-block:clamp(64px,8vw,112px)">
+  <div class="wrap" style="display:flex;flex-wrap:wrap;align-items:center;gap:56px clamp(32px,5vw,80px)">
+    <figure class="polaroid" style="--r:-1.2deg;flex:1.35 1 440px;min-width:0;padding:14px 14px 0;margin:0">
+      <div class="tape" style="--t:-5deg"></div>
+      <div class="tape tape-side" style="--t:38deg"></div>
+      <div class="photo" style="aspect-ratio:3/2">
+        <sc-if value="{{featNoPhoto}}" hint-placeholder-val="{{ true }}"><div class="scene" style="background:{{featBg}}"></div></sc-if>
+        <sc-if value="{{featHasPhoto}}" hint-placeholder-val="{{ false }}"><img src="{{featPhoto}}" alt="{{featAlt}}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"></sc-if>
+        <div class="film"></div>
+      </div>
+      <sc-if value="{{featHasCap}}" hint-placeholder-val="{{ true }}"><figcaption class="hand" style="font-size:24px;color:#69483B;padding:14px 8px 18px;line-height:1.5">{{featCap}}</figcaption></sc-if>
+      <sc-if value="{{featNoCap}}" hint-placeholder-val="{{ false }}"><div style="height:22px"></div></sc-if>
+    </figure>
+
+    <div style="flex:1 1 340px;min-width:0;display:flex;flex-direction:column;gap:18px;align-items:flex-start">
+      <div class="eyebrow">{{featEyebrow}}</div>
+      <span style="font-size:15px;font-weight:700;color:#9C583D">{{featDate}}</span>
+      <h2 style="font-size:clamp(34px,4.4vw,56px);line-height:1.25;font-weight:800">{{featTitle}}</h2>
+      <p style="font-size:18px;line-height:2;max-width:460px">{{featDesc}}</p>
+      <sc-if value="{{featHasNote}}" hint-placeholder-val="{{ true }}">
+      <div style="display:flex;align-items:center;gap:14px;margin-top:4px">
+        <svg width="64" height="44" viewBox="0 0 64 44" fill="none" aria-hidden="true" style="flex:none"><path d="M60 38C40 40 20 30 12 8M12 8l-2 14M12 8l13 6" stroke="#9C583D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <p class="hand" style="font-size:25px;line-height:1.5;color:#9C583D;transform:rotate(-2deg)">{{featNote}}</p>
+      </div>
+      </sc-if>
+      <a class="btn btn-ghost" href="#memories" style="margin-top:10px">كل الذكريات</a>
+    </div>
+  </div>
+</section>
+</sc-if>
+
+<section id="memories" class="wrap" style="padding-top:clamp(72px,9vw,128px);padding-bottom:clamp(56px,7vw,96px)">
+  <div style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:20px 32px;margin-bottom:clamp(40px,5vw,64px)">
+    <div style="display:flex;flex-direction:column;gap:10px">
+      <div class="eyebrow">الألبوم</div>
+      <h2 style="font-size:clamp(36px,5vw,64px);line-height:1.2;font-weight:800">ذكرياتنا</h2>
+      <p style="font-size:18px;max-width:440px">كل لحظة صغيرة اتحفظت هنا، مترتبة زي ما حصلت. وإنتم الاتنين تقدروا تضيفوا وتعدلوا وتمسحوا.</p>
+    </div>
+    <div style="display:flex;flex-direction:column;align-items:flex-start;gap:6px">
+      <span class="hand" style="font-size:26px;color:#9C583D">{{countText}}</span>
+      <button class="link-quiet" onClick="{{toggleEmpty}}">{{emptyToggleLabel}}</button>
+    </div>
+  </div>
+
+  <sc-if value="{{hasMemories}}" hint-placeholder-val="{{ true }}">
+    <div class="grid-m">
+      <sc-for list="{{memories}}" as="m" hint-placeholder-count="6">
+        <article class="polaroid" style="--r:{{m.rot}};--y:{{m.y}}">
+          <div class="tape" style="--t:{{m.tape}}"></div>
+          <div class="photo" style="aspect-ratio:1/1">
+            <sc-if value="{{m.hasPhoto}}" hint-placeholder-val="{{ false }}"><img src="{{m.photoUrl}}" alt="{{m.title}}"></sc-if>
+            <sc-if value="{{m.noPhoto}}" hint-placeholder-val="{{ true }}"><div class="scene" style="background:{{m.bg}}"></div></sc-if>
+            <div class="film"></div>
+            <sc-if value="{{m.multi}}" hint-placeholder-val="{{ false }}"><span style="position:absolute;top:10px;right:10px;z-index:3;background:rgba(60,40,30,.72);color:#F5EFE6;font-size:12.5px;font-weight:700;padding:2px 10px;line-height:1.7">{{m.count}} صور</span></sc-if>
+          </div>
+          <div class="cap">
+            <div class="cap-top">
+              <span class="cap-date">{{m.dateLine}}</span>
+              <sc-if value="{{m.notConfirming}}" hint-placeholder-val="{{ true }}">
+                <div style="display:flex;align-items:center">
+                  <button class="ctool" onClick="{{m.edit}}" aria-label="عدّلوا الذكرى">
+                    <svg width="17" height="17" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2 14l1-4L11.5 1.5a1.4 1.4 0 012 2L5 12l-3 2z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>
+                  </button>
+                  <button class="ctool ctool-del" onClick="{{m.askDel}}" aria-label="امسحوا الذكرى">
+                    <svg width="17" height="17" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2.5 4h11M6 4V2.5h4V4M4 4l.7 9.5h6.6L12 4M6.6 6.5v4.5M9.4 6.5v4.5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  </button>
+                </div>
+              </sc-if>
+              <sc-if value="{{m.confirming}}" hint-placeholder-val="{{ false }}">
+                <div class="confirm-bar">
+                  <span>تمسحوها؟</span>
+                  <button onClick="{{m.yes}}" style="background:#9C583D;color:#F5EFE6">امسحوها</button>
+                  <button onClick="{{m.no}}" style="background:#E2D6C8;color:#69483B">لأ</button>
+                </div>
+              </sc-if>
+            </div>
+            <h3 class="cap-title">{{m.title}}</h3>
+            <p class="cap-desc">{{m.desc}}</p>
+            <sc-if value="{{m.hasAudio}}" hint-placeholder-val="{{ false }}">
+              <div class="vchip">
+                <sc-if value="{{m.notPlaying}}" hint-placeholder-val="{{ true }}">
+                  <button class="vplay" onClick="{{m.play}}" aria-label="شغلوا الحكاية الصوتية"><svg width="14" height="14" viewBox="0 0 18 18" fill="currentColor" aria-hidden="true"><path d="M5 2.5v13l11-6.5z"/></svg></button>
+                </sc-if>
+                <sc-if value="{{m.isPlaying}}" hint-placeholder-val="{{ false }}">
+                  <button class="vplay" onClick="{{m.play}}" aria-label="وقفوا الحكاية الصوتية"><svg width="14" height="14" viewBox="0 0 18 18" fill="currentColor" aria-hidden="true"><rect x="4" y="3" width="3.6" height="12" rx="1"/><rect x="10.4" y="3" width="3.6" height="12" rx="1"/></svg></button>
+                </sc-if>
+                <div class="vbars">
+                  <sc-for list="{{m.bars}}" as="b" hint-placeholder-count="26"><span class="vb" style="height:{{b.h}};background:{{b.c}}"></span></sc-for>
+                </div>
+                <span class="vtime">{{m.timeText}}</span>
+              </div>
+            </sc-if>
+            <sc-if value="{{m.hasNote}}" hint-placeholder-val="{{ false }}"><p class="hand cap-note">{{m.note}}</p></sc-if>
+          </div>
+        </article>
+      </sc-for>
+      <button class="tile-add" onClick="{{openAdd}}" style="align-self:stretch">
+        <svg width="44" height="44" viewBox="0 0 44 44" fill="none" aria-hidden="true"><circle cx="22" cy="22" r="20" stroke="#9C583D" stroke-width="1.5" stroke-dasharray="3 5"/><path d="M22 13v18M13 22h18" stroke="#9C583D" stroke-width="2" stroke-linecap="round"/></svg>
+        <span style="font-size:19px;font-weight:800">مكان لذكرى جديدة</span>
+        <span class="hand" style="font-size:22px;color:#9C583D;line-height:1.5">لسه فيه صفحات فاضية في الألبوم</span>
+      </button>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{showEmpty}}" hint-placeholder-val="{{ false }}">
+    <div style="position:relative;border:1px solid rgba(105,72,59,.25);background:#FBF7F0;padding:clamp(40px,7vw,88px) clamp(20px,5vw,64px);display:flex;flex-direction:column;align-items:center;text-align:center;gap:18px;overflow:hidden">
+      <div aria-hidden="true" style="position:absolute;top:16px;right:16px;width:36px;height:36px;border-top:3px solid #B96F52;border-right:3px solid #B96F52"></div>
+      <div aria-hidden="true" style="position:absolute;top:16px;left:16px;width:36px;height:36px;border-top:3px solid #B96F52;border-left:3px solid #B96F52"></div>
+      <div aria-hidden="true" style="position:absolute;bottom:16px;right:16px;width:36px;height:36px;border-bottom:3px solid #B96F52;border-right:3px solid #B96F52"></div>
+      <div aria-hidden="true" style="position:absolute;bottom:16px;left:16px;width:36px;height:36px;border-bottom:3px solid #B96F52;border-left:3px solid #B96F52"></div>
+      <div aria-hidden="true" style="display:flex;gap:18px;align-items:flex-end;margin-bottom:10px">
+        <div style="width:84px;height:104px;border:1.5px dashed rgba(105,72,59,.5);transform:rotate(-7deg);background:rgba(226,214,200,.35)"></div>
+        <div style="width:104px;height:128px;border:1.5px dashed rgba(156,88,61,.7);transform:rotate(2deg);background:rgba(226,214,200,.55)"></div>
+        <div style="width:84px;height:104px;border:1.5px dashed rgba(105,72,59,.5);transform:rotate(8deg);background:rgba(226,214,200,.35)"></div>
+      </div>
+      <h3 style="font-size:clamp(26px,3.4vw,38px);font-weight:800;line-height:1.4">الألبوم لسه على أول صفحة</h3>
+      <p style="font-size:18px;max-width:460px">كل ذكرى بتبدأ بصورة وكلمتين، أو بصوتكم وإنتم بتحكوها. ضيفوا أول واحدة وهتلاقوها هنا مترتبة بالتاريخ.</p>
+      <p class="hand" style="font-size:26px;color:#9C583D;transform:rotate(-1.5deg)">ابدأوا بأي حاجة، حتى قهوة عادية</p>
+      <button class="btn btn-primary" onClick="{{openAdd}}" style="margin-top:8px">ضيفوا أول ذكرى</button>
+    </div>
+  </sc-if>
+</section>
+
+<section id="timeline" class="wrap" style="padding-block:clamp(40px,5vw,72px)">
+  <div style="display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:36px">
+    <div style="display:flex;flex-direction:column;gap:10px">
+      <div class="eyebrow">رحلتنا</div>
+      <h2 style="font-size:clamp(28px,3.6vw,42px);font-weight:800;line-height:1.3">محطات مش هننساها</h2>
+    </div>
+    <a class="btn btn-ghost" href="Timeline.dc.html">رحلتنا كاملة</a>
+  </div>
+  <sc-if value="{{hasMiles}}" hint-placeholder-val="{{ true }}">
+  <div class="tl">
+    <sc-for list="{{homeMiles}}" as="k" hint-placeholder-count="4">
+      <div class="tl-item">
+        <span class="hand" style="font-size:30px;color:#9C583D;line-height:1.3;display:block">{{k.dm}}</span>
+        <span style="font-size:14px;font-weight:700;color:#9C583D;display:block;margin-bottom:8px">{{k.year}}{{k.soon}}</span>
+        <h3 style="font-size:19px;font-weight:800;line-height:1.5;margin:0 0 4px">{{k.title}}</h3>
+        <p style="font-size:16px;line-height:1.8">{{k.note}}</p>
+      </div>
+    </sc-for>
+  </div>
+  </sc-if>
+  <sc-if value="{{noMiles}}" hint-placeholder-val="{{ false }}">
+    <p style="font-size:17px;line-height:1.9;max-width:520px">لسه مفيش محطات. ضيفوا أول محطة مهمة في حكايتكم وهتظهر هنا.</p>
+    <a class="btn btn-primary" href="Story.dc.html#dates" style="margin-top:14px">ضيفوا محطة</a>
+  </sc-if>
+</section>
+
+<section id="story" class="wrap" style="display:flex;flex-wrap:wrap;gap:56px clamp(32px,6vw,88px);align-items:flex-start;padding-block:clamp(56px,7vw,104px)">
+  <div style="flex:1.5 1 440px;min-width:0;display:flex;flex-direction:column;gap:22px">
+    <div style="display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap">
+      <div style="display:flex;flex-direction:column;gap:8px">
+        <div class="eyebrow">قصتنا</div>
+        <h2 style="font-size:clamp(32px,4.2vw,52px);line-height:1.25;font-weight:800">إزاي بدأت الحكاية</h2>
+      </div>
+      <sc-if value="{{notEditing}}" hint-placeholder-val="{{ true }}">
+        <button class="btn btn-ghost" onClick="{{startEdit}}">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2 14l1-4L11.5 1.5a1.4 1.4 0 012 2L5 12l-3 2z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>
+          عدّلوا القصة
+        </button>
+      </sc-if>
+    </div>
+    <div class="paper-lines" style="position:relative;padding:34px clamp(22px,4vw,48px) 30px;box-shadow:0 14px 30px -18px rgba(60,40,30,.38),0 1px 1px rgba(60,40,30,.12);border-inline-start:2px solid rgba(185,111,82,.5);transform:rotate(-.4deg)">
+      <sc-if value="{{notEditing}}" hint-placeholder-val="{{ true }}">
+        <p class="story-text">{{story}}</p>
+      </sc-if>
+      <sc-if value="{{editing}}" hint-placeholder-val="{{ false }}">
+        <div style="display:flex;flex-direction:column;gap:16px">
+          <label for="storyBox" class="hand" style="font-size:22px;color:#9C583D">اكتبوا قصتكم بالطريقة اللي تحبوها</label>
+          <textarea id="storyBox" class="story-area" rows="8" value="{{draft}}" onChange="{{onDraft}}"></textarea>
+          <div style="display:flex;gap:12px;flex-wrap:wrap">
+            <button class="btn btn-primary" onClick="{{saveStory}}" style="padding:12px 24px;font-size:17px">احفظوا القصة</button>
+            <button class="btn btn-ghost" onClick="{{cancelEdit}}" style="padding:11px 22px">إلغاء</button>
+          </div>
+        </div>
+      </sc-if>
+      <p class="hand" style="margin-top:18px;font-size:22px;color:#9C583D;line-height:1.5">اتكتبت في نوفمبر ٢٠٢٦</p>
+    </div>
+  </div>
+
+  <div id="song" class="song" style="flex:1 1 340px;min-width:0;display:flex;flex-direction:column;gap:22px;align-items:flex-start">
+    <div class="eyebrow">أغنيتنا</div>
+    <sc-if value="{{hasSongNow}}" hint-placeholder-val="{{ true }}">
+    <div style="position:relative;padding-inline-start:8px;padding-block:14px;margin-inline-start:70px">
+      <div class="vinyl" aria-hidden="true"></div>
+      <div class="song-cover" aria-hidden="true">
+        <svg viewBox="0 0 200 200" width="100%" height="100%" style="display:block">
+          <defs><linearGradient id="songBg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2E2A33"/><stop offset="1" stop-color="#69483B"/></linearGradient></defs>
+          <rect width="200" height="200" fill="url(#songBg)"/>
+          <circle cx="82" cy="96" r="38" fill="#F3E3C6" opacity=".95"/>
+          <circle cx="122" cy="108" r="38" fill="#E7A27E" opacity=".9"/>
+          <circle cx="122" cy="108" r="38" fill="none" stroke="#F3E3C6" stroke-width="1" opacity=".6"/>
+          <path d="M20 166h160" stroke="#F3E3C6" stroke-width="1" opacity=".35"/>
+        </svg>
+        <div class="film"></div>
+      </div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:2px;min-width:0;max-width:100%">
+      <h3 style="font-size:36px;font-weight:800;line-height:1.3;overflow-wrap:anywhere">{{songNowTitle}}</h3>
+      <sc-if value="{{songNowHasArtist}}" hint-placeholder-val="{{ true }}"><span style="font-size:17px;color:#9C583D;font-weight:700">{{songNowArtist}}</span></sc-if>
+    </div>
+    <sc-if value="{{songNowHasWhy}}" hint-placeholder-val="{{ true }}"><p class="hand" style="font-size:24px;line-height:1.6;color:#69483B;max-width:340px;transform:rotate(-1deg)">{{songNowWhy}}</p></sc-if>
+    <a class="btn btn-primary" href="{{songNowUrl}}" target="_blank" rel="noopener" style="padding:14px 26px;font-size:17px">
+      <svg width="18" height="18" viewBox="0 0 18 18" fill="currentColor" aria-hidden="true"><path d="M4 2.5v13l11-6.5z"/></svg>
+      افتحوها على Spotify
+    </a>
+    </sc-if>
+    <sc-if value="{{noSongNow}}" hint-placeholder-val="{{ false }}">
+      <p style="font-size:17px;line-height:1.9;max-width:360px">لسه ما ضفتوش أغنيتكم. ضيفوا أي أغنية تخصكم، وكل يوم واحدة منهم بتظهر هنا.</p>
+      <a class="btn btn-primary" href="Story.dc.html#songs">ضيفوا أغنية</a>
+    </sc-if>
+  </div>
+</section>
+
+<section id="cta" style="background:#69483B;color:#F5EFE6;position:relative;overflow:hidden;padding-block:clamp(72px,9vw,128px)">
+  <div aria-hidden="true" class="hide-sm" style="position:absolute;top:36px;left:6%;width:150px;height:180px;border:1px solid rgba(245,239,230,.28);transform:rotate(-8deg)"></div>
+  <div aria-hidden="true" class="hide-sm" style="position:absolute;bottom:30px;left:14%;width:120px;height:146px;border:1px solid rgba(245,239,230,.2);transform:rotate(6deg)"></div>
+  <div class="wrap" style="position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:22px">
+    <p class="hand" style="font-size:clamp(24px,3vw,34px);color:#E2D6C8;line-height:1.5">الصفحة اللي جاية لسه فاضية</p>
+    <h2 style="font-size:clamp(34px,5.4vw,72px);line-height:1.25;font-weight:800;max-width:760px;color:#F5EFE6">فيه ذكرى لسه ما اتحفظتش؟</h2>
+    <p style="font-size:19px;max-width:520px;color:#E2D6C8">صورة وكلمتين كفاية، أو احكوها بصوتكم. اكتبوها دلوقتي قبل ما التفاصيل الصغيرة تتنسي.</p>
+    <button class="btn btn-cream" onClick="{{openAdd}}" style="margin-top:12px">
+      <svg width="22" height="22" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M9 2v14M2 9h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      ضيفوا ذكرى جديدة
+    </button>
+  </div>
+</section>
+
+<footer id="settings" class="wrap" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 32px;padding-block:36px 44px">
+  <div style="display:flex;align-items:center;gap:12px">
+    <img src="logo-square.png" alt="" width="44" height="44" class="brand-sm"><span class="brand-word-sm">رِباط</span>
+    <span style="font-size:14px;color:rgba(105,72,59,.85)">مساحتكم الخاصة، محدش يشوفها غيركم.</span>
+  </div>
+  <div style="display:flex;gap:24px;flex-wrap:wrap;font-size:15px;font-weight:700">
+    <a class="nav-link" href="#settings">إعدادات المساحة</a>
+    <a class="nav-link" href="#settings">الخصوصية</a>
+    <a class="nav-link" href="#top">لفوق</a>
+  </div>
+</footer>
+
+<sc-if value="{{obOpen}}" hint-placeholder-val="{{ false }}">
+  <div class="ovl" style="position:fixed;inset:0;z-index:90;background:rgba(60,40,32,.62);display:flex;padding:20px;overflow-y:auto">
+    <div role="dialog" aria-modal="true" aria-labelledby="obTitle" style="margin:auto;width:100%;max-width:620px;background:#F5EFE6;background-image:repeating-linear-gradient(transparent 0 31px,rgba(105,72,59,.06) 31px 32px);padding:clamp(22px,4vw,40px);position:relative;box-shadow:0 30px 60px -20px rgba(0,0,0,.5)">
+      <div class="tape" style="--t:-3deg;top:-13px;width:88px;margin-left:-44px"></div>
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:20px">
+        <div style="display:flex;align-items:center;gap:12px">
+          <div style="display:flex;gap:6px" aria-hidden="true"><sc-for list="{{obDots}}" as="d" hint-placeholder-count="4"><span class="ob-dot {{d.cls}}"></span></sc-for></div>
+          <span style="font-size:13.5px;white-space:nowrap;font-weight:700;color:#9C583D">{{obProgress}}</span>
+        </div>
+        <button class="link-quiet" onClick="{{obSkip}}">تخطّوا دلوقتي</button>
+      </div>
+
+      <sc-if value="{{ob1}}" hint-placeholder-val="{{ true }}">
+        <div style="display:flex;flex-direction:column;gap:16px">
+          <h2 id="obTitle" style="font-size:clamp(30px,4.4vw,44px);font-weight:800;line-height:1.35">أهلًا بيكم في مساحتكم</h2>
+          <p style="font-size:18px;line-height:2">دي مساحة خاصة بيكم إنتم الاتنين. تحفظوا فيها ذكرياتكم، وتكتشفوا بعض أكتر، وتبنوا حكايتكم سوا، شوية شوية.</p>
+          <p class="hand" style="font-size:24px;color:#9C583D;transform:rotate(-1deg)">محدش يشوفها غيركم.</p>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{ob2}}" hint-placeholder-val="{{ false }}">
+        <div style="display:flex;flex-direction:column;gap:16px">
+          <h2 id="obTitle2" style="font-size:clamp(28px,4vw,38px);font-weight:800;line-height:1.35">ادعوا شريككم</h2>
+          <p style="font-size:17px;line-height:1.95">ابعتوا الكود ده لشريككم، يسجّل بيه ويدخل مساحتكم المشتركة.</p>
+          <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;border:1.5px dashed #9C583D;background:#FBF7F0;padding:16px 18px">
+            <span dir="ltr" style="font-size:28px;font-weight:800;letter-spacing:.14em;color:#69483B;font-variant-numeric:tabular-nums">{{obCode}}</span>
+            <button class="btn btn-ghost" onClick="{{obCopy}}" style="margin-inline-start:auto">{{obCopyLabel}}</button>
+          </div>
+          <p style="font-size:14.5px;line-height:1.85;color:rgba(105,72,59,.92);border-inline-start:3px solid #B96F52;padding-inline-start:12px">ده كود تجريبي ومفيش دعوة اتبعتت فعلًا. في النسخة الحقيقية الكود بيتولّد لمساحتكم من السيرفر، وبيبطل لو الأدمن لغاه أو انتهت مدته (وتقدروا تطلبوا كود جديد). وتقدروا تكمّلوا دلوقتي حتى لو شريككم لسه ما انضمش.</p>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{ob3}}" hint-placeholder-val="{{ false }}">
+        <div style="display:flex;flex-direction:column;gap:16px">
+          <h2 id="obTitle3" style="font-size:clamp(28px,4vw,38px);font-weight:800;line-height:1.35">خلّوها شبهكم</h2>
+          <p style="font-size:15.5px;line-height:1.85">كل حاجة هنا اختيارية، وتقدروا تسيبوها وتكمّلوا.</p>
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px">
+            <div style="display:flex;flex-direction:column;gap:6px;min-width:0"><label for="obMe" style="font-size:15px;font-weight:700">اسمك</label><input id="obMe" class="field" type="text" maxlength="30" value="{{obMe}}" onInput="{{onObMe}}"></div>
+            <div style="display:flex;flex-direction:column;gap:6px;min-width:0"><label for="obPt" style="font-size:15px;font-weight:700">اسم شريكك</label><input id="obPt" class="field" type="text" maxlength="30" value="{{obPt}}" onInput="{{onObPt}}"></div>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:6px"><label for="obSp" style="font-size:15px;font-weight:700">اسم مساحتكم</label><input id="obSp" class="field" type="text" maxlength="40" placeholder="مثلًا: عالمنا الصغير" value="{{obSp}}" onInput="{{onObSp}}"></div>
+          <div style="display:flex;flex-direction:column;gap:8px">
+            <span id="obStageL" style="font-size:15px;font-weight:700">إيه المرحلة اللي بتمروا بيها حاليًا؟</span>
+            <div role="group" aria-labelledby="obStageL" style="display:flex;gap:8px;flex-wrap:wrap"><sc-for list="{{obStages}}" as="g" hint-placeholder-count="6"><button type="button" class="cat {{g.cls}}" aria-pressed="{{g.on}}" onClick="{{g.pick}}">{{g.label}}</button></sc-for></div>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:8px">
+            <span id="obDateL" style="font-size:15px;font-weight:700">تاريخ مهم تحبوا تبدأوا بيه</span>
+            <div role="group" aria-labelledby="obDateL" style="display:flex;gap:8px;flex-wrap:wrap"><sc-for list="{{obDTypes}}" as="g" hint-placeholder-count="4"><button type="button" class="cat {{g.cls}}" aria-pressed="{{g.on}}" onClick="{{g.pick}}">{{g.label}}</button></sc-for></div>
+            <input id="obDate" class="field" type="date" aria-label="تاريخ المناسبة" value="{{obDIso}}" onInput="{{onObDIso}}" style="max-width:260px">
+          </div>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{ob4}}" hint-placeholder-val="{{ false }}">
+        <div style="display:flex;flex-direction:column;gap:16px">
+          <span style="font-size:13px;font-weight:700;color:#9C583D;letter-spacing:.04em">اختياري · عرض تجريبي</span>
+          <h2 id="obTitleI" style="font-size:clamp(28px,4vw,38px);font-weight:800;line-height:1.35">خلّوا مساحتكم أقرب ليكم</h2>
+          <p style="font-size:17px;line-height:1.95">ضيفوا رِباط على الشاشة الرئيسية لموبايلكم، وافتحوا مساحتكم في أي وقت بضغطة واحدة. وفعّلوا الإشعارات عشان نفكركم بمناسباتكم وذكرياتكم.</p>
+          <div style="display:flex;gap:12px;flex-wrap:wrap">
+            <button class="btn btn-primary" onClick="{{pwaInstall}}" style="min-height:48px">{{pwaCta}}</button>
+            <button class="btn btn-ghost" onClick="{{obAskNotif}}" style="min-height:48px">فعّلوا الإشعارات</button>
+          </div>
+          <sc-if value="{{obNotifMsg}}" hint-placeholder-val="{{ false }}"><p role="status" style="font-size:15px;font-weight:700;color:#9C583D">{{obNotifMsg}}</p></sc-if>
+          <sc-if value="{{pwaGuide}}" hint-placeholder-val="{{ false }}">
+      <div style="flex:1 1 100%;border-top:1px dashed rgba(105,72,59,.4);padding-top:14px;display:flex;flex-direction:column;gap:12px" aria-label="إزاي تضيفوا رباط للموبايل">
+        <h4 style="font-size:17px;font-weight:800">إزاي تضيفوا رباط للموبايل؟</h4>
+        <ol style="list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px">
+          <li style="display:flex;gap:12px;align-items:center;font-size:15.5px"><span class="gs">١</span><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#9C583D" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg>افتحوا الموقع من Safari.</li>
+          <li style="display:flex;gap:12px;align-items:center;font-size:15.5px"><span class="gs">٢</span><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#9C583D" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M8.5 7.5L12 4l3.5 3.5M6 11H5v9h14v-9h-1"/></svg>اضغطوا على زر المشاركة.</li>
+          <li style="display:flex;gap:12px;align-items:center;font-size:15.5px"><span class="gs">٣</span><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#9C583D" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M12 8v8M8 12h8"/></svg>اختاروا "إضافة إلى الشاشة الرئيسية".</li>
+          <li style="display:flex;gap:12px;align-items:center;font-size:15.5px"><span class="gs">٤</span><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#9C583D" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>اضغطوا "إضافة".</li>
+        </ol>
+      </div>
+    </sc-if>
+          <p style="font-size:14.5px;line-height:1.8">مش لازم دلوقتي. تقدروا تعملوا الاتنين بعد كده من الإعدادات.</p>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{ob5}}" hint-placeholder-val="{{ false }}">
+        <div style="display:flex;flex-direction:column;gap:16px">
+          <h2 id="obTitle4" style="font-size:clamp(28px,4vw,38px);font-weight:800;line-height:1.35">خطوة صغيرة سوا</h2>
+          <p style="font-size:17px;line-height:1.95">اختاروا حاجة واحدة تبدأوا بيها. ولو حابين تستكشفوا الأول، مفيش مشكلة.</p>
+          <button class="opt" onClick="{{obAddMem}}"><span class="opt-ic"><svg width="22" height="22" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2 14l1-4L11.5 1.5a1.4 1.4 0 012 2L5 12l-3 2z" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/></svg></span><span style="display:flex;flex-direction:column"><span style="font-size:18px;font-weight:800">ضيفوا أول ذكرى</span><span style="font-size:13.5px;color:rgba(105,72,59,.88)">صورة وكلمتين أو صوتكم</span></span></button>
+          <a class="opt" href="Timeline.dc.html" onClick="{{obDone}}"><span class="opt-ic"><svg width="22" height="22" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M3 1.5v9M3 2h6l-1.5 2L9 6H3" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span style="display:flex;flex-direction:column"><span style="font-size:18px;font-weight:800">ضيفوا أول محطة</span><span style="font-size:13.5px;color:rgba(105,72,59,.88)">مرحلة مهمة في حكايتكم</span></span></a>
+        </div>
+      </sc-if>
+
+      <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:26px;align-items:center">
+        <sc-if value="{{obNotLast}}" hint-placeholder-val="{{ true }}"><button class="btn btn-primary" onClick="{{obNext}}">{{obNextLabel}}</button></sc-if>
+        <sc-if value="{{ob5}}" hint-placeholder-val="{{ false }}"><button class="btn btn-primary" onClick="{{obDone}}">خلّيني أستكشف المساحة</button></sc-if>
+        <sc-if value="{{obCanBack}}" hint-placeholder-val="{{ false }}"><button class="btn btn-ghost" onClick="{{obBack}}">رجوع</button></sc-if>
+      </div>
+    </div>
+  </div>
+</sc-if>
+
+<sc-if value="{{showAdd}}" hint-placeholder-val="{{ false }}">
+  <div class="ovl" style="position:fixed;inset:0;z-index:60;background:rgba(60,40,32,.55);display:flex;padding:20px;overflow-y:auto" onClick="{{closeAdd}}">
+    <div role="dialog" aria-modal="true" aria-labelledby="addTitle" onClick="{{stop}}" style="margin:auto;width:100%;max-width:620px;background:#F5EFE6;background-image:repeating-linear-gradient(transparent 0 31px,rgba(105,72,59,.06) 31px 32px);padding:clamp(22px,4vw,40px);position:relative;box-shadow:0 30px 60px -20px rgba(0,0,0,.5)">
+      <div class="tape" style="--t:-3deg;top:-13px"></div>
+      <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:22px">
+        <div>
+          <h2 id="addTitle" style="font-size:30px;font-weight:800;line-height:1.35">{{modalTitle}}</h2>
+          <p class="hand" style="font-size:22px;color:#9C583D;line-height:1.5">احكوها زي ما حصلت</p>
+        </div>
+        <button class="xbtn" onClick="{{closeAdd}}" aria-label="إغلاق" style="font-family:inherit;border:0;background:transparent;color:#69483B;cursor:pointer;padding:8px;line-height:0">
+          <svg width="22" height="22" viewBox="0 0 22 22" fill="none" aria-hidden="true"><path d="M4 4l14 14M18 4L4 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+
+      <div style="display:flex;flex-direction:column;gap:20px">
+        <div style="display:flex;flex-direction:column;gap:6px">
+          <label for="fTitle" style="font-size:15px;font-weight:700">اسم الذكرى</label>
+          <input id="fTitle" class="field" type="text" placeholder="مثلًا: أول سفرية لينا" value="{{fTitle}}" onChange="{{onTitle}}">
+        </div>
+
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:18px">
+          <div style="display:flex;flex-direction:column;gap:6px;min-width:0">
+            <label for="fDate" style="font-size:15px;font-weight:700">حصلت إمتى؟</label>
+            <input id="fDate" class="field" type="date" value="{{fDate}}" onChange="{{onDate}}">
+          </div>
+          <div style="display:flex;flex-direction:column;gap:6px;min-width:0">
+            <label for="fPlace" style="font-size:15px;font-weight:700">فين حصلت؟</label>
+            <input id="fPlace" class="field" type="text" placeholder="مثلًا: كورنيش المعادي" value="{{fPlace}}" onChange="{{onPlace}}">
+          </div>
+        </div>
+
+        <div style="display:flex;flex-direction:column;gap:6px">
+          <label for="fPhoto" style="font-size:15px;font-weight:700">الصور (لحد ٨، واختاروا صورة الغلاف)</label>
+          <label for="fPhoto" class="drop">
+            <sc-if value="{{noFormPhoto}}" hint-placeholder-val="{{ true }}">
+              <svg width="30" height="30" viewBox="0 0 30 30" fill="none" aria-hidden="true"><rect x="3" y="6" width="24" height="18" rx="2" stroke="#9C583D" stroke-width="1.6"/><circle cx="11" cy="13" r="2.4" stroke="#9C583D" stroke-width="1.6"/><path d="M4 22l7-6 5 4 4-3 6 5" stroke="#9C583D" stroke-width="1.6" stroke-linejoin="round"/></svg>
+              <span style="font-size:16px;font-weight:700">اختاروا صورة من التليفون أو الكمبيوتر</span>
+              <span style="font-size:14px;color:rgba(105,72,59,.85)">ممكن تسيبوها من غير صورة دلوقتي</span>
+            </sc-if>
+            <sc-if value="{{hasFormPhoto}}" hint-placeholder-val="{{ false }}">
+              <img src="{{fPhoto}}" alt="الصورة المختارة" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover">
+            </sc-if>
+          </label>
+          <input id="fPhoto" type="file" accept="image/*" multiple onChange="{{onPhoto}}" style="position:absolute;width:1px;height:1px;opacity:0;pointer-events:none">
+          <sc-if value="{{hasFormPhoto}}" hint-placeholder-val="{{ false }}">
+            <div style="display:flex;flex-direction:column;gap:12px" role="group" aria-label="صور الذكرى">
+              <sc-for list="{{fThumbs}}" as="t" hint-placeholder-count="3">
+                <div style="display:flex;gap:12px;align-items:center">
+                  <div style="position:relative;width:68px;height:68px;flex:none">
+                    <button onClick="{{t.pick}}" aria-pressed="{{t.cover}}" aria-label="{{t.label}}" style="width:68px;height:68px;padding:0;border:2px solid {{t.bd}};background:#E2D6C8;cursor:pointer;overflow:hidden"><img src="{{t.url}}" alt="" style="width:100%;height:100%;object-fit:cover;display:block"></button>
+                    <sc-if value="{{t.cover}}" hint-placeholder-val="{{ false }}"><span style="position:absolute;bottom:0;inset-inline:0;background:#9C583D;color:#F5EFE6;font-size:11.5px;font-weight:700;text-align:center;line-height:1.6;pointer-events:none">الغلاف</span></sc-if>
+                  </div>
+                  <input class="field" type="text" maxlength="60" value="{{t.cap}}" onInput="{{t.onCap}}" aria-label="وصف الصورة {{t.n}}" placeholder="وصف الصورة {{t.n}} بكلمات قليلة" style="flex:1;min-width:0">
+                  <button onClick="{{t.remove}}" aria-label="شيلوا الصورة {{t.n}}" style="flex:none;width:44px;height:44px;border:0;background:transparent;color:#69483B;cursor:pointer;font-size:18px;padding:0">✕</button>
+                </div>
+              </sc-for>
+              <sc-if value="{{canAddMore}}" hint-placeholder-val="{{ true }}"><label for="fPhoto" class="link-quiet" style="cursor:pointer;min-height:44px;display:inline-flex;align-items:center">+ ضيفوا صور تانية</label></sc-if>
+            </div>
+            <span style="font-size:13.5px">اضغطوا على أي صورة عشان تبقى الغلاف. الوصف بيظهر تحت الصورة.</span>
+          </sc-if>
+        </div>
+
+        <div style="display:flex;flex-direction:column;gap:6px">
+          <label for="fNote" style="font-size:15px;font-weight:700">اوصفوا الذكرى في كلمات قليلة</label>
+          <input id="fNote" class="field" type="text" maxlength="50" value="{{fNote}}" onInput="{{onNote}}" placeholder="مثلًا: أحلى مشوار ما كانش مخطط له">
+          <span style="font-size:13.5px">اختياري. بتظهر بخط إيدكم جنب الذكرى.</span>
+        </div>
+
+        <label style="display:flex;gap:12px;align-items:flex-start;min-height:44px;cursor:pointer;font-size:16px">
+          <input type="checkbox" checked="{{fFeat}}" onChange="{{onFeat}}" style="width:22px;height:22px;accent-color:#9C583D;margin-top:3px;flex:none">
+          <span><b>علّموها ذكرى مميزة</b><br><span style="font-size:14px">الذكريات المميزة هي اللي بتظهر في واجهة المساحة.</span></span>
+        </label>
+
+        <div style="display:flex;flex-direction:column;gap:12px">
+          <div>
+            <span style="font-size:15px;font-weight:700">الحكاية</span>
+            <p style="font-size:14px;color:rgba(105,72,59,.88);line-height:1.7">اختاروا الطريقة اللي تريحكم: اكتبوها أو سجّلوها بصوتكم، أو الاتنين مع بعض. وكله اختياري.</p>
+          </div>
+          <div style="display:flex;gap:14px;flex-wrap:wrap">
+            <button class="opt {{writeCls}}" aria-pressed="{{writeOn}}" onClick="{{toggleWrite}}">
+              <span class="opt-ic"><svg width="22" height="22" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2 14l1-4L11.5 1.5a1.4 1.4 0 012 2L5 12l-3 2z" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/></svg></span>
+              <span style="display:flex;flex-direction:column;min-width:0">
+                <span style="font-size:18px;font-weight:800;line-height:1.5">اكتبوا الحكاية</span>
+                <span style="font-size:13.5px;line-height:1.6;color:rgba(105,72,59,.88)">كلمتين أو صفحة كاملة</span>
+              </span>
+              <sc-if value="{{writeOn}}" hint-placeholder-val="{{ true }}"><span class="opt-check"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2 6.4l2.6 2.6L10 3.4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></sc-if>
+            </button>
+            <button class="opt {{voiceCls}}" aria-pressed="{{voiceOn}}" onClick="{{toggleVoice}}">
+              <span class="opt-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3" stroke="currentColor" stroke-width="1.6"/><path d="M5.5 11.5a6.5 6.5 0 0013 0M12 18v3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span>
+              <span style="display:flex;flex-direction:column;min-width:0">
+                <span style="font-size:18px;font-weight:800;line-height:1.5">سجّلوا صوتكم</span>
+                <span style="font-size:13.5px;line-height:1.6;color:rgba(105,72,59,.88)">احكوها بصوتكم لحد ٥ دقايق</span>
+              </span>
+              <sc-if value="{{voiceOn}}" hint-placeholder-val="{{ false }}"><span class="opt-check"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2 6.4l2.6 2.6L10 3.4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></sc-if>
+            </button>
+          </div>
+
+          <sc-if value="{{writeOn}}" hint-placeholder-val="{{ true }}">
+            <div style="display:flex;flex-direction:column;gap:6px">
+              <label for="fDesc" style="font-size:14px;font-weight:700;color:#9C583D">الحكاية مكتوبة</label>
+              <textarea id="fDesc" class="field" rows="5" placeholder="احكولنا الحكاية..." value="{{fDesc}}" onChange="{{onDesc}}" style="resize:vertical;line-height:1.9"></textarea>
+            </div>
+          </sc-if>
+
+          <sc-if value="{{voiceOn}}" hint-placeholder-val="{{ false }}">
+            <div class="vpanel" role="group" aria-label="تسجيل الصوت">
+              <span style="font-size:13px;font-weight:700;color:#9C583D;display:inline-flex;align-items:center;gap:8px;min-height:24px">
+                <sc-if value="{{isRec}}" hint-placeholder-val="{{ false }}"><span class="rdot"></span></sc-if>
+                {{vBadge}}
+              </span>
+              <p class="hand" style="font-size:22px;line-height:1.6;max-width:380px">{{vInstr}}</p>
+
+              <sc-if value="{{notDone}}" hint-placeholder-val="{{ true }}">
+                <div class="vtimer" aria-live="off">{{vTime}}</div>
+              </sc-if>
+              <div class="vwave" aria-hidden="true">
+                <sc-for list="{{vBars}}" as="b" hint-placeholder-count="40"><span class="vb" style="height:{{b.h}};background:{{b.c}}"></span></sc-for>
+              </div>
+
+              <sc-if value="{{isIdle}}" hint-placeholder-val="{{ true }}">
+                <div class="rbtn-wrap">
+                  <button class="mic" onClick="{{startRec}}" aria-label="ابدأوا التسجيل">
+                    <svg width="38" height="38" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3" fill="currentColor"/><path d="M5.5 11.5a6.5 6.5 0 0013 0M12 18v3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+                  </button>
+                  <span style="font-size:15px">دوسوا واحكوا</span>
+                </div>
+              </sc-if>
+
+              <sc-if value="{{isLive}}" hint-placeholder-val="{{ false }}">
+                <div style="display:flex;flex-direction:column;align-items:center;gap:18px">
+                  <div class="mic mic-live {{micCls}}" aria-hidden="true">
+                    <svg width="38" height="38" viewBox="0 0 24 24" fill="none"><rect x="9" y="3" width="6" height="11" rx="3" fill="currentColor"/><path d="M5.5 11.5a6.5 6.5 0 0013 0M12 18v3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+                  </div>
+                  <div style="display:flex;gap:22px;align-items:flex-start;justify-content:center;flex-wrap:wrap">
+                    <sc-if value="{{isRec}}" hint-placeholder-val="{{ false }}">
+                      <div class="rbtn-wrap"><button class="rbtn" onClick="{{pauseRec}}" aria-label="وقف مؤقت"><svg width="20" height="20" viewBox="0 0 18 18" fill="currentColor" aria-hidden="true"><rect x="4" y="3" width="3.6" height="12" rx="1"/><rect x="10.4" y="3" width="3.6" height="12" rx="1"/></svg></button>وقف مؤقت</div>
+                    </sc-if>
+                    <sc-if value="{{isPaused}}" hint-placeholder-val="{{ false }}">
+                      <div class="rbtn-wrap"><button class="rbtn" onClick="{{resumeRec}}" aria-label="كمّلوا التسجيل"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3" fill="currentColor"/><path d="M5.5 11.5a6.5 6.5 0 0013 0M12 18v3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>كمّلوا</div>
+                    </sc-if>
+                    <div class="rbtn-wrap"><button class="rbtn rbtn-primary" onClick="{{stopRec}}" aria-label="خلّصوا التسجيل"><svg width="18" height="18" viewBox="0 0 18 18" fill="currentColor" aria-hidden="true"><rect x="3" y="3" width="12" height="12" rx="2"/></svg></button>خلّصوا</div>
+                    <div class="rbtn-wrap"><button class="rbtn" onClick="{{delRec}}" aria-label="امسحوا التسجيل"><svg width="20" height="20" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2.5 4h11M6 4V2.5h4V4M4 4l.7 9.5h6.6L12 4M6.6 6.5v4.5M9.4 6.5v4.5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg></button>امسحوا</div>
+                  </div>
+                </div>
+              </sc-if>
+
+              <sc-if value="{{isDone}}" hint-placeholder-val="{{ false }}">
+                <div style="display:flex;flex-direction:column;align-items:center;gap:16px;width:100%">
+                  <div style="display:flex;align-items:center;gap:14px;width:100%">
+                    <sc-if value="{{prevNotPlaying}}" hint-placeholder-val="{{ true }}">
+                      <button class="rbtn rbtn-primary" onClick="{{togglePrev}}" aria-label="شغلوا التسجيل" style="flex:none;width:58px;height:58px"><svg width="22" height="22" viewBox="0 0 18 18" fill="currentColor" aria-hidden="true"><path d="M5 2.5v13l11-6.5z"/></svg></button>
+                    </sc-if>
+                    <sc-if value="{{prevPlaying}}" hint-placeholder-val="{{ false }}">
+                      <button class="rbtn rbtn-primary" onClick="{{togglePrev}}" aria-label="وقفوا التشغيل" style="flex:none;width:58px;height:58px"><svg width="22" height="22" viewBox="0 0 18 18" fill="currentColor" aria-hidden="true"><rect x="4" y="3" width="3.6" height="12" rx="1"/><rect x="10.4" y="3" width="3.6" height="12" rx="1"/></svg></button>
+                    </sc-if>
+                    <div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:6px">
+                      <div class="vwave" style="height:48px">
+                        <sc-for list="{{prevBars}}" as="b" hint-placeholder-count="40"><span class="vb" style="height:{{b.h}};background:{{b.c}}"></span></sc-for>
+                      </div>
+                      <span class="vtime" style="align-self:flex-end">{{prevTimes}}</span>
+                    </div>
+                  </div>
+                  <sc-if value="{{notPrevied}}" hint-placeholder-val="{{ true }}">
+                    <p class="hand" style="font-size:20px;color:#9C583D;line-height:1.5">دوسوا تشغيل واسمعوا تسجيلكم قبل ما تحفظوه</p>
+                  </sc-if>
+                  <div style="display:flex;gap:12px;flex-wrap:wrap;justify-content:center;align-items:center">
+                    <button class="btn btn-ghost" onClick="{{reRec}}" style="padding:11px 20px;font-size:15px">
+                      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M13.5 8a5.5 5.5 0 11-1.8-4.1M13.5 2.5v3h-3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                      سجّلوا من الأول
+                    </button>
+                    <sc-if value="{{noConfirm}}" hint-placeholder-val="{{ true }}">
+                      <button class="link-quiet" onClick="{{askDelRec}}">امسحوا التسجيل</button>
+                    </sc-if>
+                    <sc-if value="{{vConfirm}}" hint-placeholder-val="{{ false }}">
+                      <span style="display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:700">
+                        أكيد؟
+                        <button class="btn" onClick="{{delRec}}" style="background:#9C583D;color:#F5EFE6;padding:7px 14px;font-size:14px">أيوه امسحوه</button>
+                        <button class="btn" onClick="{{cancelDelRec}}" style="background:#E2D6C8;color:#69483B;padding:7px 14px;font-size:14px">لأ</button>
+                      </span>
+                    </sc-if>
+                  </div>
+                </div>
+              </sc-if>
+            </div>
+          </sc-if>
+
+          <sc-if value="{{noStory}}" hint-placeholder-val="{{ false }}">
+            <p class="hand" style="font-size:20px;color:#9C583D;line-height:1.5">الحكاية اختيارية، تقدروا تضيفوها بعدين.</p>
+          </sc-if>
+        </div>
+
+        <sc-if value="{{hasError}}" hint-placeholder-val="{{ false }}">
+          <p role="alert" style="font-size:15px;font-weight:700;color:#9C583D">{{fError}}</p>
+        </sc-if>
+        <div class="act-bar" style="display:flex;gap:12px;flex-wrap:wrap;margin-top:4px">
+          <button class="btn btn-primary" onClick="{{saveMemory}}">{{saveLabel}}</button>
+          <button class="btn btn-ghost" onClick="{{closeAdd}}">إلغاء</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</sc-if>
+
+<sc-if value="{{toast}}" hint-placeholder-val="{{ false }}">
+  <div role="status" style="position:fixed;bottom:24px;left:50%;transform:translateX(-50%);z-index:80;width:max-content;max-width:calc(100vw - 32px);text-align:center;background:#69483B;color:#F5EFE6;padding:14px 26px;font-size:16px;font-weight:700;box-shadow:0 16px 30px -12px rgba(0,0,0,.5);max-width:calc(100% - 32px);text-align:center">{{toastText}}</div>
+</sc-if>
+
+</div>
+</x-dc>
+
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#9C583D","options":["#9C583D","#B96F52","#69483B"]},"$preview":{"width":1360,"height":4300}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = {
+      mems: (this.sharedMems() || { list: this.makeSeed() }).list, nextId: (this.sharedMems() || {}).nextId || 100,
+      emptyDemo: false, showAdd: false, editId: null,
+      editing: false, story: null, draft: '',
+      fTitle: '', fDate: '', fPlace: '', fDesc: '', fPhoto: '', fPhotos: [], fCaps: [], fNote: '', fFeat: false, fCover: 0, fError: '',
+      writeOn: true, voiceOn: false,
+      vs: 'idle', vEl: 0, vWave: [], vPrev: false, vConfirm: false,
+      pKey: null, pOn: false, pPos: 0, pDur: 0,
+      delId: null, toast: false, toastText: '',
+      pwaDis: (() => { try { return !!(JSON.parse(localStorage.getItem('ribat.v1')) || {}).pwaDismissed; } catch (e) { return false; } })(),
+      pwaInst: (() => { try { return !!(JSON.parse(localStorage.getItem('ribat.v1')) || {}).pwaInstalled || !!(window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || !!navigator.standalone; } catch (e) { return false; } })(),
+      pwaPrev: (() => { try { return (JSON.parse(localStorage.getItem('ribat.v1')) || {}).pwaPreview || ''; } catch (e) { return ''; } })(),
+      pwaGuide: false, pwaCan: false,
+      qType: null, qIso: '', qErr: false, qHidden: (() => { try { const t = (JSON.parse(localStorage.getItem('ribat.v1')) || {}).qHiddenAt; return !!t && (Date.now() - t) < 7 * 86400000; } catch (e) { return false; } })(),
+      dates: this.datesInit(),
+      obStep: (this.readStore().onboarding || {}).step || 0,
+      obDoneFlag: !!(this.readStore().onboarding || {}).done,
+      obOpen: !(this.readStore().onboarding || {}).done,
+      obF: Object.assign({ me: '', pt: '', sp: '', stage: '', dType: '', dIso: '', copied: false }, (this.readStore().profile || {}).ob || {})
+    };
+  }
+
+  sharedMems() { try { const o = JSON.parse(localStorage.getItem('ribat.mems.v1')); return o && Array.isArray(o.list) ? o : null; } catch (e) { return null; } }
+  photoCss(u) { return "url('" + u + "') center / cover no-repeat"; }
+  syncOn() { this._sy = (e) => { if (!e || e.key === 'ribat.mems.v1' || e.key === 'ribat.v1') this.setState({ syncTick: Date.now() }); }; window.addEventListener('storage', this._sy); }
+  syncOff() { if (this._sy) window.removeEventListener('storage', this._sy); }
+  compressUrl(u) {
+    return new Promise((res) => {
+      if (!u || String(u).indexOf('blob:') !== 0) return res(u);
+      const im = new Image();
+      im.onload = () => { const k = Math.min(1, 900 / Math.max(im.width, im.height)); const cv = document.createElement('canvas'); cv.width = Math.max(1, Math.round(im.width * k)); cv.height = Math.max(1, Math.round(im.height * k)); try { cv.getContext('2d').drawImage(im, 0, 0, cv.width, cv.height); res(cv.toDataURL('image/jpeg', 0.72)); } catch (e) { res(u); } };
+      im.onerror = () => res(u);
+      im.src = u;
+    });
+  }
+  async persistMems(mems, nextId) {
+    const out = [];
+    for (const m of mems) {
+      const ph = []; for (const u of (m.photos || [])) ph.push(await this.compressUrl(u));
+      const cv = Math.min(m.cover || 0, Math.max(0, ph.length - 1));
+      out.push(Object.assign({}, m, { photos: ph, photoUrl: ph[cv] || '' }));
+    }
+    const put = (list) => { try { localStorage.setItem('ribat.mems.v1', JSON.stringify({ v: 1, list, nextId })); return true; } catch (e) { return false; } };
+    let ok = put(out), degraded = false;
+    if (!ok) { degraded = true; ok = put(out.map((m) => Object.assign({}, m, { photos: m.photos.slice(m.cover || 0, (m.cover || 0) + 1) }))); }
+    if (!ok) ok = put(out.map((m) => Object.assign({}, m, { photos: [], photoUrl: '' })));
+    const ids = {}; out.forEach((m) => { ids[m.id] = m; });
+    this.setState({ mems: this.state.mems.map((m) => ids[m.id] ? Object.assign({}, m, { photos: ids[m.id].photos, photoUrl: ids[m.id].photoUrl }) : m) });
+    if (degraded) this.setState({ toast: true, toastText: 'مساحة التخزين قربت تخلص، الصور الكبيرة ما اتحفظتش كلها' });
+  }
+  seedMiles() {
+    return [
+      { id: 'k1', cat: 'start', title: 'أول مرة نتقابل', iso: '2022-03-14', note: 'المكتبة، الكتاب، والساعة اللي عدّت من غير ما ناخد بالنا.' },
+      { id: 'k2', cat: 'phase', title: 'مفتاح شقتنا', iso: '2025-01-15', note: 'أول كرتونة اتفتحت وأول عشا على الأرض.' },
+      { id: 'k3', cat: 'bond', title: 'الخطوبة', iso: '2025-06-12', note: 'يوم عائلي بسيط، وإحنا الاتنين مش مصدقين.' },
+      { id: 'k4', cat: 'occasion', title: 'الفرح', iso: '2027-04-23', note: 'لسه بنحضّر، وكل يوم بنزود حاجة في القايمة.' }
+    ];
+  }
+  seedSongs() { return [{ id: 's1', title: 'قمرين', artist: 'عمرو دياب', link: '', why: 'كانت شغالة في العربية على طريق إسكندرية، وحفظناها من أول سمعة.' }]; }
+  songsList() { const st = this.readStore(); return Array.isArray(st.songs) ? st.songs : this.seedSongs(); }
+  readStore() { try { return JSON.parse(localStorage.getItem('ribat.v1')) || {}; } catch (e) { return {}; } }
+  writeStore(patch) { try { localStorage.setItem('ribat.v1', JSON.stringify(Object.assign(this.readStore(), patch))); } catch (e) {} }
+  datesInit() {
+    const st = this.readStore(); let d = Array.isArray(st.dates) ? st.dates : null;
+    if (Array.isArray(st.milestones) && !st.msMerged) {
+      const base = d || this.seedDates();
+      const extra = st.milestones.filter((m) => m && !base.some((x) => x.iso === m.iso)).map((m) => ({ id: m.id, space: 'sp_demo', type: 'custom', title: m.title, iso: m.iso, yearly: false, note: m.note || '', who: '', photos: m.photo ? [m.photo] : [], photo: m.photo || '', by: m.by || '' }));
+      d = base.concat(extra); this.writeStore({ dates: d, msMerged: true });
+    }
+    return d || this.seedDates();
+  }
+  seedDates() {
+    return [
+      { id: 'd1', space: 'sp_demo', type: 'firstmeet', title: 'ذكرى أول مقابلة', iso: '2022-03-14', yearly: true, note: 'المكتبة، الكتاب، والساعة اللي عدّت من غير ما ناخد بالنا.', who: '', photo: '', by: 'كريم' },
+      { id: 'd3', space: 'sp_demo', type: 'bday_partner', title: 'عيد ميلاد نور', iso: '2022-12-02', yearly: true, note: '', who: '', photo: '', by: 'كريم' },
+      { id: 'd4', space: 'sp_demo', type: 'home', title: 'مفتاح شقتنا', iso: '2025-01-15', yearly: true, note: 'أول كرتونة اتفتحت وأول عشا على الأرض.', who: '', photo: '', by: 'نور' },
+      { id: 'd2', space: 'sp_demo', type: 'engage', title: 'ذكرى الخطوبة', iso: '2025-06-12', yearly: true, note: 'يوم عائلي بسيط، وإحنا الاتنين مش مصدقين.', who: '', photo: '', by: 'كريم' },
+      { id: 'd5', space: 'sp_demo', type: 'custom', title: 'الفرح', iso: '2027-04-23', yearly: false, note: 'لسه بنحضّر، وكل يوم بنزود حاجة في القايمة.', who: '', photo: '', by: 'نور' }
+    ];
+  }
+  obStages() { return [['know', 'لسه بنتعرف على بعض'], ['dating', 'مرتبطين'], ['engaged', 'مخطوبين'], ['prep', 'بنجهز للجواز'], ['married', 'متجوزين'], ['other', 'مرحلة تانية']]; }
+  obDTypes() { return [['firstmeet', 'ذكرى أول مقابلة'], ['anniv', 'ذكرى بداية العلاقة'], ['engage', 'ذكرى الخطوبة'], ['bday_partner', 'عيد ميلاد شريكي']]; }
+
+  flash(t) {
+    if (this._ft) clearTimeout(this._ft);
+    this.setState({ toast: true, toastText: t });
+    this._ft = setTimeout(() => this.setState({ toast: false }), 3200);
+  }
+
+  componentDidMount() {
+    this._iv = setInterval(() => this.tick(), 100);
+    this._pwaBip = (e) => { e.preventDefault(); window.__ribatPrompt = e; this.setState({ pwaCan: true }); };
+    this._pwaInst = () => { try { const st = JSON.parse(localStorage.getItem('ribat.v1')) || {}; st.pwaInstalled = true; localStorage.setItem('ribat.v1', JSON.stringify(st)); } catch (e) {} this.setState({ pwaInst: true, pwaGuide: false }); this.flash('مساحتكم بقت أقرب ليكم ❤️'); };
+    window.addEventListener('beforeinstallprompt', this._pwaBip);
+    window.addEventListener('appinstalled', this._pwaInst);
+    if (/embed-add/.test(location.hash || '')) {
+      this._embed = true; document.documentElement.classList.add('embed');
+      this.setState(Object.assign({ showAdd: true, editId: null, fTitle: '', fDate: '', fPlace: '', fDesc: '', fPhoto: '', fPhotos: [], fCaps: [], fNote: '', fFeat: false, fCover: 0, fError: '', writeOn: true, voiceOn: false, obOpen: false, vs: 'idle', vEl: 0, vWave: [], vPrev: false, vConfirm: false }));
+    }
+    if (!this.sharedMems()) { try { localStorage.setItem('ribat.mems.v1', JSON.stringify({ v: 1, list: this.state.mems, nextId: this.state.nextId })); } catch (e) {} }
+    this._sy = (e) => { if (e && e.key === 'ribat.mems.v1') { const o = this.sharedMems(); if (o) this.setState({ mems: o.list, nextId: o.nextId || this.state.nextId }); } else if (e && e.key === 'ribat.v1') this.setState({ syncTick: Date.now() }); };
+    window.addEventListener('storage', this._sy);
+  }
+
+  componentWillUnmount() {
+    window.removeEventListener('beforeinstallprompt', this._pwaBip);
+    window.removeEventListener('appinstalled', this._pwaInst);
+    this.syncOff();
+    if (this._iv) clearInterval(this._iv);
+    if (this._t) clearTimeout(this._t);
+  }
+
+  scenes() {
+    const scene = (p) => 'radial-gradient(circle at ' + p[0] + '% ' + p[1] + '%, ' + p[2] + ' 0, ' + p[2] + ' 5%, transparent 38%), linear-gradient(180deg, ' + p[3] + ' 0%, ' + p[4] + ' ' + p[5] + '%, ' + p[6] + ' ' + p[5] + '%, ' + p[7] + ' 100%)';
+    return [
+      scene([72, 30, '#F6D9A8', '#D9B99B', '#C48F6B', 62, '#6B4A3C', '#3E2C26']),
+      scene([30, 40, '#F7E7C8', '#BFCFD2', '#EBD9C3', 55, '#6F8E96', '#3E5E68']),
+      scene([50, 62, '#F2B66B', '#2E2A33', '#5A3B3A', 70, '#3A2A28', '#241A19']),
+      scene([76, 26, '#FFF3D6', '#8FB1BE', '#F0DDB8', 60, '#D2A66F', '#9C6B44']),
+      scene([20, 30, '#FFF6E0', '#E8DCC8', '#CDB9A0', 50, '#8A6A55', '#5B4337']),
+      scene([50, 14, '#D9D4C4', '#6F7F8C', '#A9B3B5', 68, '#3F4A4F', '#2A3236'])
+    ];
+  }
+
+  genWave(n, k) {
+    const out = [];
+    for (let i = 0; i < n; i++) {
+      out.push(Math.min(1, 0.2 + 0.8 * Math.abs(Math.sin(i * 0.55 + k) * Math.sin(i * 0.21 + k * 2)) * (0.7 + 0.3 * Math.abs(Math.sin(i * 3.1 + k)))));
+    }
+    return out;
+  }
+
+  down(w, n) {
+    const out = [];
+    for (let i = 0; i < n; i++) {
+      const a = Math.floor(i * w.length / n);
+      const b = Math.max(a + 1, Math.floor((i + 1) * w.length / n));
+      let sum = 0, c = 0;
+      for (let j = a; j < b && j < w.length; j++) { sum += w[j]; c++; }
+      out.push(c ? sum / c : 0.08);
+    }
+    return out;
+  }
+
+  makeSeed() {
+    const sc = this.scenes();
+    return [
+      { id: 1, title: 'أول قهوة سوا', iso: '2022-03-14', place: 'الزمالك', story: 'كافيه صغير في الزمالك، قعدنا جنب الشباك وطلبنا نفس المشروب من غير ما نتفق.', note: 'اتأخرنا ساعتين عن الميعاد', photoCaps: ['القهوة اللي بدأت كل حاجة'], bg: sc[0], photoUrl: '', audio: { dur: 42, wave: this.genWave(40, 1) } },
+      { id: 2, title: 'سفرية إسكندرية', iso: '2022-07-09', place: 'إسكندرية', story: 'سندوتشات فول من أول الصبح، وبحر لوحدنا تقريبًا، ورجعنا بشباشب مليانة رمل.', note: 'أحلى هروب من القاهرة', photoCaps: ['بحر إسكندرية قبل الزحمة'], bg: sc[1], photoUrl: '', audio: null },
+      { id: 3, title: 'عيد ميلاد نور', iso: '2022-12-02', place: 'البيت', story: 'التورتة اتحرقت من الجنب، وضحكنا عليها أكتر ما أكلناها.', note: 'أحلى تورتة اتحرقت', photoCaps: ['التورتة اللي اتحرقت من الجنب'], bg: sc[2], photoUrl: '', audio: null },
+      { id: 4, title: 'رحلة سيوة', iso: '2023-10-21', place: 'واحة سيوة', story: 'نمنا تحت نجوم كتير لدرجة إننا بطلنا نعدها، وشربنا شاي على النار.', note: 'نمنا تحت ألف نجمة', photoCaps: ['السما في سيوة بالليل'], bg: sc[3], photoUrl: '', audio: null },
+      { id: 5, title: 'شقتنا الأولى', iso: '2025-01-15', place: 'التجمع', story: 'أول مفتاح، وأول كرتونة اتفتحت، وأول عشاء قعدنا ناكله على الأرض.', note: 'بيتنا بدأ من هنا', photoCaps: ['أول مفتاح في إيدينا'], bg: sc[4], photoUrl: '', audio: { dur: 75, wave: this.genWave(40, 4) } },
+      { id: 6, title: 'مطر القاهرة', iso: '2026-11-03', place: 'وسط البلد', story: 'مشينا تحت أول مطرة في الخريف من غير شمسية، وكملنا للآخر.', note: 'مطر بيحلّي الدنيا', photoCaps: ['الشارع بعد أول مطرة'], bg: sc[5], photoUrl: '', audio: null },
+      { id: 7, title: 'عشا على الكورنيش', iso: (() => { const d = new Date(); return (d.getFullYear() - 2) + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); })(), place: 'كورنيش النيل', story: 'قعدنا على الكورنيش لحد ما المطعم قفل، وكملنا كلام على السور.', note: 'أحلى مشوار ما كانش مخطط له', photoCaps: ['السور اللي قعدنا عليه'], bg: sc[1], photoUrl: '', audio: null }
+    ];
+  }
+
+  tick() {
+    const s = this.state;
+    let o = null;
+    if (s.vs === 'recording') {
+      const el = s.vEl + 1;
+      const t = el / 10;
+      const lvl = Math.min(1, 0.18 + 0.82 * Math.abs(Math.sin(t * 1.7) * Math.sin(t * 0.55 + 1.1)) * (0.55 + 0.45 * Math.random()));
+      o = { vEl: el, vWave: s.vWave.concat([lvl]) };
+      if (el >= 3000) o.vs = 'recorded';
+    }
+    if (s.pOn) {
+      const pos = s.pPos + 1;
+      o = Object.assign(o || {}, pos >= s.pDur ? { pOn: false, pPos: 0, pKey: null } : { pPos: pos });
+    }
+    if (o) this.setState(o);
+  }
+
+  playToggle(key, dur) {
+    const p = this.state;
+    if (p.pKey === key) {
+      if (p.pOn) { this.setState({ pOn: false }); return; }
+      this.setState({ pOn: true, pPos: p.pPos >= dur - 1 ? 0 : p.pPos, pDur: dur });
+    } else {
+      this.setState({ pKey: key, pOn: true, pPos: 0, pDur: dur });
+    }
+  }
+
+  renderVals() {
+    const s = this.state;
+    const set = (o) => this.setState(o);
+    const cur = () => this.state;
+    const ar = (n) => Number(n).toLocaleString('ar-EG', { useGrouping: false });
+    const unit = (n, one, two, few, many) => n === 1 ? one : n === 2 ? two : (n >= 3 && n <= 10) ? ar(n) + ' ' + few : ar(n) + ' ' + many;
+    const tfmt = (sec) => ar(Math.floor(sec / 60)) + ':' + ar(Math.floor(sec % 60)).padStart(2, '٠');
+    const fmtDate = (iso) => new Date(iso + 'T12:00:00').toLocaleDateString('ar-EG', { day: 'numeric', month: 'long', year: 'numeric' });
+    const VOICE0 = { vs: 'idle', vEl: 0, vWave: [], vPrev: false, vConfirm: false };
+
+    const start = new Date(2022, 2, 14);
+    const now = new Date();
+    let y = now.getFullYear() - 2022, m = now.getMonth() - 2, d = now.getDate() - 14;
+    if (d < 0) { m--; d += new Date(now.getFullYear(), now.getMonth(), 0).getDate(); }
+    if (m < 0) { y--; m += 12; }
+    const parts = [];
+    if (y > 0) parts.push(unit(y, 'سنة', 'سنتين', 'سنين', 'سنة'));
+    if (m > 0) parts.push(unit(m, 'شهر', 'شهرين', 'شهور', 'شهر'));
+    if (d > 0) parts.push(unit(d, 'يوم', 'يومين', 'أيام', 'يوم'));
+    const sinceText = parts.join(' و ');
+    const totalDays = ar(Math.max(0, Math.round((now - start) / 86400000)));
+
+    const bars = (w, n, prog, minH, maxH) => {
+      const lv = this.down(w.length ? w : [0.08], n);
+      return lv.map((v, i) => ({
+        h: (minH + (w.length ? v : 0.08) * (maxH - minH)).toFixed(1) + 'px',
+        c: (i + 0.5) / n <= prog ? '#9C583D' : 'rgba(105,72,59,.38)'
+      }));
+    };
+
+    const rots = ['-1.6deg', '1.2deg', '-.8deg', '1.8deg', '-1.2deg', '.9deg'];
+    const ys = ['0px', '24px', '-6px', '10px', '30px', '0px'];
+    const tapes = ['-4deg', '3deg', '-2deg', '5deg', '-5deg', '2deg'];
+
+    const list = s.emptyDemo ? [] : s.mems;
+    const memories = list.map((it, i) => {
+      const playingThis = s.pKey === it.id;
+      const prog = playingThis && it.audio ? s.pPos / Math.max(1, it.audio.dur * 10) : 0;
+      const desc = it.story || (it.audio ? 'حكاية بصوتكم، اسمعوها تحت.' : 'ذكرى لسه من غير حكاية، تقدروا تضيفوها لما تحبوا.');
+      return {
+        title: it.title,
+        dateLine: fmtDate(it.iso) + (it.place ? ' · ' + it.place : ''),
+        desc, note: it.note || '', hasNote: !!it.note,
+        bg: it.bg, photoUrl: it.photoUrl || '', hasPhoto: !!it.photoUrl, noPhoto: !it.photoUrl, multi: (it.photos || []).length > 1, count: ar((it.photos || []).length),
+        rot: rots[i % 6], y: ys[i % 6], tape: tapes[i % 6],
+        hasAudio: !!it.audio,
+        bars: it.audio ? bars(it.audio.wave, 26, prog, 4, 22) : [],
+        timeText: it.audio ? (playingThis ? tfmt(s.pPos / 10) + ' / ' : '') + tfmt(it.audio.dur) : '',
+        isPlaying: playingThis && s.pOn, notPlaying: !(playingThis && s.pOn),
+        play: () => it.audio && this.playToggle(it.id, it.audio.dur * 10),
+        edit: () => {
+          const a = it.audio;
+          set(Object.assign({
+            showAdd: true, editId: it.id, fTitle: it.title, fDate: it.iso, fPlace: it.place || '',
+            fDesc: it.story || '', fPhoto: it.photoUrl || '', fPhotos: it.photos || (it.photoUrl ? [it.photoUrl] : []), fCaps: (it.photoCaps || []).slice(), fNote: it.note || '', fFeat: !!it.featured, fCover: it.cover || 0, fError: '',
+            writeOn: !!it.story || !a, voiceOn: !!a, pOn: false, pKey: null, pPos: 0, delId: null
+          }, a ? { vs: 'recorded', vEl: a.dur * 10, vWave: a.wave, vPrev: true, vConfirm: false } : VOICE0));
+        },
+        confirming: s.delId === it.id, notConfirming: s.delId !== it.id,
+        askDel: () => set({ delId: it.id }),
+        no: () => set({ delId: null }),
+        yes: () => {
+          const c = cur();
+          if (this._t) clearTimeout(this._t);
+          this.persistMems(c.mems.filter((x) => x.id !== it.id), c.nextId);
+          set({ mems: c.mems.filter((x) => x.id !== it.id), delId: null, pOn: c.pKey === it.id ? false : c.pOn, pKey: c.pKey === it.id ? null : c.pKey, toast: true, toastText: 'اتمسحت الذكرى من الألبوم' });
+          this._t = setTimeout(() => set({ toast: false }), 3500);
+        }
+      };
+    });
+
+    const DEFAULT_STORY = 'اتقابلنا أول مرة في مكتبة صغيرة في وسط البلد. إحنا الاتنين مدينا إيدينا على نفس الكتاب في نفس اللحظة، وضحكنا، وقعدنا نتكلم قدام الرف ساعة كاملة.\nمن يومها بقينا نجمع التفاصيل الصغيرة: قهوة اتأخرنا عليها، سفرية من غير خطة، ومطرة مشينا تحت منها من غير شمسية.\nالمساحة دي مش علشان نفتكر بس، علشان نفضل نحكي لبعض الحكاية من الأول.';
+    const story = s.story !== null ? s.story : DEFAULT_STORY;
+
+    // recorder view
+    const isIdle = s.vs === 'idle', isRec = s.vs === 'recording', isPaused = s.vs === 'paused', isDone = s.vs === 'recorded';
+    const secs = Math.floor(s.vEl / 10);
+    const prevOn = s.pKey === 'modal';
+    let vBars;
+    if (isDone) {
+      vBars = [];
+    } else if (isIdle) {
+      vBars = bars([], 40, 0, 4, 4).map((b) => ({ h: '4px', c: 'rgba(105,72,59,.25)' }));
+    } else {
+      const last = s.vWave.slice(-40).reverse();
+      vBars = [];
+      for (let i = 0; i < 40; i++) {
+        const v = i < last.length ? last[i] : 0.04;
+        vBars.push({ h: (4 + v * 54).toFixed(1) + 'px', c: 'rgba(156,88,61,' + (isRec ? (1 - i / 40 * 0.7).toFixed(2) : '.45') + ')' });
+      }
+    }
+    const prog = prevOn && s.pDur ? s.pPos / s.pDur : 0;
+    const prevBars = isDone ? bars(s.vWave, 40, prog, 5, 44) : [];
+    const instr = isIdle ? 'دوسوا على الميكروفون واحكوا الحكاية بصوتكم. خدوا وقتكم، مفيش استعجال.'
+      : isRec ? 'بنسمعكم دلوقتي، احكوا براحتكم.'
+      : isPaused ? 'واقفين شوية. كمّلوا لما تحبوا.'
+      : 'تسجيلكم جاهز. اسمعوه قبل ما تحفظوه.';
+    const badge = isIdle ? 'لحد ٥ دقايق' : isRec ? 'بنسجّل' : isPaused ? 'التسجيل واقف مؤقتًا' : 'جاهز للسماع';
+
+    // ---- next important date
+    const today0 = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    const nextOcc = (d) => {
+      const b = new Date(d.iso + 'T00:00:00');
+      if (!d.yearly) return b >= today0 ? b : null;
+      let c = new Date(today0.getFullYear(), b.getMonth(), b.getDate());
+      if (c < today0) c = new Date(today0.getFullYear() + 1, b.getMonth(), b.getDate());
+      return c;
+    };
+    const nexts = (s.emptyDemo ? [] : s.dates).map((d) => ({ d, n: nextOcc(d) })).filter((x) => x.n).sort((a, b) => a.n - b.n);
+    const nx = nexts[0];
+    let nd = null;
+    if (nx) {
+      const days = Math.round((nx.n - today0) / 86400000);
+      const t = nx.d.type || '';
+      nd = {
+        day: ar(nx.n.getDate()), month: nx.n.toLocaleDateString('ar-EG', { month: 'long' }), title: nx.d.title,
+        when: days === 0 ? 'النهارده' : days === 1 ? 'بكرة' : days === 2 ? 'بعد بكرة' : 'بعد ' + unit(days, 'يوم', 'يومين', 'أيام', 'يوم'),
+        hint: t.indexOf('bday') === 0 ? 'خدوا وقتكم تجهّزوا لمسة صغيرة تخلّي اليوم ده لحظة مميزة، وماتسيبوهوش يعدّي عادي.' : t === 'special' || t === 'custom' ? 'ممكن تحضّروا لليوم ده من دلوقتي.' : 'فرصة حلوة تكتبوا ذكرى جديدة عن اليوم ده.'
+      };
+    }
+    const pwaPlat = s.pwaPrev || ((() => { const ua = navigator.userAgent || ''; return /iPad|iPhone|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1); })() ? 'ios' : 'other');
+    const pwaWr = (o) => { try { const st = JSON.parse(localStorage.getItem('ribat.v1')) || {}; localStorage.setItem('ribat.v1', JSON.stringify(Object.assign(st, o))); } catch (e) {} };
+    const pwaVals = {
+      pwaCta: pwaPlat === 'ios' ? 'شوفوا الخطوات' : 'أضيفوا رباط للموبايل',
+      pwaDismissLabel: 'مش دلوقتي',
+      pwaInstall: async () => {
+        if (pwaPlat === 'ios') { this.setState({ pwaGuide: !this.state.pwaGuide }); return; }
+        const p = window.__ribatPrompt;
+        if (p) { p.prompt(); try { const r = await p.userChoice; if (r && r.outcome === 'accepted') this._pwaInst(); } catch (e) {} window.__ribatPrompt = null; this.setState({ pwaCan: false }); return; }
+        this.flash('عرض تجريبي: زر التثبيت الحقيقي بيشتغل بعد نشر الموقع على HTTPS.');
+      },
+      pwaDismiss: () => { pwaWr({ pwaDismissed: true }); this.setState({ pwaDis: true, pwaGuide: false }); },
+      pwaSetAndroid: () => { pwaWr({ pwaPreview: 'other' }); this.setState({ pwaPrev: 'other', pwaGuide: false }); },
+      pwaSetIos: () => { pwaWr({ pwaPreview: 'ios' }); this.setState({ pwaPrev: 'ios', pwaGuide: false }); },
+      pwaGuide: s.pwaGuide && pwaPlat === 'ios',
+      pwaCardM: !s.pwaDis && !s.pwaInst,
+      pwaCardS: !s.pwaInst,
+    };
+    // ---- smart occasions: reminder stage, offer, quick add, progress
+    const nowDays = nx ? Math.round((nx.n - today0) / 86400000) : null;
+    const stageOf = (d) => d === 0 ? ['النهارده المناسبة', 'النهارده هو اليوم. اكتبوا رسالة صغيرة لبعض قبل ما اليوم يخلص.'] : d <= 7 ? ['فاضل أسبوع أو أقل', 'المناسبة قربت. حضّروا حاجة بسيطة من دلوقتي، حتى لو رسالة بخط إيدكم.'] : d <= 30 ? ['فاضل أقل من شهر', 'عندكم وقت تحضّروا مفاجأة حلوة للمناسبة دي.'] : null;
+    const stg = nx && nowDays <= 30 ? stageOf(nowDays) : null;
+    const off = null;
+    const core = [['anniv', 'ذكرى بداية العلاقة'], ['firstmeet', 'ذكرى أول مقابلة'], ['engage', 'ذكرى الخطوبة'], ['bday_me', 'عيد ميلادي'], ['bday_partner', 'عيد ميلاد شريكي']];
+    const have = (t) => s.dates.some((x) => x.type === t || (t === 'anniv' && x.type === 'wedding'));
+    const missing = core.filter((c) => !have(c[0]));
+    const qDone = 5 - missing.length;
+    const pName = (this.readStore().profile && this.readStore().profile.names && this.readStore().profile.names.partner) || 'شريككم';
+    const qNudge = missing.length === 0 ? 'ماشاء الله، كل المناسبات الأساسية متسجلة. المساحة هتفكركم بيها كلها.' : 'لسه ما ضفتوش ' + (missing[0][0] === 'bday_partner' ? 'عيد ميلاد ' + pName : missing[0][1]) + '. ضيفوه عشان المساحة تفكركم قبلها.';
+    const toastQ = (t) => this.setState({ toast: true, toastText: t });
+    const saveQ = () => {
+      const c = this.state;
+      if (!c.qIso) { this.setState({ qErr: true }); return; }
+      const lab = core.filter((x) => x[0] === c.qType)[0][1];
+      const title = c.qType === 'bday_partner' ? 'عيد ميلاد ' + pName : lab;
+      const dates = c.dates.concat([{ id: 'q_' + c.qType + '_' + Date.now(), space: 'sp_demo', type: c.qType, title, iso: c.qIso, yearly: true, note: '', who: '', photo: '' }]);
+      this.writeStore({ dates });
+      this.setState({ dates, qType: null, qIso: '', qErr: false, toast: true, toastText: 'اتضافت. هنفكركم بيها قبل ميعادها.' });
+    };
+    // ---- onboarding
+    const F = s.obF;
+    const obSave = (extra) => this.writeStore({ onboarding: Object.assign({ step: this.state.obStep, done: this.state.obDoneFlag }, extra || {}) });
+    const persistProfile = () => {
+      const f = this.state.obF;
+      const st = this.readStore();
+      const patch = { profile: Object.assign({}, st.profile, { names: { me: f.me.trim(), partner: f.pt.trim() }, spaceName: f.sp.trim(), stage: f.stage, ob: { me: f.me, pt: f.pt, sp: f.sp, stage: f.stage, dType: f.dType, dIso: f.dIso } }) };
+      if (f.dType && f.dIso) {
+        const tt = { firstmeet: 'ذكرى أول مقابلة', anniv: 'ذكرى بداية العلاقة', engage: 'ذكرى الخطوبة', bday_partner: 'عيد ميلاد ' + (f.pt.trim() || 'شريكي') }[f.dType];
+        const dates = (Array.isArray(st.dates) ? st.dates : this.state.dates).filter((x) => x.type !== f.dType || x.id.indexOf('ob_') !== 0);
+        patch.dates = dates.concat([{ id: 'ob_' + f.dType, space: 'sp_demo', type: f.dType, title: tt, iso: f.dIso, yearly: true, note: '', who: '', photo: '' }]);
+        this.setState({ dates: patch.dates });
+      }
+      this.writeStore(patch);
+    };
+    const setF = (o) => set({ obF: Object.assign({}, this.state.obF, o) });
+    const obFinish = () => { this.writeStore({ onboarding: { step: 4, done: true, completedAt: new Date().toISOString() } }); persistProfile(); set({ obOpen: false, obDoneFlag: true }); };
+    const obGo = (n) => { set({ obStep: n }); this.writeStore({ onboarding: { step: n, done: false } }); };
+
+    const buildNotifs = (st, dates, mems, now) => {
+      const arN = (n) => Number(n).toLocaleString('ar-EG', { useGrouping: false });
+      const t0 = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+      const prefs = { reminders: true, otd: true, messages: true };
+      const out = [];
+      if (prefs.reminders) (dates || []).forEach((d) => {
+        const b = new Date(d.iso + 'T00:00:00');
+        let c = d.yearly ? new Date(t0.getFullYear(), b.getMonth(), b.getDate()) : b;
+        if (d.yearly && c < t0) c = new Date(t0.getFullYear() + 1, b.getMonth(), b.getDate());
+        if (c < t0) return;
+        const days = Math.round((c - t0) / 86400000);
+        const stage = [0, 1, 3, 7, 14, 30].filter((x) => days <= x)[0];
+        if (stage === undefined) return;
+        const dw = (n) => n === 1 ? 'يوم' : n === 2 ? 'يومين' : n <= 10 ? arN(n) + ' أيام' : arN(n) + ' يوم';
+        const bd = String(d.type || '').indexOf('bday') === 0; const once = !d.yearly;
+        const tier = days === 0 ? 0 : days === 1 ? 1 : days <= 3 ? 3 : days <= 7 ? 7 : days <= 14 ? 14 : 30;
+        const lead = days === 0 ? 'النهارده ' : days === 1 ? 'بكرة ' : 'فاضل ' + dw(days) + ' على ';
+        const B = bd ? {
+          0: 'النهارده يومه. ابدأوه برسالة من القلب، وضيفوا ذكرى عن اليوم ده.',
+          1: 'بكرة يومه. جهّزوا لمسة صغيرة تبدأوا بيها الصبح.',
+          3: 'الأيام الجاية قليلة. راجعوا الهدية والخطة، وتأكدوا إن كل حاجة جاهزة.',
+          7: 'أسبوع تقريبًا وتبقى المناسبة. اختاروا هديتكم وخطة اليوم، وخلّوها جاهزة بدري.',
+          14: 'لسه فيه وقت كفاية تفكروا في هدية أو مفاجأة، وتبدأوا بالحاجات اللي محتاجة وقت.',
+          30: 'لسه فيه وقت. ابدأوا فكروا في هدية بتعبّر عنه بجد، مش أي حاجة وخلاص.' }
+        : once ? {
+          0: 'النهارده اليوم اللي استنيتوه. عيشوه بهدوء، وصوّروا لحظاته.',
+          1: 'بكرة اليوم. ارتاحوا الليلة، وسيبوا التفاصيل الصغيرة ماتشغلكمش.',
+          3: 'فاضل أيام قليلة. اللمسات الأخيرة بس، وخدوا نفس.',
+          7: 'أسبوع تقريبًا. راجعوا اللي لسه ناقص وقسّموه بينكم.',
+          14: 'المناسبة قربت. ابدأوا رتّبوا التفاصيل واحدة واحدة.',
+          30: 'حدث كبير لسه قدامكم. ابدأوا تحطوا ملامحه من دلوقتي.' }
+        : {
+          0: 'النهارده يومكم. اكتبوا رسالة صغيرة لبعض، وضيفوا ذكرى عن اليوم.',
+          1: 'بكرة يومكم. جهّزوا مفاجأة بسيطة تفتكروها.',
+          3: 'لسه فيه وقت تجهّزوا هدية أو رسالة تفرّح بعض.',
+          7: 'أسبوع تقريبًا وتبقى المناسبة. اختاروا خطتكم لليوم.',
+          14: 'ابدأوا فكروا هتعملوا إيه في اليوم ده، وخدوا وقتكم.',
+          30: 'المناسبة لسه بعيدة شوية. ضيفوا لمسة خاصة من دلوقتي.' };
+        const T = [lead + (days <= 1 ? d.title : d.title), B[tier]];
+        out.push({ id: 'rem_' + d.id + '_' + c.getFullYear() + '_' + stage, kind: 'reminder', evt: c.getTime(), ts: c.getTime() - stage * 86400000, title: T[0], body: T[1], link: 'Story.dc.html#dates', cta: 'شوفوا تواريخكم', meta: days === 0 ? 'النهارده' : 'بعد ' + dw(days) });
+      });
+      if (prefs.otd) (mems || []).forEach((m) => {
+        const b = new Date(m.iso + 'T00:00:00');
+        const yrs = t0.getFullYear() - b.getFullYear();
+        if (yrs >= 1 && b.getMonth() === t0.getMonth() && b.getDate() === t0.getDate()) out.push({ id: 'otd_' + m.id + '_' + t0.getFullYear(), kind: 'otd', ts: t0.getTime(), title: 'زي النهارده من ' + (yrs === 1 ? 'سنة' : yrs === 2 ? 'سنتين' : arN(yrs) + ' سنين'), body: m.title + '. افتحوها وشوفوا الحكاية تاني.', link: 'Memories.dc.html', cta: 'افتحوا الذكرى', meta: m.title });
+      });
+      if (prefs.messages) {
+        const welcome = { id: 'b_welcome', kind: 'msg', sub: 'quote', ts: t0.getTime() - 86400000, title: 'رِباط بيقولكم', body: 'الحب مش بس اللحظات الكبيرة. هو كمان القهوة اللي اتشربت سوا من غير ما حد يطلب.', link: '', cta: '', meta: 'اقتباس' };
+        const bc = (Array.isArray(st.broadcasts) ? st.broadcasts : []).filter((b) => (!b.audience || b.audience === 'all' || b.audience === 'active' || b.audience === 'sp_demo') && (!b.at || b.at <= Date.now())).map((b) => ({ id: b.id, kind: 'msg', sub: b.kind, ts: b.at || b.ts, title: b.title, body: b.body, link: '', cta: b.cta || '', code: b.code || '', meta: b.kind === 'tip' ? 'نصيحة' : 'اقتباس' }));
+        out.push(welcome); bc.forEach((x) => out.push(x));
+      }
+      out.sort((a, b) => b.ts - a.ts);
+      // persist: notifications stay until the user removes them
+      let log = Array.isArray(st.notifLog) ? st.notifLog.slice() : [];
+      const gone = Array.isArray(st.notifDismissed) ? st.notifDismissed : [];
+      const have = {}; log.forEach((n) => { have[n.id] = 1; });
+      let added = false;
+      out.forEach((n) => { if (!have[n.id] && gone.indexOf(n.id) < 0) { log.push({ id: n.id, evt: n.evt || 0, kind: n.kind, sub: n.sub || '', ts: n.ts, title: n.title, body: n.body, link: n.link || '', cta: n.cta || '', code: n.code || '', meta: n.meta || '' }); added = true; } });
+      log = log.filter((n) => gone.indexOf(n.id) < 0);
+      if (added) { try { localStorage.setItem('ribat.v1', JSON.stringify(Object.assign(st, { notifLog: log }))); } catch (e) {} }
+      out.length = 0; log.forEach((n) => out.push(Object.assign({}, n)));
+      out.sort((a, b) => b.ts - a.ts);
+      const read = Array.isArray(st.notifRead) ? st.notifRead : [];
+      out.forEach((n) => { n.read = read.indexOf(n.id) >= 0; });
+      return out;
+    };
+    const _nl = buildNotifs(this.readStore(), s.dates, s.mems.map((m) => ({ id: 'm' + m.id, title: m.title, iso: m.iso })), now);
+    const _unread = _nl.filter((n) => !n.read).length;
+    try { const _st = this.readStore(); if (_st.notifUnread !== _unread) this.writeStore({ notifUnread: _unread }); } catch (e) {}
+    const _otd = _nl.filter((n) => n.kind === 'otd')[0];
+    // featured memory: marked-featured or favorited memories; else rotate through all memories, one per day
+    const _favs = Array.isArray(this.readStore().favs) ? this.readStore().favs : [];
+    const _pool0 = s.mems.filter((m) => m.featured || _favs.indexOf('m' + m.id) >= 0);
+    const _pool = _pool0.length ? _pool0 : s.mems;
+    const _dayN = Math.floor(Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()) / 86400000);
+    const _fm = _pool.length ? _pool[_dayN % _pool.length] : null;
+    const _fci = _fm ? Math.min(_fm.cover || 0, Math.max(0, (_fm.photos || []).length - 1)) : 0;
+    const _fPhoto = _fm ? ((_fm.photos || [])[_fci] || _fm.photoUrl || '') : '';
+    const _fCap = _fm ? (((_fm.photoCaps || [])[_fci]) || '') : '';
+    const _fDesc = _fm ? (_fm.story || (_fm.audio ? 'حكاية بصوتكم، افتحوا الذكرى واسمعوها.' : '')) : '';
+    const _bn = _unread;
+    // home milestones: the same "محطات" as the story page; up to 4, a different selection each day when there are more
+    const _ms = (s.dates || []).filter((k) => k && k.iso && k.title);
+    let _pick = _ms.slice();
+    if (_pick.length > 4) {
+      const dn = Math.floor(Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()) / 86400000);
+      const rnd = (i) => { const x = Math.sin(dn * 9301 + i * 49297 + 233) * 10000; return x - Math.floor(x); };
+      _pick = _pick.map((k, i) => ({ k, r: rnd(i) })).sort((a, b) => a.r - b.r).slice(0, 4).map((o) => o.k);
+    }
+    _pick.sort((a, b) => a.iso < b.iso ? -1 : 1);
+    const _todayIso = now.getFullYear() + '-' + String(now.getMonth() + 1).padStart(2, '0') + '-' + String(now.getDate()).padStart(2, '0');
+    const homeMiles = _pick.map((k) => { const d = new Date(k.iso + 'T12:00:00'); return { dm: d.toLocaleDateString('ar-EG', { day: 'numeric', month: 'long' }), year: d.toLocaleDateString('ar-EG', { year: 'numeric' }).replace(/\s?م$/, ''), soon: k.iso > _todayIso ? ' · لسه جاية' : '', title: k.title, note: k.note || '' }; });
+    const _songs = this.songsList().filter((g) => g && g.title);
+    const _sg = _songs.length ? _songs[Math.floor(Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()) / 86400000) % _songs.length] : null;
+    const _pcode = () => {
+      try {
+        const o = JSON.parse(localStorage.getItem('ribat.admin.v1'));
+        if (o && o.v === 1) {
+          const l = o.codes.filter((c) => c.sid === 'sp_demo' && c.type === 'partner').sort((a, b) => b.created - a.created);
+          const ok = l.filter((c) => (c.status === 'available' && c.exp > Date.now()) || c.status === 'used')[0];
+          if (ok) return ok.code;
+          const L = 'ABCDEFGHJKMNPQRSTUVWXYZ'; const code = 'RB-' + (1000 + Math.floor(Math.random() * 9000)) + '-' + L[Math.floor(Math.random() * L.length)] + L[Math.floor(Math.random() * L.length)];
+          o.codes.push({ code, type: 'partner', sid: 'sp_demo', status: 'available', created: Date.now(), exp: Date.now() + 7 * 86400000, used: 0, label: '' });
+          localStorage.setItem('ribat.admin.v1', JSON.stringify(o)); return code;
+        }
+      } catch (e) {}
+      return 'RB-4821-KN';
+    };
+    const _pcv = _pcode();
+    const R = {
+      hasFeat: !!_fm, featEyebrow: _pool0.length ? 'ذكرى مميزة' : 'ذكرى النهارده',
+      featTitle: _fm ? _fm.title : '', featDate: _fm ? (fmtDate(_fm.iso) + (_fm.place ? ' · ' + _fm.place : '')) : '', featDesc: _fDesc,
+      featBg: _fm ? _fm.bg : '', featPhoto: _fPhoto, featHasPhoto: !!_fPhoto, featNoPhoto: !_fPhoto, featAlt: _fCap || (_fm ? _fm.title : ''),
+      featCap: _fCap, featHasCap: !!_fCap, featNoCap: !_fCap, featNote: _fm ? (_fm.note || '') : '', featHasNote: !!(_fm && _fm.note),
+      hasMiles: homeMiles.length > 0, noMiles: homeMiles.length === 0, homeMiles,
+      hasSongNow: !!_sg, noSongNow: !_sg, songNowTitle: _sg ? _sg.title : '', songNowArtist: _sg ? _sg.artist : '', songNowHasArtist: !!(_sg && _sg.artist),
+      songNowWhy: _sg ? (_sg.why || '') : '', songNowHasWhy: !!(_sg && _sg.why),
+      songNowUrl: _sg ? (_sg.link || ('https://open.spotify.com/search/' + encodeURIComponent((_sg.title + ' ' + (_sg.artist || '')).trim()))) : '#',
+      hasOtd: !!_otd, otdTitle: _otd ? _otd.title : '', otdText: _otd ? _otd.body : '',
+      bellN: String(Number(_bn).toLocaleString('ar-EG', { useGrouping: false })), hasBell: _bn > 0, bellLabel: 'الإشعارات' + (_bn > 0 ? ' (' + _bn + ' جديد)' : ''),
+      accent: this.props.accent ?? '#9C583D',
+      sinceText, totalDays, ...pwaVals,
+      hasStage: !!stg && !off, stageLabel: stg ? stg[0] : '', stageText: stg ? stg[1] : '',
+      hasQuick: !s.qHidden && !s.emptyDemo,
+      qProgress: ar(qDone) + ' من ٥', qDone, qPct: (qDone * 20) + '%', qNudge,
+      qHide: () => { this.writeStore({ qHiddenAt: Date.now() }); set({ qHidden: true, qType: null }); },
+      qChips: missing.map((m) => ({ label: m[1], on: s.qType === m[0], bg: s.qType === m[0] ? '#9C583D' : 'transparent', fg: s.qType === m[0] ? '#F5EFE6' : '#69483B', pick: () => set({ qType: s.qType === m[0] ? null : m[0], qIso: '', qErr: false }) })),
+      qOpen: !!s.qType, qLabel: s.qType ? core.filter((x) => x[0] === s.qType)[0][1] : '', qIso: s.qIso, qErr: s.qErr,
+      qOnDate: (e) => set({ qIso: e.target.value, qErr: false }), qSave: saveQ, qCancel: () => set({ qType: null, qIso: '', qErr: false }),
+      heroSceneBg: this.scenes()[1],
+      memories,
+      hasMemories: memories.length > 0,
+      showEmpty: memories.length === 0,
+      countText: memories.length > 0 ? unit(memories.length, 'ذكرى', 'ذكريتين', 'ذكريات', 'ذكرى') + ' في الألبوم' : 'الألبوم فاضي',
+      emptyToggleLabel: s.emptyDemo ? 'ارجعوا للألبوم' : 'شوفوا شكل الألبوم وهو فاضي',
+      toggleEmpty: () => set({ emptyDemo: !s.emptyDemo }),
+
+      story, draft: s.draft, editing: s.editing, notEditing: !s.editing,
+      startEdit: () => set({ editing: true, draft: story }),
+      cancelEdit: () => set({ editing: false }),
+      onDraft: (e) => set({ draft: e.target.value }),
+      saveStory: () => set({ editing: false, story: (s.draft || '').trim() ? s.draft : DEFAULT_STORY }),
+
+      // modal
+      showAdd: s.showAdd, toast: s.toast, toastText: s.toastText,
+      modalTitle: s.editId ? 'تعديل الذكرى' : 'ذكرى جديدة',
+      saveLabel: s.editId ? 'احفظوا التعديلات' : 'احفظوا الذكرى',
+      fNote: s.fNote, fFeat: s.fFeat, onNote: (e) => set({ fNote: e.target.value }), onFeat: () => set({ fFeat: !s.fFeat }),
+      fTitle: s.fTitle, fDate: s.fDate, fPlace: s.fPlace, fDesc: s.fDesc, fPhoto: s.fPhoto, fError: s.fError,
+      fThumbs: (s.fPhotos || []).map((u, k) => ({ url: u, n: ar(k + 1), cover: k === s.fCover, bd: k === s.fCover ? '#9C583D' : 'transparent',
+        label: k === s.fCover ? 'الصورة ' + ar(k + 1) + ' هي الغلاف' : 'خلّوا الصورة ' + ar(k + 1) + ' هي الغلاف',
+        cap: (s.fCaps || [])[k] || '', onCap: (e) => { const cc = (this.state.fCaps || []).slice(); while (cc.length < this.state.fPhotos.length) cc.push(''); cc[k] = e.target.value; set({ fCaps: cc }); },
+        pick: () => set({ fCover: k, fPhoto: u }),
+        remove: () => { const cp = (this.state.fCaps || []).filter((_, x) => x !== k); const l = this.state.fPhotos.filter((_, x) => x !== k); const cv = this.state.fCover === k ? 0 : (this.state.fCover > k ? this.state.fCover - 1 : this.state.fCover); set({ fPhotos: l, fCaps: cp, fCover: cv, fPhoto: l[cv] || '' }); } })),
+      canAddMore: (s.fPhotos || []).length < 8,
+      hasError: !!s.fError, hasFormPhoto: !!s.fPhoto, noFormPhoto: !s.fPhoto,
+      writeOn: s.writeOn, voiceOn: s.voiceOn,
+      writeCls: s.writeOn ? 'opt-on' : '', voiceCls: s.voiceOn ? 'opt-on' : '',
+      noStory: !s.writeOn && !s.voiceOn,
+
+      openAdd: () => set(Object.assign({ showAdd: true, editId: null, fTitle: '', fDate: '', fPlace: '', fDesc: '', fPhoto: '', fPhotos: [], fCaps: [], fNote: '', fFeat: false, fCover: 0, fError: '', writeOn: true, voiceOn: false, pOn: false, pKey: null, pPos: 0, delId: null }, VOICE0)),
+      closeAdd: () => { set(Object.assign({ showAdd: false, pOn: false, pKey: null, pPos: 0 }, VOICE0)); if (this._embed) { try { window.parent.postMessage({ ribat: 'memClose' }, '*'); } catch (e) {} } },
+      stop: (e) => { if (e && e.stopPropagation) e.stopPropagation(); },
+      onTitle: (e) => set({ fTitle: e.target.value, fError: '' }),
+      onDate: (e) => set({ fDate: e.target.value }),
+      onPlace: (e) => set({ fPlace: e.target.value }),
+      onDesc: (e) => set({ fDesc: e.target.value }),
+      onPhoto: (e) => {
+        const files = Array.prototype.slice.call(e.target.files || []);
+        if (!files.length) return;
+        const c = cur(); const list = (c.fPhotos || []).slice(); const caps = (c.fCaps || []).slice(); let err = '';
+        files.forEach((f) => {
+          if (!/^image\//.test(f.type)) { err = 'فيه ملف مش صورة. اختاروا صور بصيغة JPG أو PNG.'; return; }
+          if (f.size > 10 * 1024 * 1024) { err = 'فيه صورة كبيرة أوي. اختاروا صور أقل من ١٠ ميجا.'; return; }
+          if (list.length >= 8) { err = 'الحد الأقصى ٨ صور للذكرى.'; return; }
+          list.push(URL.createObjectURL(f)); caps.push('');
+        });
+        const cv = Math.min(c.fCover || 0, Math.max(0, list.length - 1));
+        set({ fPhotos: list, fCaps: caps, fCover: cv, fPhoto: list[cv] || '', fError: err });
+        e.target.value = '';
+      },
+      removePhoto: () => set({ fPhoto: '', fPhotos: [], fCaps: [], fCover: 0 }),
+      toggleWrite: () => set({ writeOn: !cur().writeOn, fError: '' }),
+      toggleVoice: () => {
+        const c = cur();
+        if (c.voiceOn && c.vs !== 'idle') { set({ fError: 'امسحوا التسجيل الأول لو مش عايزينه.' }); return; }
+        set({ voiceOn: !c.voiceOn, fError: '' });
+      },
+
+      // recorder
+      isIdle, isRec, isPaused, isDone, isLive: isRec || isPaused, notDone: !isDone,
+      micCls: isRec ? 'mic-rec' : 'mic-paused',
+      vTime: tfmt(secs), vBars, vInstr: instr, vBadge: badge,
+      prevBars, prevTimes: tfmt(prevOn ? s.pPos / 10 : 0) + ' / ' + tfmt(secs),
+      prevPlaying: prevOn && s.pOn, prevNotPlaying: !(prevOn && s.pOn),
+      notPrevied: !s.vPrev, vConfirm: s.vConfirm, noConfirm: !s.vConfirm,
+      startRec: () => set(Object.assign({ vs: 'recording', pOn: false, pKey: null, pPos: 0, fError: '' }, { vEl: 0, vWave: [], vPrev: false, vConfirm: false })),
+      pauseRec: () => set({ vs: 'paused' }),
+      resumeRec: () => set({ vs: 'recording' }),
+      stopRec: () => {
+        const c = cur();
+        if (c.vEl < 10) { set(Object.assign({ fError: 'التسجيل قصير أوي، جرّبوا تاني.' }, VOICE0)); return; }
+        set({ vs: 'recorded', fError: '' });
+      },
+      delRec: () => set(Object.assign({ pOn: false, pKey: null, pPos: 0, fError: '' }, VOICE0)),
+      askDelRec: () => set({ vConfirm: true }),
+      cancelDelRec: () => set({ vConfirm: false }),
+      reRec: () => set({ vs: 'recording', vEl: 0, vWave: [], vPrev: false, vConfirm: false, pOn: false, pKey: null, pPos: 0, fError: '' }),
+      togglePrev: () => {
+        const c = cur();
+        set({ vPrev: true, fError: '' });
+        this.playToggle('modal', c.vEl);
+      },
+
+      saveMemory: () => {
+        const c = cur();
+        if (!(c.fTitle || '').trim()) { set({ fError: 'اكتبوا اسم للذكرى الأول.' }); return; }
+        if (c.vs === 'recording' || c.vs === 'paused') { set({ fError: 'خلّصوا التسجيل واسمعوه الأول قبل ما تحفظوا.' }); return; }
+        if (c.vs === 'recorded' && !c.vPrev) { set({ fError: 'اسمعوا التسجيل الأول قبل ما تحفظوه.' }); return; }
+        const audio = c.vs === 'recorded' ? { dur: Math.max(1, Math.round(c.vEl / 10)), wave: this.down(c.vWave, 40) } : null;
+        const n = new Date();
+        const todayIso = n.getFullYear() + '-' + String(n.getMonth() + 1).padStart(2, '0') + '-' + String(n.getDate()).padStart(2, '0');
+        const base = {
+          title: c.fTitle.trim(), iso: c.fDate || todayIso, place: (c.fPlace || '').trim(),
+          story: c.writeOn ? (c.fDesc || '').trim() : '', photoUrl: c.fPhoto || '', photos: (c.fPhotos || []).slice(), photoCaps: (c.fCaps || []).slice(), note: (c.fNote || '').trim(), featured: !!c.fFeat, cover: c.fCover || 0, audio
+        };
+        let mems;
+        if (c.editId) {
+          mems = c.mems.map((x) => x.id === c.editId ? Object.assign({}, x, base) : x);
+        } else {
+          mems = [Object.assign({ id: c.nextId, note: '', bg: this.scenes()[c.mems.length % 6] }, base)].concat(c.mems);
+        }
+        const _pm = this.persistMems(mems, c.editId ? c.nextId : c.nextId + 1);
+        if (this._embed) { _pm.then(() => { try { window.parent.postMessage({ ribat: 'memDone' }, '*'); } catch (e) {} }); }
+        if (this._t) clearTimeout(this._t);
+        set(Object.assign({ mems, nextId: c.editId ? c.nextId : c.nextId + 1, showAdd: false, editId: null, emptyDemo: false, fError: '', pOn: false, pKey: null, pPos: 0, toast: true, toastText: c.editId ? 'اتحفظت التعديلات' : 'اتضافت ذكرى جديدة لألبومكم' }, VOICE0));
+        this._t = setTimeout(() => set({ toast: false }), 3500);
+      }
+    };
+    Object.assign(R, {
+      hasNext: !!nd, noNext: !nd,
+      ndDay: nd ? nd.day : '', ndMonth: nd ? nd.month : '', ndTitle: nd ? nd.title : '', ndWhen: nd ? nd.when : '', ndHint: nd ? nd.hint : '',
+      obOpen: s.obOpen, obResume: !s.obOpen && !s.obDoneFlag,
+      obNotifMsg: s.obNotifMsg || '',
+      obAskNotif: async () => {
+        let res = 'demo';
+        try { if (typeof Notification !== 'undefined' && Notification.requestPermission) { const r = await Notification.requestPermission(); res = r === 'granted' ? 'granted' : (r === 'denied' ? 'denied' : 'demo'); } } catch (e) { res = 'demo'; }
+        this.writeStore({ notifPerm: res });
+        set({ obNotifMsg: res === 'granted' ? 'اتفعّلت. هنفكركم بمناسباتكم.' : res === 'denied' ? 'الإذن اتقفل من المتصفح. تقدروا تفعّلوه من إعدادات الموقع.' : 'تفعيل تجريبي: الطلب الحقيقي بيظهر على الموقع المنشور.' });
+      },
+      obProgress: 'الخطوة ' + ar(s.obStep + 1) + ' من ٥',
+      obDots: [0, 1, 2, 3, 4].map((i) => ({ cls: i <= s.obStep ? 'ob-dot-on' : '' })),
+      ob1: s.obStep === 0, ob2: s.obStep === 1, ob3: s.obStep === 2, ob4: s.obStep === 3, ob5: s.obStep === 4,
+      obNotLast: s.obStep < 4, obCanBack: s.obStep > 0,
+      obNextLabel: s.obStep === 0 ? 'يلا نبدأ' : s.obStep === 1 ? 'كمّلوا، هبعت الكود بعدين' : 'كمّلوا',
+      obNext: () => { if (this.state.obStep === 2) persistProfile(); obGo(this.state.obStep + 1); },
+      obBack: () => obGo(Math.max(0, this.state.obStep - 1)),
+      obSkip: () => { persistProfile(); set({ obOpen: false }); },
+      obOpenNow: () => set({ obOpen: true }),
+      obDone: () => obFinish(),
+      obAddMem: () => { obFinish(); R.openAdd(); },
+      obCode: _pcv, obCopyLabel: F.copied ? 'اتنسخ' : 'انسخوا الكود',
+      obCopy: () => {
+        const ok = () => setF({ copied: true });
+        try { navigator.clipboard.writeText(_pcv).then(ok, ok); } catch (e) { ok(); }
+      },
+      obMe: F.me, obPt: F.pt, obSp: F.sp, obDIso: F.dIso,
+      onObMe: (e) => setF({ me: e.target.value }), onObPt: (e) => setF({ pt: e.target.value }), onObSp: (e) => setF({ sp: e.target.value }),
+      onObDIso: (e) => setF({ dIso: e.target.value }),
+      obStages: this.obStages().map((g) => ({ label: g[1], on: F.stage === g[0], cls: F.stage === g[0] ? 'cat-on' : '', pick: () => setF({ stage: this.state.obF.stage === g[0] ? '' : g[0] }) })),
+      obDTypes: this.obDTypes().map((g) => ({ label: g[1], on: F.dType === g[0], cls: F.dType === g[0] ? 'cat-on' : '', pick: () => setF({ dType: this.state.obF.dType === g[0] ? '' : g[0] }) }))
+    });
+    return R;
+  }
+}
+</script>
+</body>
+</html>

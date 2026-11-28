@@ -1,0 +1,544 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#69483B"><link rel="apple-touch-icon" href="icon-192.png"><script>if("serviceWorker"in navigator&&location.protocol.startsWith("http"))addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})})</script>
+
+<title>لوحة رِباط</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Almarai:wght@300;400;700;800&family=Aref+Ruqaa:wght@400;700&display=swap">
+<style>
+body{margin:0;background:#F5EFE6}
+*{box-sizing:border-box}
+sc-for,sc-if{display:contents}
+.rb{font-family:'Almarai',system-ui,sans-serif;color:#69483B;background-color:#F5EFE6;background-image:radial-gradient(1100px 560px at 88% -8%,rgba(226,214,200,.75),transparent 62%),radial-gradient(900px 700px at 0% 42%,rgba(185,111,82,.07),transparent 66%);line-height:1.9;font-size:17px;overflow-x:clip;position:relative;direction:rtl}
+.rb a{color:inherit;text-decoration:none}
+.rb h1,.rb h2,.rb h3,.rb p,.rb figure{margin:0}
+.hand{font-family:'Aref Ruqaa','Almarai',serif;font-weight:400}
+.brand-mark{width:64px;height:64px;margin:-14px -8px -14px 0;display:block;flex:none}
+.brand-word{font-family:'Aref Ruqaa','Almarai',serif;font-weight:700;font-size:34px;line-height:1;color:#69483B;padding-bottom:6px}
+.brand-sm{width:44px;height:44px;margin:-10px -6px -10px 0;display:block;flex:none}
+.brand-word-sm{font-family:'Aref Ruqaa','Almarai',serif;font-weight:700;font-size:24px;line-height:1;color:#69483B}
+@media (max-width:400px){.brand-mark{width:56px;height:56px;margin:-12px -7px -12px 0}.brand-word{font-size:30px}}
+
+.wrap{width:100%;max-width:1240px;margin:0 auto;padding-inline:clamp(20px,5vw,56px)}
+.eyebrow{font-size:14px;font-weight:700;color:#9C583D;display:flex;align-items:center;gap:12px}
+.eyebrow::before{content:"";width:28px;height:1px;background:#9C583D}
+:focus-visible{outline:2px solid #9C583D;outline-offset:3px}
+
+.nav-link{font-size:16px;padding:6px 2px;position:relative;opacity:.9;transition:opacity .2s;min-height:44px;display:inline-flex;align-items:center}
+.nav-link::after{content:"";position:absolute;inset-inline:0;bottom:0;height:1px;background:#9C583D;transform:scaleX(0);transform-origin:right;transition:transform .35s}
+.nav-link:hover,.nav-on{opacity:1}
+.nav-link:hover::after,.nav-on::after{transform:scaleX(1)}
+.nav-on{font-weight:800}
+.rb header>a:first-child{min-height:44px}
+.rb footer .nav-link{padding:0 10px}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;font-family:inherit;font-weight:700;border:0;cursor:pointer;border-radius:3px;min-height:46px;transition:background .25s,color .25s,transform .25s,box-shadow .25s}
+.btn-primary{background:#9C583D;color:#F5EFE6;padding:14px 28px;font-size:18px;box-shadow:0 10px 20px -12px rgba(105,72,59,.7)}
+.btn-primary:hover{background:#69483B;transform:translateY(-2px)}
+.btn-ghost{background:transparent;color:#69483B;padding:12px 20px;font-size:15px;border:1px solid rgba(105,72,59,.45)}
+.btn-ghost:hover{background:#E2D6C8}
+.link-quiet{font-family:inherit;font-size:15px;font-weight:700;color:#9C583D;background:none;border:0;padding:6px 0;cursor:pointer;border-bottom:1px dashed rgba(156,88,61,.6);min-height:44px;display:inline-flex;align-items:center}
+.link-quiet:hover{color:#69483B}
+
+.tape{position:absolute;top:-13px;left:50%;width:84px;height:26px;margin-left:-42px;background:rgba(226,214,200,.85);box-shadow:0 1px 2px rgba(60,40,30,.14);transform:rotate(var(--t,-3deg));z-index:2}
+.tape-c{top:-10px;left:auto;right:-22px;margin:0;width:70px;height:24px;transform:rotate(38deg)}
+.scene{position:absolute;inset:0}
+.film{position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,rgba(185,111,82,.26),transparent 38%),radial-gradient(120% 95% at 50% 42%,transparent 52%,rgba(40,25,20,.4))}
+.tag{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:700;padding:1px 10px;line-height:1.7;border-radius:2px}
+.tag-m{background:#9C583D;color:#F5EFE6}
+
+/* filter bar */
+.fbar{background:#FBF7F0;border:1px solid rgba(105,72,59,.22);box-shadow:0 12px 26px -20px rgba(60,40,30,.45);padding:18px clamp(16px,3vw,26px);display:flex;flex-direction:column;gap:14px}
+.fgrid{display:grid;grid-template-columns:minmax(0,1.6fr) repeat(3,minmax(0,1fr));gap:12px}
+.fld{display:flex;flex-direction:column;gap:4px;min-width:0}
+.fld label{font-size:13px;font-weight:700;color:#9C583D}
+.inp{width:100%;min-height:48px;font-family:inherit;font-size:16px;color:#69483B;background:#fff9ef;border:1px solid rgba(105,72,59,.35);border-radius:3px;padding:8px 12px;outline:none;direction:rtl;transition:border-color .2s,box-shadow .2s}
+.inp:focus{border-color:#9C583D;box-shadow:0 0 0 3px rgba(156,88,61,.18)}
+.inp::placeholder{color:rgba(105,72,59,.6)}
+select.inp{appearance:none;-webkit-appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8' fill='none'%3E%3Cpath d='M1 1.5l5 5 5-5' stroke='%2369483B' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:left 12px center;padding-left:34px}
+
+/* gallery */
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:52px 34px;align-items:start}
+.entry{display:block;width:100%;text-align:right;font-family:inherit;color:inherit;border:0;padding:0;background:transparent;cursor:pointer;transform:rotate(var(--r,0deg)) translateY(var(--y,0px));transition:transform .45s cubic-bezier(.2,.7,.2,1),filter .45s}
+.entry:hover{transform:rotate(0deg) translateY(calc(var(--y,0px) - 8px));filter:drop-shadow(0 12px 14px rgba(60,40,30,.12))}
+.pol{position:relative;background:#FBF7F0;padding:12px 12px 4px;box-shadow:0 1px 1px rgba(60,40,30,.12),0 14px 26px -12px rgba(60,40,30,.34),0 28px 44px -30px rgba(60,40,30,.3)}
+.mount{position:relative;background:#E9DFD0;padding:16px 16px 0;box-shadow:0 1px 1px rgba(60,40,30,.12),0 14px 26px -12px rgba(60,40,30,.34)}
+.mount .lbl{position:relative;margin:-26px 12px 0 -4px;background:#FBF7F0;padding:10px 14px 12px;box-shadow:0 8px 16px -10px rgba(60,40,30,.4);transform:rotate(-1.2deg)}
+.ph{position:relative;overflow:hidden;background:#cbbba8}
+.abadge{position:absolute;top:10px;left:10px;z-index:3;display:inline-flex;align-items:center;gap:6px;background:#9C583D;color:#F5EFE6;font-size:12.5px;font-weight:700;padding:3px 10px 3px 12px;line-height:1.7;box-shadow:0 4px 10px -4px rgba(0,0,0,.5)}
+.cap-date{font-size:13.5px;font-weight:700;color:#9C583D}
+.cap-t{font-size:20px;font-weight:800;line-height:1.5}
+
+.dateblock{flex:none;width:72px;border:1px dashed rgba(105,72,59,.5);display:flex;flex-direction:column;align-items:center;padding:6px 4px;background:rgba(226,214,200,.4);line-height:1.3}
+.vchip{display:flex;align-items:center;gap:10px;margin-top:12px;padding:8px 14px 8px 12px;background:rgba(226,214,200,.55);border:1px solid rgba(105,72,59,.2)}
+.vplay{flex:none;width:44px;height:44px;border-radius:50%;border:0;background:#9C583D;color:#F5EFE6;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;padding:0;transition:background .2s,transform .2s}
+.vplay:hover{background:#69483B;transform:scale(1.06)}
+.vbars{flex:1;min-width:0;display:flex;align-items:center;gap:2px;height:28px;direction:rtl}
+.vb{flex:1 1 0;min-width:2px;max-width:6px;border-radius:3px}
+.cw{position:relative}
+.heart{position:absolute;z-index:4;bottom:8px;inset-inline-start:8px;width:44px;height:44px;border:0;border-radius:50%;background:rgba(251,247,240,.92);color:#9C583D;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;padding:0;box-shadow:0 4px 10px -4px rgba(60,40,30,.5)}
+.heart:hover{background:#fff}
+.pbadge{position:absolute;top:10px;right:10px;z-index:3;background:rgba(60,40,30,.72);color:#F5EFE6;font-size:12.5px;font-weight:700;padding:2px 10px;line-height:1.7}
+.seg{display:inline-flex;border:1px solid rgba(105,72,59,.4)}
+.seg button{font-family:inherit;font-size:15px;font-weight:700;min-height:44px;min-width:64px;padding:0 16px;border:0;background:transparent;color:#69483B;cursor:pointer}
+.seg button[aria-pressed=true]{background:#9C583D;color:#F5EFE6}
+.mgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px}
+.tile{position:relative;aspect-ratio:1/1;overflow:hidden;background:#cbbba8}
+.tile .open{position:absolute;inset:0;border:0;padding:0;background:transparent;cursor:pointer;font-family:inherit;color:#F5EFE6;text-align:right;display:flex;align-items:flex-end}
+.tile .lab{display:block;width:100%;padding:28px 10px 10px;background:linear-gradient(transparent,rgba(40,25,20,.78));font-weight:800;font-size:15px;line-height:1.4}
+.tl{position:relative;display:flex;flex-direction:column;gap:22px;padding-inline-start:28px;border-inline-start:2px dashed rgba(156,88,61,.5);margin-inline-start:8px}
+.tli{position:relative;display:flex;gap:14px;align-items:stretch;flex-wrap:wrap}
+.tli::before{content:"";position:absolute;inset-inline-start:-37px;top:20px;width:14px;height:14px;border-radius:50%;background:#9C583D;border:3px solid #F5EFE6}
+.tlc{display:flex;gap:14px;align-items:center;background:#FBF7F0;border:1px solid rgba(105,72,59,.2);padding:10px;flex:1 1 280px;min-width:0;position:relative;box-shadow:0 10px 22px -18px rgba(60,40,30,.5)}
+.tlc .th{flex:none;width:84px;height:84px;position:relative;overflow:hidden}
+.tlc .open{flex:1;min-width:0;border:0;background:transparent;font-family:inherit;color:#69483B;text-align:right;cursor:pointer;display:flex;flex-direction:column;gap:2px;min-height:44px;padding:0}
+.thumbs{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 8px}
+.thumbs button{flex:none;width:56px;height:56px;padding:0;border:2px solid transparent;background:transparent;cursor:pointer;position:relative;overflow:hidden;min-width:44px;min-height:44px}
+.thumbs button[aria-current=true]{border-color:#9C583D}
+.gnav{position:absolute;top:50%;translate:0 -50%;width:44px;height:44px;border-radius:50%;border:0;background:rgba(251,247,240,.9);color:#69483B;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;z-index:4;padding:0}
+.seek{width:100%;accent-color:#9C583D;min-height:28px;margin:0}
+.skipb{font-family:inherit;font-size:14px;font-weight:700;min-height:44px;min-width:44px;padding:0 12px;border:1px solid rgba(105,72,59,.4);background:transparent;color:#69483B;cursor:pointer}
+.vtime{font-size:14px;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap;direction:ltr;unicode-bidi:isolate}
+
+@keyframes rise{from{opacity:0;translate:0 24px}to{opacity:1;translate:0 0}}
+.rise{animation:rise .95s cubic-bezier(.2,.7,.2,1) both}
+.d2{animation-delay:.2s}
+@media (max-width:900px){
+  .fgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .fgrid .fld:first-child{grid-column:1/-1}
+}
+.bell{position:relative;display:inline-flex;width:44px;height:44px;align-items:center;justify-content:center;color:#69483B;order:3}
+.bell:hover{color:#9C583D}
+.bell-n{position:absolute;top:2px;inset-inline-start:0;min-width:18px;height:18px;padding:0 4px;background:#9C583D;color:#F5EFE6;font-size:11px;font-weight:800;border-radius:9px;display:grid;place-items:center;line-height:1}
+@media (max-width:700px){
+  .bell{order:0}
+  .nav-links{width:100%;display:grid!important;grid-template-columns:repeat(4,1fr);gap:0!important;border-block:1px dashed rgba(105,72,59,.35)}
+  .nav-links .nav-link{justify-content:center;font-size:15px;padding:0 2px;text-align:center}
+  .nav-links .nav-link::after{inset-inline:18%}
+  .ovl{padding:12px!important}
+  .gal{grid-template-columns:minmax(0,1fr);gap:44px}
+  .btn-wide{width:100%}
+}
+@media (max-width:360px){
+  .nav-links .nav-link{font-size:14px}
+  .wrap{padding-inline:16px}
+  .rb{font-size:16px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</helmet>
+
+<div class="rb" id="top" style="min-height:100vh">
+
+<svg aria-hidden="true" style="position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:70;opacity:.1;mix-blend-mode:multiply">
+<filter id="grainM"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 .4  0 0 0 0 .28  0 0 0 0 .22  0 0 0 .9 0"/></filter>
+<rect width="100%" height="100%" filter="url(#grainM)"/>
+</svg>
+
+<header class="wrap" style="display:flex;align-items:center;justify-content:space-between;gap:16px 32px;flex-wrap:wrap;padding-top:30px;padding-bottom:18px">
+  <a href="Main.dc.html" aria-label="رِباط، الصفحة الرئيسية" class="brand" style="display:flex;align-items:center;gap:6px">
+    <img src="logo-square.png" alt="" width="64" height="64" class="brand-mark">
+    <span class="brand-word">رِباط</span>
+  </a>
+  <a class="bell" href="Notifications.dc.html" aria-label="{{bellLabel}}"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 17V11a6 6 0 0112 0v6l1.5 2h-15z"/><path d="M10 21a2 2 0 004 0"/></svg><sc-if value="{{hasBell}}" hint-placeholder-val="{{ false }}"><span class="bell-n">{{bellN}}</span></sc-if></a>
+  <nav class="nav-links" aria-label="التنقل" style="display:flex;align-items:center;gap:36px;flex-wrap:wrap">
+    <a class="nav-link" href="Story.dc.html">قصتنا</a>
+    <a class="nav-link" href="Memories.dc.html">ذكرياتنا</a>
+    <a class="nav-link" href="Timeline.dc.html">رحلتنا</a>
+    <a class="nav-link" href="Settings.dc.html">الإعدادات</a>
+  </nav>
+</header>
+
+<style>
+.nrow{display:flex;gap:16px;align-items:flex-start;background:#FBF7F0;border:1px dashed rgba(105,72,59,.45);padding:16px 18px;position:relative}
+.nrow.unread{border-style:solid;border-color:#9C583D;background:#FFF9EF}
+.nic{flex:none;width:44px;height:44px;display:grid;place-items:center;border:1px dashed #9C583D;color:#9C583D}
+.chipf{font-family:inherit;font-size:15px;font-weight:700;min-height:44px;padding:0 16px;border:1px dashed rgba(105,72,59,.5);background:transparent;color:#69483B;cursor:pointer}
+.chipf[aria-pressed=true]{background:#9C583D;color:#F5EFE6;border-style:solid}
+.tgl{display:flex;gap:12px;align-items:flex-start;min-height:44px;cursor:pointer;font-size:16px}
+.tgl input{width:22px;height:22px;accent-color:#9C583D;margin-top:3px;flex:none}
+.sched{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.sched span{border:1px dashed #9C583D;padding:4px 12px;font-weight:700;font-size:14.5px;color:#9C583D}
+.toastx{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);z-index:90;background:#69483B;color:#F5EFE6;padding:12px 22px;font-weight:700;width:max-content;max-width:calc(100vw - 32px);text-align:center}
+</style>
+<style>
+.tabs{display:flex;flex-wrap:wrap;gap:8px}
+.tabs .chipf{position:relative}
+.cnt{display:inline-grid;place-items:center;min-width:20px;height:20px;padding:0 5px;margin-inline-start:6px;background:#9C583D;color:#F5EFE6;font-size:12px;border-radius:10px}
+.chipf[aria-pressed=true] .cnt{background:#F5EFE6;color:#9C583D}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.stat{background:#FBF7F0;border:1px dashed rgba(105,72,59,.45);padding:16px 18px;display:flex;flex-direction:column;gap:2px}
+.stat b{font-size:34px;line-height:1.2;font-weight:800;color:#9C583D}
+.stat span{font-size:14.5px;font-weight:700}
+.code{direction:ltr;unicode-bidi:isolate;display:inline-block;border:1px dashed #9C583D;padding:2px 10px;font-weight:800;letter-spacing:.5px;background:rgba(251,247,240,.8)}
+.st{display:inline-flex;font-size:12.5px;font-weight:700;padding:1px 10px;line-height:1.7;border:1px solid rgba(105,72,59,.45)}
+.st-ok{background:#69483B;color:#F5EFE6;border-color:#69483B}
+.st-warn{background:#9C583D;color:#F5EFE6;border-color:#9C583D}
+.st-off{background:transparent;color:#69483B;text-decoration:line-through}
+.acts{display:flex;flex-wrap:wrap;gap:2px 18px;align-items:center}
+.sm{font-size:14.5px;line-height:1.8}
+.inp.s{min-height:44px}
+.lbl2{font-size:14px;font-weight:700;display:flex;flex-direction:column;gap:6px;min-width:0}
+.panel{display:flex;flex-direction:column;gap:14px;min-width:0}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:32px 40px;align-items:start}
+.privacy{border:1px dashed #9C583D;padding:12px 16px;font-size:15px;line-height:1.9;background:rgba(251,247,240,.7)}
+@media (max-width:700px){.tabs{flex-wrap:nowrap;overflow-x:auto;padding-bottom:6px}.tabs .chipf{flex:none}}
+</style>
+<section class="wrap" style="padding-top:clamp(28px,5vw,56px);padding-bottom:20px">
+  <div style="display:flex;flex-direction:column;gap:14px;min-width:0">
+    <div class="eyebrow">لوحة رِباط · للأدمن</div>
+    <h1 style="font-size:clamp(38px,6vw,76px);line-height:1.15;font-weight:800">لوحة التحكم</h1>
+    <p style="font-size:clamp(17px,2vw,20px);max-width:680px">المساحات، أكواد الدعوة، البلاغات، والإشعارات في مكان واحد.</p>
+    <p class="privacy" style="max-width:760px"><b>عرض تجريبي.</b> البيانات هنا محفوظة في المتصفح ده بس، ومعاها أمثلة وهمية للتجربة. في النسخة الحقيقية الصفحة دي بتتفتح بحساب أدمن وكل إجراء بيتنفّذ على السيرفر. ومحتوى الأزواج الخاص (الذكريات والصور) مش بيظهر للأدمن، بيشوف بس اللي اتبلّغ عنه.</p>
+  </div>
+</section>
+
+<section class="wrap" style="padding-bottom:18px">
+  <div class="tabs" role="tablist" aria-label="أقسام اللوحة">
+    <button class="chipf" role="tab" onClick="{{goOv}}" aria-pressed="{{tOv}}">نظرة عامة</button>
+    <button class="chipf" role="tab" onClick="{{goSp}}" aria-pressed="{{tSp}}">المساحات</button>
+    <button class="chipf" role="tab" onClick="{{goCd}}" aria-pressed="{{tCd}}">أكواد الدعوة</button>
+    <button class="chipf" role="tab" onClick="{{goRp}}" aria-pressed="{{tRp}}">البلاغات<sc-if value="{{hasOpenRp}}" hint-placeholder-val="{{ true }}"><span class="cnt">{{openRp}}</span></sc-if></button>
+    <button class="chipf" role="tab" onClick="{{goMs}}" aria-pressed="{{tMs}}">الإشعارات</button>
+    <button class="chipf" role="tab" onClick="{{goLg}}" aria-pressed="{{tLg}}">السجل</button>
+  </div>
+</section>
+
+<section class="wrap" style="padding-bottom:clamp(40px,6vw,80px);min-height:420px">
+
+<!-- OVERVIEW -->
+<sc-if value="{{tOv}}" hint-placeholder-val="{{ true }}">
+<div class="panel" style="gap:28px">
+  <div class="stats">
+    <sc-for list="{{stats}}" as="x" hint-placeholder-count="5"><div class="stat"><b>{{x.n}}</b><span>{{x.l}}</span></div></sc-for>
+  </div>
+  <div class="grid2">
+    <div class="panel"><h2 style="font-size:20px;font-weight:800">محتاج انتباه</h2>
+      <sc-for list="{{todo}}" as="t" hint-placeholder-count="2"><div class="nrow"><div style="flex:1;min-width:0" class="sm"><b>{{t.h}}</b><br>{{t.d}}</div><button class="link-quiet" onClick="{{t.go}}">{{t.cta}}</button></div></sc-for>
+      <sc-if value="{{noTodo}}" hint-placeholder-val="{{ false }}"><p class="sm" style="border:1px dashed rgba(105,72,59,.4);padding:16px">مفيش حاجة معلّقة.</p></sc-if>
+    </div>
+    <div class="panel"><h2 style="font-size:20px;font-weight:800">آخر الإجراءات</h2>
+      <sc-for list="{{recent}}" as="a" hint-placeholder-count="4"><div class="nrow" style="padding:12px 16px"><div style="flex:1;min-width:0" class="sm"><b>{{a.act}}</b> · {{a.target}}<br><span style="font-size:13px;color:#9C583D;font-weight:700">{{a.when}}</span></div></div></sc-for>
+      <sc-if value="{{noRecent}}" hint-placeholder-val="{{ false }}"><p class="sm" style="border:1px dashed rgba(105,72,59,.4);padding:16px">لسه مفيش إجراءات.</p></sc-if>
+    </div>
+  </div>
+</div>
+</sc-if>
+
+<!-- SPACES -->
+<sc-if value="{{tSp}}" hint-placeholder-val="{{ false }}">
+<div class="panel" style="gap:18px">
+  <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end">
+    <label class="lbl2" style="flex:1 1 260px">دوّروا باسم المساحة أو الكود<input class="inp" type="search" value="{{q}}" onInput="{{onQ}}" placeholder="مثلًا: نور أو RB-4821"></label>
+    <div class="tabs">
+      <button class="chipf" onClick="{{spAll}}" aria-pressed="{{spfAll}}">الكل</button>
+      <button class="chipf" onClick="{{spAct}}" aria-pressed="{{spfAct}}">نشطة</button>
+      <button class="chipf" onClick="{{spPen}}" aria-pressed="{{spfPen}}">منتظرة الشريك</button>
+      <button class="chipf" onClick="{{spSus}}" aria-pressed="{{spfSus}}">موقوفة</button>
+    </div>
+  </div>
+  <sc-for list="{{spaces}}" as="p" hint-placeholder-count="3">
+    <article class="nrow" style="flex-direction:column;gap:10px">
+      <div style="display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;justify-content:space-between;width:100%">
+        <h3 style="font-size:20px;font-weight:800">{{p.name}} <span class="st {{p.stCls}}">{{p.stLabel}}</span></h3>
+        <span style="font-size:13px;font-weight:700;color:#9C583D">اتعملت {{p.created}} · آخر نشاط {{p.last}}</span>
+      </div>
+      <p class="sm">{{p.members}}</p>
+      <p class="sm">المحتوى: {{p.counts}}</p>
+      <p class="sm">كود الشريك: <span class="code">{{p.pcode}}</span> <span class="st {{p.pcStCls}}">{{p.pcSt}}</span></p>
+      <div class="acts">
+        <sc-if value="{{p.canSuspend}}" hint-placeholder-val="{{ true }}"><button class="link-quiet" onClick="{{p.suspend}}">إيقاف المساحة</button></sc-if>
+        <sc-if value="{{p.suspended}}" hint-placeholder-val="{{ false }}"><button class="link-quiet" onClick="{{p.restore}}">تفعيل المساحة</button></sc-if>
+        <button class="link-quiet" onClick="{{p.newCode}}">كود شريك جديد</button>
+        <button class="link-quiet" onClick="{{p.copy}}">نسخ كود الشريك</button>
+        <sc-if value="{{p.canJoin}}" hint-placeholder-val="{{ false }}"><button class="link-quiet" onClick="{{p.join}}">تجربة: الشريك انضم</button></sc-if>
+      </div>
+    </article>
+  </sc-for>
+  <sc-if value="{{noSpaces}}" hint-placeholder-val="{{ false }}"><p class="sm" style="border:1px dashed rgba(105,72,59,.4);padding:18px">مفيش مساحات مطابقة.</p></sc-if>
+</div>
+</sc-if>
+
+<!-- CODES -->
+<sc-if value="{{tCd}}" hint-placeholder-val="{{ false }}">
+<div class="grid2">
+  <div class="panel">
+    <h2 style="font-size:20px;font-weight:800">ولّدوا أكواد تسجيل جديدة</h2>
+    <p class="sm">كود التسجيل بيتوزع مع المنتج (مج أو هودي) أو بـ QR. العميل بيسجّل بيه، وبعدها المساحة بتولّد كود الشريك لوحدها.</p>
+    <form onSubmit="{{onGen}}" class="panel">
+      <label class="lbl2">عدد الأكواد<input class="inp" type="number" min="1" max="50" value="{{gCount}}" onInput="{{onGCount}}"></label>
+      <label class="lbl2">مدة الصلاحية بالأيام<input class="inp" type="number" min="1" max="365" value="{{gDays}}" onInput="{{onGDays}}"></label>
+      <label class="lbl2">ملاحظة للدفعة (اختياري)<input class="inp" type="text" maxlength="40" value="{{gLabel}}" onInput="{{onGLabel}}" placeholder="مثلًا: دفعة المجات"></label>
+      <sc-if value="{{gErr}}" hint-placeholder-val="{{ false }}"><p role="alert" style="font-size:15px;font-weight:700;color:#9C583D">{{gErr}}</p></sc-if>
+      <div class="acts"><button class="btn btn-primary" type="submit" style="min-height:48px">ولّدوا</button><button type="button" class="link-quiet" onClick="{{copyAvail}}">نسخ كل المتاح ({{availN}})</button></div>
+    </form>
+  </div>
+  <div class="panel">
+    <h2 style="font-size:20px;font-weight:800">كل الأكواد ({{codesN}})</h2>
+    <div class="tabs">
+      <button class="chipf" onClick="{{cfAll}}" aria-pressed="{{cAll}}">الكل</button>
+      <button class="chipf" onClick="{{cfAv}}" aria-pressed="{{cAv}}">متاح</button>
+      <button class="chipf" onClick="{{cfUs}}" aria-pressed="{{cUs}}">اتستخدم</button>
+      <button class="chipf" onClick="{{cfOff}}" aria-pressed="{{cOff}}">ملغي / منتهي</button>
+    </div>
+    <sc-for list="{{codes}}" as="c" hint-placeholder-count="4">
+      <div class="nrow" style="flex-direction:column;gap:6px">
+        <div style="display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center"><span class="code">{{c.code}}</span><span class="st {{c.cls}}">{{c.label}}</span><span class="tag" style="background:rgba(226,214,200,.8);color:#69483B">{{c.type}}</span></div>
+        <p class="sm">{{c.info}}</p>
+        <div class="acts"><button class="link-quiet" onClick="{{c.copy}}">نسخ</button><sc-if value="{{c.canRevoke}}" hint-placeholder-val="{{ true }}"><button class="link-quiet" onClick="{{c.revoke}}">إلغاء</button></sc-if><sc-if value="{{c.canExtend}}" hint-placeholder-val="{{ true }}"><button class="link-quiet" onClick="{{c.extend}}">تمديد ٣٠ يوم</button></sc-if></div>
+      </div>
+    </sc-for>
+    <sc-if value="{{noCodes}}" hint-placeholder-val="{{ false }}"><p class="sm" style="border:1px dashed rgba(105,72,59,.4);padding:18px">مفيش أكواد.</p></sc-if>
+  </div>
+</div>
+</sc-if>
+
+<!-- REPORTS -->
+<sc-if value="{{tRp}}" hint-placeholder-val="{{ false }}">
+<div class="panel" style="gap:16px">
+  <p class="privacy">الأدمن مبيتصفحش محتوى الأزواج. هنا بيظهر بس اللي عضو بلّغ عنه، ومعاه المساحة والسبب.</p>
+  <sc-for list="{{reports}}" as="r" hint-placeholder-count="2">
+    <article class="nrow" style="flex-direction:column;gap:8px">
+      <div style="display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center"><b style="font-size:17px">{{r.what}}</b><span class="st {{r.cls}}">{{r.label}}</span></div>
+      <p class="sm">{{r.space}} · {{r.when}}<br>السبب: {{r.reason}}</p>
+      <sc-if value="{{r.open}}" hint-placeholder-val="{{ true }}"><div class="acts"><button class="link-quiet" onClick="{{r.hide}}">إخفاء المحتوى</button><button class="link-quiet" onClick="{{r.dismiss}}">تجاهل البلاغ</button><button class="link-quiet" onClick="{{r.suspend}}">إيقاف المساحة</button></div></sc-if>
+    </article>
+  </sc-for>
+  <sc-if value="{{noReports}}" hint-placeholder-val="{{ false }}"><p class="sm" style="border:1px dashed rgba(105,72,59,.4);padding:18px">مفيش بلاغات.</p></sc-if>
+</div>
+</sc-if>
+
+<!-- MESSAGES -->
+<sc-if value="{{tMs}}" hint-placeholder-val="{{ false }}">
+<div class="grid2">
+  <form onSubmit="{{onSubmit}}" class="panel" style="gap:16px">
+    <h2 style="font-size:20px;font-weight:800">رسالة جديدة</h2>
+    <div class="tabs"><button type="button" class="chipf" onClick="{{kQuote}}" aria-pressed="{{isQuote}}">اقتباس</button><button type="button" class="chipf" onClick="{{kTip}}" aria-pressed="{{isTip}}">نصيحة</button><button type="button" class="chipf" onClick="{{kIdea}}" aria-pressed="{{isIdea}}">فكرة لمناسبة</button></div>
+    <div class="acts"><span style="font-size:14px;font-weight:700">قالب جاهز:</span><button type="button" class="link-quiet" onClick="{{tplA}}">{{tplALabel}}</button></div>
+    <label class="lbl2">العنوان<input class="inp" type="text" value="{{fTitle}}" onInput="{{onTitle}}" maxlength="60" placeholder="مثلًا: نصيحة النهارده"></label>
+    <label class="lbl2">الرسالة <span style="font-weight:400;font-size:13.5px">({{lenLeft}} حرف متبقي)</span><textarea class="inp" rows="4" maxlength="180" value="{{fBody}}" onInput="{{onBody}}" placeholder="اكتبوا رسالة قصيرة ودافية" style="resize:vertical"></textarea></label>
+    <label class="lbl2">تروح لمين<select class="inp" value="{{aud}}" onChange="{{onAud}}"><option value="all">كل الأعضاء</option><option value="active">المساحات النشطة بس</option><sc-for list="{{audOpts}}" as="o"><option value="{{o.id}}">{{o.name}}</option></sc-for></select></label>
+    <label class="lbl2">تتبعت إمتى<select class="inp" value="{{when}}" onChange="{{onWhen}}"><option value="now">دلوقتي</option><option value="tom">بكرة ٩ الصبح</option><option value="week">بعد أسبوع ٩ الصبح</option></select></label>
+    <sc-if value="{{err}}" hint-placeholder-val="{{ false }}"><p role="alert" style="font-size:15px;font-weight:700;color:#9C583D">{{err}}</p></sc-if>
+    <div class="acts"><button class="btn btn-primary" type="submit" style="min-height:48px">{{sendLabel}}</button></div>
+  </form>
+  <div class="panel" style="gap:22px">
+    <div class="panel"><h2 style="font-size:20px;font-weight:800">معاينة الإشعار</h2>
+      <div class="nrow unread"><span class="nic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16v11H9l-5 4z"/></svg></span><div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:6px"><span style="font-size:13px;font-weight:700;color:#9C583D">رِباط · {{pvKind}}</span><h3 style="font-size:19px;font-weight:800;line-height:1.5">{{pvTitle}}</h3><p style="font-size:15.5px;line-height:1.9">{{pvBody}}</p></div></div>
+    </div>
+    <div class="panel"><h2 style="font-size:20px;font-weight:800">اللي اتبعت أو مجدول ({{sentCount}})</h2>
+      <sc-for list="{{sent}}" as="b" hint-placeholder-count="2">
+        <div class="nrow"><div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:4px"><span style="font-size:13px;font-weight:700;color:#9C583D">{{b.kind}} · {{b.when}} · {{b.aud}}</span><b style="font-size:16.5px">{{b.title}}</b><span class="sm">{{b.body}}</span></div><button class="link-quiet" onClick="{{b.del}}" aria-label="احذفوا الرسالة {{b.title}}">احذفوا</button></div>
+      </sc-for>
+      <sc-if value="{{noSent}}" hint-placeholder-val="{{ false }}"><p class="sm" style="border:1px dashed rgba(105,72,59,.4);padding:18px">لسه ما بعتوش رسائل.</p></sc-if>
+    </div>
+  </div>
+</div>
+</sc-if>
+
+<!-- LOG -->
+<sc-if value="{{tLg}}" hint-placeholder-val="{{ false }}">
+<div class="panel" style="gap:10px">
+  <p class="privacy">كل إجراء بيتسجّل هنا: مين عمله، إمتى، وعلى إيه. ده بيفيد في المراجعة وأي نزاع.</p>
+  <sc-for list="{{log}}" as="a" hint-placeholder-count="5"><div class="nrow" style="padding:12px 16px"><div style="flex:1;min-width:0" class="sm"><b>{{a.act}}</b> · {{a.target}}<br><span style="font-size:13px;color:#9C583D;font-weight:700">{{a.who}} · {{a.when}}</span></div></div></sc-for>
+  <sc-if value="{{noLog}}" hint-placeholder-val="{{ false }}"><p class="sm" style="border:1px dashed rgba(105,72,59,.4);padding:18px">السجل فاضي.</p></sc-if>
+</div>
+</sc-if>
+
+</section>
+<sc-if value="{{toast}}" hint-placeholder-val="{{ false }}"><div class="toastx" role="status">{{toastText}}</div></sc-if>
+
+<footer class="wrap" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 32px;padding-block:36px 44px;border-top:1px dashed rgba(105,72,59,.35)">
+  <div style="display:flex;align-items:center;gap:12px">
+    <img src="logo-square.png" alt="" width="44" height="44" class="brand-sm"><span class="brand-word-sm">رِباط</span>
+    <span style="font-size:14px;color:rgba(105,72,59,.85)">مساحتكم الخاصة، محدش يشوفها غيركم.</span>
+  </div>
+  <div style="display:flex;gap:24px;flex-wrap:wrap;font-size:15px;font-weight:700">
+    <a class="nav-link" href="Main.dc.html">الصفحة الرئيسية</a>
+    <a class="nav-link" href="#top">لفوق</a>
+  </div>
+</footer>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1360,"height":3000}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { tab: 'ov', q: '', spf: 'all', cf: 'all', gCount: '10', gDays: '90', gLabel: '', gErr: '', kind: 'quote', fTitle: '', fBody: '', aud: 'all', when: 'now', err: '', toast: false, toastText: '', tick: 0 }; }
+  rs() { try { return JSON.parse(localStorage.getItem('ribat.v1')) || {}; } catch (e) { return {}; } }
+  ws(p) { try { localStorage.setItem('ribat.v1', JSON.stringify(Object.assign(this.rs(), p))); } catch (e) {} this.setState({ tick: this.state.tick + 1 }); }
+  flash(t) { if (this._ft) clearTimeout(this._ft); this.setState({ toast: true, toastText: t }); this._ft = setTimeout(() => this.setState({ toast: false }), 3400); }
+  componentWillUnmount() { if (this._ft) clearTimeout(this._ft); }
+  seed() {
+    const D = 86400000; const n = Date.now(); const iso = (k) => new Date(n - k * D).toISOString().slice(0, 10);
+    const sp = (id, name, a, b, aj, bj, cr, last, c) => ({ id, name, suspended: false, created: iso(cr), last: iso(last), counts: c, members: [{ name: a, role: 'صاحب الحساب', joined: aj }, { name: b, role: 'الشريك', joined: bj }] });
+    const spaces = [
+      sp('sp_demo', 'أحمد ونور', 'أحمد', 'نور', true, false, 40, 0, null),
+      sp('sp_2', 'مريم وكريم', 'مريم', 'كريم', true, true, 95, 1, { m: 48, d: 7, s: 5 }),
+      sp('sp_3', 'سارة وعمر', 'سارة', 'عمر', true, true, 71, 3, { m: 21, d: 5, s: 3 }),
+      sp('sp_4', 'هدى ويوسف', 'هدى', 'يوسف', true, false, 6, 6, { m: 2, d: 3, s: 1 }),
+      sp('sp_5', 'ليلى وآدم', 'ليلى', 'آدم', true, true, 120, 33, { m: 12, d: 4, s: 2 }),
+      sp('sp_6', 'منى وخالد', 'منى', 'خالد', true, true, 18, 0, { m: 9, d: 4, s: 4 })];
+    spaces[4].suspended = true;
+    const cd = (code, type, sid, status, cr, ex, used, label) => ({ code, type, sid: sid || '', status, created: n - cr * D, exp: n + ex * D, used: used ? n - used * D : 0, label: label || '' });
+    const codes = [
+      cd('RB-7302-QM', 'signup', 'sp_2', 'used', 95, 200, 95), cd('RB-5518-HT', 'partner', 'sp_2', 'used', 94, 200, 93),
+      cd('RB-2290-ZP', 'signup', 'sp_3', 'used', 71, 200, 71), cd('RB-9041-WD', 'partner', 'sp_3', 'used', 70, 200, 68),
+      cd('RB-1177-KC', 'signup', 'sp_4', 'used', 6, 80, 6), cd('RB-6630-NB', 'partner', 'sp_4', 'available', 6, 24, 0),
+      cd('RB-3384-FX', 'signup', 'sp_demo', 'used', 40, 80, 40), cd('RB-4821-KN', 'partner', 'sp_demo', 'available', 40, 50, 0),
+      cd('RB-8815-LR', 'signup', 'sp_5', 'used', 120, 200, 120), cd('RB-4096-VS', 'partner', 'sp_5', 'used', 119, 200, 118),
+      cd('RB-0713-TG', 'signup', 'sp_6', 'used', 18, 200, 18), cd('RB-2562-JY', 'partner', 'sp_6', 'used', 17, 200, 15),
+      cd('RB-6149-AB', 'signup', '', 'available', 10, 60, 0, 'دفعة نوفمبر'), cd('RB-3907-CE', 'signup', '', 'available', 10, 60, 0, 'دفعة نوفمبر'),
+      cd('RB-8420-MU', 'signup', '', 'available', 10, 60, 0, 'دفعة نوفمبر'), cd('RB-1653-PH', 'signup', '', 'revoked', 50, 30, 0, 'دفعة أكتوبر'),
+      cd('RB-9278-DS', 'signup', '', 'available', 100, -10, 0, 'دفعة قديمة')];
+    const reports = [
+      { id: 'rp1', sid: 'sp_3', what: 'صورة في ذكرى', reason: 'عضو بلّغ إن الصورة محتاجة مراجعة', status: 'open', ts: n - 1 * D },
+      { id: 'rp2', sid: 'sp_2', what: 'رسالة صوتية', reason: 'بلاغ تلقائي: مدة غير معتادة', status: 'open', ts: n - 2 * D },
+      { id: 'rp3', sid: 'sp_5', what: 'عنوان ذكرى', reason: 'عضو بلّغ عن لغة غير لائقة', status: 'hidden', ts: n - 34 * D }];
+    const audit = [{ id: 'a1', act: 'إيقاف مساحة', target: 'ليلى وآدم', who: 'الأدمن', ts: n - 33 * D }];
+    return { v: 1, spaces, codes, reports, audit };
+  }
+  ad() { try { const o = JSON.parse(localStorage.getItem('ribat.admin.v1')); if (o && o.v === 1) return o; } catch (e) {} const o = this.seed(); try { localStorage.setItem('ribat.admin.v1', JSON.stringify(o)); } catch (e) {} return o; }
+  sv(o, act, target) {
+    if (act) o.audit.unshift({ id: 'a' + Date.now() + Math.floor(Math.random() * 99), act, target: target || '', who: 'الأدمن', ts: Date.now() });
+    o.audit = o.audit.slice(0, 120);
+    try { localStorage.setItem('ribat.admin.v1', JSON.stringify(o)); } catch (e) {} this.setState({ tick: this.state.tick + 1 });
+  }
+  gen() { const L = 'ABCDEFGHJKMNPQRSTUVWXYZ'; return 'RB-' + String(1000 + Math.floor(Math.random() * 9000)) + '-' + L[Math.floor(Math.random() * L.length)] + L[Math.floor(Math.random() * L.length)]; }
+  copy(t) { const ok = () => this.flash('اتنسخ: ' + (t.length > 40 ? 'القايمة' : t)); try { navigator.clipboard.writeText(t).then(ok, () => this.flash('الكود: ' + t)); } catch (e) { this.flash('الكود: ' + t); } }
+  renderVals() {
+    const s = this.state; const st = this.rs(); const A = this.ad(); const ar = (n) => Number(n).toLocaleString('ar-EG', { useGrouping: false });
+    const now = Date.now(); const dt = (ts) => new Date(ts).toLocaleDateString('ar-EG', { day: 'numeric', month: 'short' });
+    const dtl = (ts) => new Date(ts).toLocaleDateString('ar-EG', { day: 'numeric', month: 'short', year: 'numeric' });
+    const dtime = (ts) => dt(ts) + ' · ' + new Date(ts).toLocaleTimeString('ar-EG', { hour: 'numeric', minute: '2-digit' });
+    const ISO = (x) => dtl(new Date(x + 'T00:00:00').getTime());
+    // live counts for the demo space, from the real shared stores
+    let mc = 0; try { const o = JSON.parse(localStorage.getItem('ribat.mems.v1')); mc = o && Array.isArray(o.list) ? o.list.length : 0; } catch (e) {}
+    const demoCounts = { m: mc, d: Array.isArray(st.dates) ? st.dates.length : 0, s: Array.isArray(st.songs) ? st.songs.length : 0 };
+    const spName = (id) => (A.spaces.filter((p) => p.id === id)[0] || { name: 'غير مربوط' }).name;
+    const statusOf = (p) => p.suspended ? 'suspended' : (p.members.every((m) => m.joined) ? 'active' : 'pending');
+    const effStatus = (c) => c.status === 'available' && c.exp < now ? 'expired' : c.status;
+    const CS = { available: ['متاح', 'st-ok'], used: ['اتستخدم', ''], revoked: ['ملغي', 'st-off'], expired: ['منتهي', 'st-off'] };
+    const partnerOf = (id) => A.codes.filter((c) => c.sid === id && c.type === 'partner').sort((a, b) => b.created - a.created)[0];
+    const KN = { quote: 'اقتباس', tip: 'نصيحة', idea: 'فكرة لمناسبة' };
+    const TPL = { quote: ['اقتباس اليوم', 'الحب إنك تلاقي نفسك مرتاح مع حد بدون ما تشرح كتير.'], tip: ['نصيحة النهارده', 'خصصوا ١٠ دقايق في اليوم من غير موبايل، وسألوا بعض: إيه أحلى حاجة حصلت النهارده؟'], idea: ['فكرة لعيد ميلاد شريككم', 'اكتبوا له ٣ حاجات بتحبوها فيه وخبّوها في مكان يلاقيها فيه الصبح.'] };
+    const act = (fn, a, t) => () => { const o = this.ad(); fn(o); this.sv(o, a, t); };
+
+    // stats
+    const cnt = (f) => A.spaces.filter(f).length; const openRp = A.reports.filter((r) => r.status === 'open').length;
+    const availN = A.codes.filter((c) => effStatus(c) === 'available' && c.type === 'signup').length;
+    const stats = [{ n: ar(A.spaces.length), l: 'مساحات' }, { n: ar(cnt((p) => statusOf(p) === 'active')), l: 'نشطة' }, { n: ar(cnt((p) => statusOf(p) === 'pending')), l: 'منتظرة الشريك' }, { n: ar(availN), l: 'أكواد تسجيل متاحة' }, { n: ar(openRp), l: 'بلاغات مفتوحة' }];
+    const todo = [];
+    if (openRp) todo.push({ h: ar(openRp) + ' بلاغ مفتوح', d: 'محتاج قرار: إخفاء أو تجاهل.', cta: 'افتحوا البلاغات', go: () => this.setState({ tab: 'rp' }) });
+    const pend = cnt((p) => statusOf(p) === 'pending'); if (pend) todo.push({ h: ar(pend) + ' مساحة لسه الشريك ما انضمش فيها', d: 'تقدروا تبعتوا كود جديد لو الكود القديم خلص.', cta: 'افتحوا المساحات', go: () => this.setState({ tab: 'sp', spf: 'pending' }) });
+    if (availN < 5) todo.push({ h: 'أكواد التسجيل المتاحة قليلة', d: 'ولّدوا دفعة جديدة قبل ما تخلص.', cta: 'ولّدوا أكواد', go: () => this.setState({ tab: 'cd' }) });
+
+    // spaces
+    const q = s.q.trim().toLowerCase();
+    const sps = A.spaces.filter((p) => {
+      const stt = statusOf(p); if (s.spf !== 'all' && s.spf !== stt) return false;
+      if (!q) return true; const pc = partnerOf(p.id);
+      return p.name.toLowerCase().indexOf(q) >= 0 || (pc && pc.code.toLowerCase().indexOf(q) >= 0);
+    });
+    const SL = { active: ['نشطة', 'st-ok'], pending: ['منتظرة الشريك', 'st-warn'], suspended: ['موقوفة', 'st-off'] };
+    const spaces = sps.map((p) => {
+      const stt = statusOf(p); const pc = partnerOf(p.id); const c = p.id === 'sp_demo' ? demoCounts : p.counts; const pcs = pc ? effStatus(pc) : 'revoked';
+      return { name: p.name, stLabel: SL[stt][0], stCls: SL[stt][1], created: ISO(p.created), last: p.last === new Date().toISOString().slice(0, 10) ? 'النهارده' : ISO(p.last),
+        members: p.members.map((m) => m.name + ' (' + m.role + ')' + (m.joined ? ' ✓' : ' — لسه ما انضمش')).join(' · '),
+        counts: ar(c.m) + ' ذكرى · ' + ar(c.d) + ' محطة · ' + ar(c.s) + ' أغنية' + (p.id === 'sp_demo' ? ' (من بيانات التجربة الحقيقية)' : ''),
+        pcode: pc ? pc.code : 'مفيش', pcSt: CS[pcs][0], pcStCls: CS[pcs][1],
+        suspended: p.suspended, canSuspend: !p.suspended, canJoin: stt === 'pending',
+        suspend: act((o) => { o.spaces.filter((x) => x.id === p.id)[0].suspended = true; }, 'إيقاف مساحة', p.name),
+        restore: act((o) => { o.spaces.filter((x) => x.id === p.id)[0].suspended = false; }, 'تفعيل مساحة', p.name),
+        newCode: act((o) => { o.codes.forEach((x) => { if (x.sid === p.id && x.type === 'partner' && x.status === 'available') x.status = 'revoked'; }); o.codes.push({ code: this.gen(), type: 'partner', sid: p.id, status: 'available', created: Date.now(), exp: Date.now() + 7 * 86400000, used: 0, label: '' }); }, 'كود شريك جديد', p.name),
+        copy: () => pc ? this.copy(pc.code) : this.flash('مفيش كود.'),
+        join: act((o) => { const x = o.spaces.filter((y) => y.id === p.id)[0]; x.members.forEach((m) => { m.joined = true; }); o.codes.forEach((c2) => { if (c2.sid === p.id && c2.type === 'partner' && c2.status === 'available') { c2.status = 'used'; c2.used = Date.now(); } }); }, 'انضمام الشريك (تجربة)', p.name) };
+    });
+
+    // codes
+    const cl = A.codes.slice().sort((a, b) => b.created - a.created).filter((c) => { const e = effStatus(c); return s.cf === 'all' || (s.cf === 'av' && e === 'available') || (s.cf === 'us' && e === 'used') || (s.cf === 'off' && (e === 'revoked' || e === 'expired')); });
+    const codes = cl.map((c) => { const e = effStatus(c);
+      return { code: c.code, cls: CS[e][1], label: CS[e][0], type: c.type === 'signup' ? 'كود تسجيل' : 'كود شريك',
+        info: (c.sid ? 'المساحة: ' + spName(c.sid) + ' · ' : (c.label ? c.label + ' · ' : '')) + 'اتعمل ' + dt(c.created) + (e === 'used' && c.used ? ' · اتستخدم ' + dt(c.used) : ' · صالح لحد ' + dt(c.exp)),
+        canRevoke: e === 'available', canExtend: e === 'available' || e === 'expired',
+        copy: () => this.copy(c.code),
+        revoke: act((o) => { o.codes.filter((x) => x.code === c.code)[0].status = 'revoked'; }, 'إلغاء كود', c.code),
+        extend: act((o) => { const x = o.codes.filter((y) => y.code === c.code)[0]; x.exp = Math.max(x.exp, Date.now()) + 30 * 86400000; if (x.status !== 'used' && x.status !== 'revoked') x.status = 'available'; }, 'تمديد كود', c.code) }; });
+    const onGen = (e) => {
+      if (e && e.preventDefault) e.preventDefault();
+      const k = parseInt(this.state.gCount, 10); const dd = parseInt(this.state.gDays, 10);
+      if (!(k >= 1 && k <= 50)) { this.setState({ gErr: 'العدد من ١ لـ ٥٠.' }); return; }
+      if (!(dd >= 1 && dd <= 365)) { this.setState({ gErr: 'المدة من ١ لـ ٣٦٥ يوم.' }); return; }
+      const o = this.ad(); const used = {}; o.codes.forEach((c) => { used[c.code] = 1; });
+      for (let i = 0; i < k; i++) { let c = this.gen(); while (used[c]) c = this.gen(); used[c] = 1; o.codes.push({ code: c, type: 'signup', sid: '', status: 'available', created: Date.now(), exp: Date.now() + dd * 86400000, used: 0, label: this.state.gLabel.trim() }); }
+      this.setState({ gErr: '', gLabel: '' }); this.sv(o, 'توليد أكواد تسجيل', ar(k) + ' كود'); this.flash('اتولّد ' + ar(k) + ' كود.');
+    };
+    const avail = A.codes.filter((c) => c.type === 'signup' && effStatus(c) === 'available' && !c.sid);
+
+    // reports
+    const RL = { open: ['مفتوح', 'st-warn'], hidden: ['اتخفى', 'st-ok'], dismissed: ['اتجاهل', 'st-off'] };
+    const reports = A.reports.slice().sort((a, b) => b.ts - a.ts).map((r) => ({ what: r.what, label: RL[r.status][0], cls: RL[r.status][1], space: spName(r.sid), when: dt(r.ts), reason: r.reason, open: r.status === 'open',
+      hide: act((o) => { o.reports.filter((x) => x.id === r.id)[0].status = 'hidden'; }, 'إخفاء محتوى', spName(r.sid)),
+      dismiss: act((o) => { o.reports.filter((x) => x.id === r.id)[0].status = 'dismissed'; }, 'تجاهل بلاغ', spName(r.sid)),
+      suspend: act((o) => { o.reports.filter((x) => x.id === r.id)[0].status = 'hidden'; o.spaces.filter((x) => x.id === r.sid)[0].suspended = true; }, 'إيقاف مساحة بسبب بلاغ', spName(r.sid)) }));
+
+    // messages
+    const AL = (b) => b.audience === 'all' || !b.audience ? 'كل الأعضاء' : b.audience === 'active' ? 'المساحات النشطة' : spName(b.audience);
+    const sent = (Array.isArray(st.broadcasts) ? st.broadcasts : []).slice().sort((a, b) => (b.at || b.ts) - (a.at || a.ts));
+    const left = 180 - s.fBody.length;
+    const submit = (e) => {
+      if (e && e.preventDefault) e.preventDefault();
+      const c = this.state; const t = c.fTitle.trim(); const b = c.fBody.trim();
+      if (!t || !b) { this.setState({ err: 'اكتبوا العنوان والرسالة الأول.' }); return; }
+      const d9 = (k) => { const d = new Date(); d.setDate(d.getDate() + k); d.setHours(9, 0, 0, 0); return d.getTime(); };
+      const at = c.when === 'tom' ? d9(1) : c.when === 'week' ? d9(7) : Date.now();
+      const cur = Array.isArray(this.rs().broadcasts) ? this.rs().broadcasts : [];
+      this.ws({ broadcasts: cur.concat([{ id: 'bc_' + Date.now(), kind: c.kind === 'idea' ? 'tip' : c.kind, title: t, body: b, cta: '', code: '', audience: c.aud, ts: Date.now(), at }]) });
+      const o = this.ad(); this.sv(o, c.when === 'now' ? 'إرسال إشعار' : 'جدولة إشعار', t);
+      this.setState({ fTitle: '', fBody: '', err: '' }); this.flash(c.when === 'now' ? 'اتبعتت. هتظهر عند الأعضاء كإشعار.' : 'اتجدولت.');
+    };
+    const meta = (ts) => ts > now ? 'مجدول ' + dtime(ts) : 'اتبعت ' + dt(ts);
+    const lg = (arr) => arr.map((a) => ({ act: a.act, target: a.target, who: a.who, when: dtime(a.ts) }));
+    const tab = s.tab; const sf = s.spf; const cf = s.cf;
+    return {
+      bellN: '', hasBell: false, bellLabel: 'الإشعارات',
+      tOv: tab === 'ov', tSp: tab === 'sp', tCd: tab === 'cd', tRp: tab === 'rp', tMs: tab === 'ms', tLg: tab === 'lg',
+      goOv: () => this.setState({ tab: 'ov' }), goSp: () => this.setState({ tab: 'sp' }), goCd: () => this.setState({ tab: 'cd' }), goRp: () => this.setState({ tab: 'rp' }), goMs: () => this.setState({ tab: 'ms' }), goLg: () => this.setState({ tab: 'lg' }),
+      openRp: ar(openRp), hasOpenRp: openRp > 0,
+      stats, todo, noTodo: todo.length === 0, recent: lg(A.audit.slice(0, 5)), noRecent: A.audit.length === 0,
+      q: s.q, onQ: (e) => this.setState({ q: e.target.value }),
+      spfAll: sf === 'all', spfAct: sf === 'active', spfPen: sf === 'pending', spfSus: sf === 'suspended',
+      spAll: () => this.setState({ spf: 'all' }), spAct: () => this.setState({ spf: 'active' }), spPen: () => this.setState({ spf: 'pending' }), spSus: () => this.setState({ spf: 'suspended' }),
+      spaces, noSpaces: spaces.length === 0,
+      gCount: s.gCount, gDays: s.gDays, gLabel: s.gLabel, gErr: s.gErr, onGCount: (e) => this.setState({ gCount: e.target.value, gErr: '' }), onGDays: (e) => this.setState({ gDays: e.target.value, gErr: '' }), onGLabel: (e) => this.setState({ gLabel: e.target.value }), onGen,
+      availN: ar(avail.length), copyAvail: () => avail.length ? this.copy(avail.map((c) => c.code).join('\n')) : this.flash('مفيش أكواد متاحة.'),
+      codesN: ar(codes.length), codes, noCodes: codes.length === 0,
+      cAll: cf === 'all', cAv: cf === 'av', cUs: cf === 'us', cOff: cf === 'off',
+      cfAll: () => this.setState({ cf: 'all' }), cfAv: () => this.setState({ cf: 'av' }), cfUs: () => this.setState({ cf: 'us' }), cfOff: () => this.setState({ cf: 'off' }),
+      reports, noReports: reports.length === 0,
+      isQuote: s.kind === 'quote', isTip: s.kind === 'tip', isIdea: s.kind === 'idea',
+      kQuote: () => this.setState({ kind: 'quote', err: '' }), kTip: () => this.setState({ kind: 'tip', err: '' }), kIdea: () => this.setState({ kind: 'idea', err: '' }),
+      tplALabel: TPL[s.kind][0], tplA: () => this.setState({ fTitle: TPL[s.kind][0], fBody: TPL[s.kind][1], err: '' }),
+      fTitle: s.fTitle, fBody: s.fBody, lenLeft: ar(left),
+      onTitle: (e) => this.setState({ fTitle: e.target.value, err: '' }), onBody: (e) => this.setState({ fBody: e.target.value, err: '' }),
+      aud: s.aud, when: s.when, onAud: (e) => this.setState({ aud: e.target.value }), onWhen: (e) => this.setState({ when: e.target.value }),
+      audOpts: A.spaces.map((p) => ({ id: p.id, name: 'مساحة: ' + p.name })), sendLabel: s.when === 'now' ? 'ابعتوا' : 'جدولوا',
+      err: s.err, onSubmit: submit,
+      pvKind: KN[s.kind], pvTitle: s.fTitle || TPL[s.kind][0], pvBody: s.fBody || TPL[s.kind][1],
+      sentCount: ar(sent.length), noSent: sent.length === 0,
+      sent: sent.map((b) => ({ kind: KN[b.kind] || 'رسالة', when: meta(b.at || b.ts), aud: AL(b), title: b.title, body: b.body, del: () => this.ws({ broadcasts: sent.filter((x) => x.id !== b.id) }) })),
+      log: lg(A.audit), noLog: A.audit.length === 0,
+      toast: s.toast, toastText: s.toastText
+    };
+  }
+}
+
+</script>
+</body>
+</html>
